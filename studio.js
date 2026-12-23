@@ -359,7 +359,7 @@ async function run(record) {
       if (stopFlag) { say('shint', 'రికార్డింగ్ ఆపేశారు.'); }
       else {
         const type = mime.split(';')[0]; vblob = new Blob(chunksArr, { type }); vname = `${ST.plan}-${SF.stamp()}.${type === 'video/mp4' ? 'mp4' : 'webm'}`;
-        const v = $('sout'); if (v.src) URL.revokeObjectURL(v.src); v.src = URL.createObjectURL(vblob); buildYT(); $('sres').hidden = false; setTimeout(() => $('sres').scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
+        const v = $('sout'); if (v.src) URL.revokeObjectURL(v.src); v.src = URL.createObjectURL(vblob); buildYT(); $('sres').hidden = false; window.Home && Home.track('v'); setTimeout(() => $('sres').scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
         say('shint', `వీడియో సిద్ధం ✓ ${fmtT(TL.total)} నిమిషాలు · ${(vblob.size / 1048576).toFixed(1)} MB. ప్లే చేసి చూసి, షేర్ లేదా సేవ్ నొక్కండి.` + (empty ? ` (${empty} ఖాళీ సీన్లు వదిలేశాం)` : ''));
       }
     } else say('shint', stopFlag ? 'ప్రివ్యూ ఆపేశారు.' : 'ప్రివ్యూ అయిపోయింది. బాగుంటే "వీడియో తయారు చేయండి" నొక్కండి.');

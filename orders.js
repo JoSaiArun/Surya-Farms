@@ -53,12 +53,12 @@ $('osave').onclick = () => {
   let rec;
   if (editId) { rec = O.find(x => x.id === editId); Object.assign(rec, o); }
   else { rec = Object.assign({ id: Date.now(), d: today(), st: 'new', paid: false, fb: '' }, o); O.unshift(rec); }
-  saveO(); clearForm(); render();
+  saveO(); clearForm(); render(); window.Home && Home.track('o');
   $('osaved').hidden = false;
-  $('osaved').innerHTML = `<b>సేవ్ అయింది ✓ ${esc(rec.name)} గారు · ${rec.trays} ట్రేలు · ${rs(tot(rec))}</b><div class="acts"><a class="b pri" target="_blank" rel="noopener" href="${esc(wa(rec.phone, MSG.confirm(rec)))}">నిర్ధారణ మెసేజ్ పంపండి</a><button class="b" type="button" data-x>సరే</button></div>`;
+  $('osaved').innerHTML = `<b>సేవ్ అయింది ✓ ${esc(rec.name)} గారు · ${rec.trays} ట్రేలు · ${rs(tot(rec))}</b><div class="acts"><a class="b pri" target="_blank" rel="noopener" href="${esc(wa(rec.phone, MSG.confirm(rec)))}">నిర్ధారణ మెసేజ్ పంపండి</a><button class="b" type="button" data-bill="${rec.id}">బిల్లు ఫోటో</button><button class="b" type="button" data-x>సరే</button></div>`;
   $('osaved').scrollIntoView({ behavior: 'smooth', block: 'center' });
 };
-$('osaved').addEventListener('click', e => { if (e.target.closest('[data-x]') || e.target.closest('a')) setTimeout(() => { $('osaved').hidden = true; }, 400); });
+$('osaved').addEventListener('click', e => { const bb = e.target.closest('[data-bill]'); if (bb) { const o = O.find(x => x.id === +bb.dataset.bill); if (o) billCard(o); return; } if (e.target.closest('[data-x]') || e.target.closest('a')) setTimeout(() => { $('osaved').hidden = true; }, 400); });
 $('ocancel').onclick = clearForm;
 
 /* ---------- eggs ---------- */
@@ -89,7 +89,7 @@ function renderSum() {
 let filt = 'open';
 function orderCard(o) {
   const late = !o.paid && daysAgo(o.d) >= 3;
-  const qrBtn = !o.paid && D.upi && window.qrcode ? `<button class="b sm" data-a="qr">చెల్లింపు QR</button>` : '';
+  const qrBtn = `<button class="b sm" data-a="qr">బిల్లు ఫోటో</button>`;
   return `<div class="oc${o.paid && o.st === 'sent' ? ' done' : ''}" data-id="${o.id}">
     <div class="oh"><b>${esc(o.name)}</b><span>${esc(o.place || '')}</span><small>${nice(o.d)}</small></div>
     <p class="ol">${o.trays} ట్రేలు × ₹${o.rate}${+o.dc ? ' + ₹' + o.dc + ' డెలివరీ' : ''} = <b>${rs(tot(o))}</b>${o.when ? ' · పంపే రోజు: ' + esc(o.when) : ''}</p>
@@ -119,7 +119,7 @@ $('olist').addEventListener('click', e => {
   const b = e.target.closest('[data-a]'); if (!b) return; const card = b.closest('[data-id]'), o = O.find(x => x.id === +card.dataset.id); if (!o) return; const a = b.dataset.a;
   if (a === 'sent') { o.st = 'sent'; o.sd = today(); saveO(); setTimeout(render, 500); return; }
   if (a === 'paid') { o.paid = true; o.pd = today(); saveO(); setTimeout(render, 500); return; }
-  if (a === 'qr') { upiCard(o); return; }
+  if (a === 'qr') { billCard(o); return; }
   if (a === 'fb') { const f = card.querySelector('.fbbox'); f.hidden = !f.hidden; return; }
   if (a === 'fbsave') { o.fb = card.querySelector('textarea').value.trim(); saveO(); render(); say('అభిప్రాయం సేవ్ అయింది ✓'); return; }
   if (a === 'fbposter') { reviewPoster(o); return; }
@@ -151,29 +151,90 @@ $('oweekp').onclick = () => {
 function reviewPoster(o) { toPoster('review', { quote: o.fb, who: o.name + ' గారు', place: o.place || '' }); }
 $('oreview').onclick = () => { const o = O.find(x => x.fb); if (!o) { say('ఇంకా అభిప్రాయాలు లేవు. ఆర్డర్ లో "అభిప్రాయం" నొక్కి కస్టమర్ మాట రాయండి.'); return; } reviewPoster(o); };
 
-/* ---------- UPI payment QR card ---------- */
-async function upiCard(o) {
-  const W = 1080, H = 1350, c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
-  x.fillStyle = '#fffaf0'; x.fillRect(0, 0, W, H); x.fillStyle = '#2f6b26'; x.fillRect(0, 0, W, 230);
-  if (D.logo) { const i = new Image(); await new Promise(r => { i.onload = r; i.onerror = r; i.src = D.logo; }); if (i.width) { x.save(); x.beginPath(); x.arc(130, 115, 80, 0, 7); x.fillStyle = '#fff'; x.fill(); x.clip(); x.drawImage(i, 50, 35, 160, 160); x.restore(); } }
-  let f = SF.fit(x, D.farm, SF.FH, 400, 80, W - 340, 1); SF.lines(x, f.L, f.s, SF.FH, 400, D.logo ? 600 : W / 2, 115 - f.s * .62, 1.24, '#ffffff', null, 0);
-  const amt = tot(o), url = `upi://pay?pa=${encodeURIComponent(D.upi)}&pn=${encodeURIComponent(D.farmEn || 'Farm')}&am=${amt.toFixed(2)}&cu=INR&tn=${encodeURIComponent('Eggs ' + o.trays + ' trays')}`;
-  SF.lines(x, [`${o.name} గారు · ${o.trays} ట్రేలు`], 44, SF.FB, 700, W / 2, 270, 1.3, '#4a2a0c', null, 0);
-  SF.lines(x, ['చెల్లించాల్సిన మొత్తం'], 40, SF.FB, 700, W / 2, 350, 1.3, '#6e5a42', null, 0);
-  SF.lines(x, [rs(amt)], 120, SF.FB, 900, W / 2, 400, 1.2, '#c2410c', null, 0);
-  const q = qrcode(0, 'M'); q.addData(url); q.make(); const n = q.getModuleCount(), qs = 620, qx = (W - qs) / 2, qy = 570, pad = 30, cs = (qs - pad * 2) / n;
-  x.fillStyle = '#fff'; x.shadowColor = 'rgba(0,0,0,.15)'; x.shadowBlur = 30; SF.rr(x, qx, qy, qs, qs, 30); x.fill(); x.shadowColor = 'transparent'; x.fillStyle = '#111';
-  for (let r = 0; r < n; r++) for (let k = 0; k < n; k++) if (q.isDark(r, k)) x.fillRect(qx + pad + k * cs, qy + pad + r * cs, Math.ceil(cs), Math.ceil(cs));
-  SF.lines(x, ['Google Pay / PhonePe / Paytm లో స్కాన్ చేయండి'], 38, SF.FB, 700, W / 2, 1215, 1.3, '#2f6b26', null, 0);
-  SF.lines(x, [`UPI: ${D.upi}`], 34, SF.FB, 400, W / 2, 1272, 1.3, '#6e5a42', null, 0);
+/* ---------- bill image (with UPI QR when money is still due) ---------- */
+async function billCard(o) {
+  const W = 1080, H = 1500, c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
+  const amt = tot(o), due = !o.paid, qr = due && D.upi && window.qrcode;
+  x.fillStyle = '#fffaf0'; x.fillRect(0, 0, W, H);
+  const g = x.createLinearGradient(0, 0, 0, 250); g.addColorStop(0, '#2f6b26'); g.addColorStop(1, '#3f8a33'); x.fillStyle = g; x.fillRect(0, 0, W, 250);
+  if (D.logo) { const i = new Image(); await new Promise(r => { i.onload = r; i.onerror = r; i.src = D.logo; }); if (i.width) { x.save(); x.beginPath(); x.arc(140, 125, 88, 0, 7); x.fillStyle = '#fff'; x.fill(); x.clip(); x.drawImage(i, 52, 37, 176, 176); x.restore(); } }
+  const tx = D.logo ? 620 : W / 2;
+  let f = SF.fit(x, D.farm, SF.FH, 400, 78, W - 360, 1); SF.lines(x, f.L, f.s, SF.FH, 400, tx, 82 - f.s * .5, 1.2, '#ffffff', null, 0);
+  SF.lines(x, [`ఫోన్: ${SF.phFmt()}`], 34, SF.FB, 700, tx, 172, 1.2, '#fff3c4', null, 0);
+  x.fillStyle = '#4a2a0c'; SF.lines(x, ['బిల్లు'], 64, SF.FH, 400, W / 2, 285, 1.2, '#c2410c', null, 0);
+  SF.lines(x, [`${o.name} గారు${o.place ? ' · ' + o.place : ''}`], 42, SF.FB, 700, W / 2, 370, 1.25, '#4a2a0c', null, 0);
+  SF.lines(x, [`తేదీ: ${nice(o.d)} ${String(o.d).slice(0, 4)}`], 32, SF.FB, 400, W / 2, 428, 1.25, '#6e5a42', null, 0);
+  // receipt rows
+  const L = 110, Rr = W - 110; let y = 545;
+  const row = (a, b, big, col) => { x.font = `${big ? 900 : 700} ${big ? 50 : 38}px ${SF.FB}`; x.fillStyle = col || '#2b1d0f'; x.textBaseline = 'alphabetic'; x.textAlign = 'left'; x.fillText(a, L, y); x.textAlign = 'right'; x.fillText(b, Rr, y); x.textAlign = 'left'; y += big ? 80 : 66; };
+  const dash = () => { x.save(); x.strokeStyle = '#d9c29f'; x.lineWidth = 3; x.setLineDash([14, 12]); x.beginPath(); x.moveTo(L, y - 36); x.lineTo(Rr, y - 36); x.stroke(); x.restore(); y += 16; };
+  row(`${D.product || 'గుడ్లు'}  ${o.trays} ట్రే × ₹${o.rate}`, rs(sub(o)));
+  row('డెలివరీ ఛార్జీ', rs(+o.dc || 0));
+  dash(); row('మొత్తం', rs(amt), true, '#c2410c');
+  if (o.when) { SF.lines(x, [`పంపే రోజు: ${o.when}`], 32, SF.FB, 400, W / 2, y - 30, 1.2, '#6e5a42', null, 0); y += 30; }
+  if (!due) {
+    x.save(); x.translate(W / 2, y + 230); x.rotate(-.12); x.strokeStyle = '#2f6b26'; x.lineWidth = 12; SF.rr(x, -330, -110, 660, 220, 40); x.stroke();
+    SF.lines(x, ['చెల్లించారు ✓'], 96, SF.FH, 400, 0, -64, 1.2, '#2f6b26', null, 0); x.restore();
+    SF.lines(x, [o.pd ? `డబ్బు అందిన రోజు: ${nice(o.pd)}` : 'డబ్బు అందింది'], 34, SF.FB, 700, W / 2, y + 400, 1.3, '#6e5a42', null, 0);
+  } else if (qr) {
+    const url = `upi://pay?pa=${encodeURIComponent(D.upi)}&pn=${encodeURIComponent(D.farmEn || 'Farm')}&am=${amt.toFixed(2)}&cu=INR&tn=${encodeURIComponent('Eggs ' + o.trays + ' trays')}`;
+    const q = qrcode(0, 'M'); q.addData(url); q.make(); const n = q.getModuleCount(), qs = 520, qx = (W - qs) / 2, qy = y, pad = 26, cs = (qs - pad * 2) / n;
+    x.fillStyle = '#fff'; x.shadowColor = 'rgba(0,0,0,.15)'; x.shadowBlur = 30; SF.rr(x, qx, qy, qs, qs, 28); x.fill(); x.shadowColor = 'transparent'; x.fillStyle = '#111';
+    for (let r = 0; r < n; r++) for (let k = 0; k < n; k++) if (q.isDark(r, k)) x.fillRect(qx + pad + k * cs, qy + pad + r * cs, Math.ceil(cs), Math.ceil(cs));
+    SF.lines(x, ['Google Pay / PhonePe / Paytm లో స్కాన్ చేయండి'], 36, SF.FB, 700, W / 2, qy + qs + 24, 1.3, '#2f6b26', null, 0);
+    SF.lines(x, [`UPI: ${D.upi}`], 32, SF.FB, 400, W / 2, qy + qs + 78, 1.3, '#6e5a42', null, 0);
+  } else {
+    SF.lines(x, ['చెల్లించడానికి:'], 40, SF.FB, 700, W / 2, y + 40, 1.3, '#2f6b26', null, 0);
+    SF.lines(x, [upiLine()], 40, SF.FB, 700, W / 2, y + 110, 1.3, '#4a2a0c', null, 0);
+    SF.lines(x, ['(UPI ID ని "వివరాలు" లో రాస్తే ఇక్కడ QR వస్తుంది)'], 28, SF.FB, 400, W / 2, y + 180, 1.3, '#9a8466', null, 0);
+  }
+  SF.lines(x, ['మా గుడ్లు కొన్నందుకు ధన్యవాదాలు!'], 38, SF.FB, 700, W / 2, H - 110, 1.3, '#2f6b26', null, 0);
   const b = await new Promise(r => c.toBlob(r, 'image/jpeg', .92));
-  SF.share(b, `upi-${o.name}-${amt}.jpg`, `${o.name} గారు, మొత్తం ${rs(amt)}. ఈ QR ని గ్యాలరీ నుండి Google Pay / PhonePe లో స్కాన్ చేసి చెల్లించొచ్చు 🙏`, 'ohint', () => say('QR సేవ్ కాలేదు. మళ్లీ ప్రయత్నించండి.'));
+  const msg = due ? `${o.name} గారు, మీ బిల్లు: ${o.trays} ట్రేలు, మొత్తం ${rs(amt)}.${qr ? ' ఈ QR ని Google Pay / PhonePe లో స్కాన్ చేసి చెల్లించొచ్చు' : ' ' + upiLine()} 🙏` : `${o.name} గారు, డబ్బులు అందాయి ✅ మీ బిల్లు ఇదిగో. ధన్యవాదాలు 🙏`;
+  SF.share(b, `bill-${o.name}-${amt}.jpg`, msg, 'ohint', () => say('బిల్లు సేవ్ కాలేదు. మళ్లీ ప్రయత్నించండి.'));
 }
+
+/* ---------- paste an order from WhatsApp ---------- */
+const TD = { 'ఒక': 1, 'ఒకటి': 1, 'రెండు': 2, 'మూడు': 3, 'నాలుగు': 4, 'ఐదు': 5, 'ఆరు': 6, 'ఏడు': 7, 'ఎనిమిది': 8, 'తొమ్మిది': 9, 'పది': 10, 'one': 1, 'two': 2, 'three': 3, 'four': 4, 'five': 5, 'six': 6, 'ten': 10 };
+function parseOrder(t) {
+  t = String(t || '').replace(/[*_~]/g, '').replace(/\r/g, '');
+  const r = {}, pick = re => { const m = t.match(re); return m ? m[1].trim() : ''; };
+  r.name = pick(/(?:పేరు|name)\s*[:：-]\s*([^\n]+)/i);
+  let p = pick(/(?:ఫోన్|phone|mobile|నంబర్)\s*[:：-]\s*([+\d][\d\s-]{8,})/i);
+  if (!p) { const m = t.replace(/(\d)[\s-](?=\d)/g, '$1').match(/(?:\+?91)?([6-9]\d{9})(?!\d)/); if (m) p = m[1]; }
+  r.phone = ph10(p);
+  r.place = pick(/(?:ఊరు|town|city|place|village)\s*[:：-]\s*([^\n]+)/i);
+  const addr = pick(/(?:చిరునామా|address)\s*[:：-]\s*([^\n]+)/i);
+  let n = pick(/(?:ట్రేలు|trays?)\s*[:：-]\s*(\d+)/i);
+  if (!n) { const m = t.match(/(\d+)\s*(?:ట్రే|tray)/i); if (m) n = m[1]; }
+  if (!n) { const m = t.match(new RegExp('(' + Object.keys(TD).join('|') + ')\\s*(?:ట్రే|tray)', 'i')); if (m) n = String(TD[m[1].toLowerCase()] || TD[m[1]]); }
+  r.trays = n;
+  const rate = t.match(/ట్రేలు\s*[:：-]\s*\d+\s*[×x*]\s*₹?\s*(\d+)/i); if (rate) r.rate = rate[1];
+  r.when = pick(/(?:ఎప్పుడు|when)\s*[:：-]\s*([^\n]+)/i);
+  const dz = pick(/(?:డజన్లు|dozens?)\s*[:：-]\s*(\d+)/i);
+  r.note = [dz ? 'డజన్లు: ' + dz : '', addr ? 'చిరునామా: ' + addr : ''].filter(Boolean).join(' · ');
+  return r;
+}
+function fillFromPaste(t) {
+  const r = parseOrder(t), got = [];
+  [['name', 'పేరు'], ['phone', 'ఫోన్'], ['place', 'ఊరు'], ['trays', 'ట్రేలు'], ['rate', 'ధర'], ['when', 'ఎప్పుడు'], ['note', 'చిరునామా']].forEach(([k, l]) => { if (r[k]) { $('of-' + k).value = r[k]; got.push(l); } });
+  if (r.phone && !r.name) { const c = customers().find(c => ph10(c.phone) === r.phone); if (c) { $('of-name').value = c.name; if (!r.place && c.place) $('of-place').value = c.place; got.push('పేరు (పాత కస్టమర్)'); } }
+  calc();
+  if (!got.length) { say('ఈ మెసేజ్ లో ఆర్డర్ వివరాలు దొరకలేదు. చేత్తో రాయండి.'); return; }
+  const miss = !$('of-name').value ? ' పేరు రాయండి.' : !$('of-trays').value ? ' ఎన్ని ట్రేలో రాయండి.' : ' సరిచూసి "ఆర్డర్ సేవ్ చేయండి" నొక్కండి.';
+  say('నిండింది ✓ ' + got.join(', ') + '.' + miss);
+  $('opastebox').open = false; $('opaste').value = '';
+  $('oform').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+$('oparse').onclick = () => fillFromPaste($('opaste').value);
+$('opastebtn').onclick = async () => { try { const t = await navigator.clipboard.readText(); if (t) { $('opaste').value = t; fillFromPaste(t); } else say('క్లిప్‌బోర్డ్ ఖాళీగా ఉంది. ముందు వాట్సాప్ లో మెసేజ్ Copy చేయండి.'); } catch (e) { say('ఈ ఫోన్ క్లిప్‌బోర్డ్ ఇవ్వలేదు. పెట్టెలో నొక్కి పట్టి "Paste" చేయండి.'); $('opaste').focus(); } };
+$('opaste').addEventListener('paste', () => setTimeout(() => { if ($('opaste').value.trim()) fillFromPaste($('opaste').value); }, 50));
 
 /* ---------- backup ---------- */
 $('obackup').onclick = () => {
   const data = {}; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.startsWith('sf-')) data[k] = localStorage.getItem(k); }
   const blob = new Blob([JSON.stringify({ app: 'surya-farms', v: 1, at: new Date().toISOString(), data })], { type: 'text/plain' });
+  try { localStorage.setItem('sf-lastbackup', JSON.stringify(today())); } catch (e) {}
   SF.share(blob, `farm-backup-${today()}.txt`, `${D.farm} యాప్ బ్యాకప్ (${nice(today())})`, 'ohint', () => say('బ్యాకప్ సేవ్ కాలేదు.'));
 };
 $('orestore').onchange = async e => {
@@ -184,5 +245,5 @@ $('orestore').onchange = async e => {
 };
 
 clearForm(); renderEggs(); render();
-window.Orders = { refresh: () => { if (!editId && !$('of-rate').value && D.tray) { $('of-rate').value = D.tray; calc(); } renderEggs(); render(); }, _test: { O: () => O } };
+window.Orders = { filter: f => { filt = ['open', 'unpaid', 'all'].includes(f) ? f : 'open'; render(); $('olist').scrollIntoView({ behavior: 'smooth', block: 'start' }); }, parse: parseOrder, refresh: () => { if (!editId && !$('of-rate').value && D.tray) { $('of-rate').value = D.tray; calc(); } renderEggs(); render(); }, _test: { O: () => O } };
 })();

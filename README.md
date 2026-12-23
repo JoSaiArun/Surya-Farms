@@ -14,14 +14,29 @@ The first time a Telugu voice is used, the phone downloads the voice files once 
 
 On this hosted version the green **వాట్సాప్ / షేర్** button sends posters and videos straight to WhatsApp, and the studio can record your own voice with the microphone.
 
+## Customer shop page (optional)
+
+1. In the app open **వివరాలు → మా ఆన్‌లైన్ షాప్ పేజీ**, type the website link from step 4 above, and tap **షాప్ పేజీ తయారు చేయండి**. The phone saves a file called `shop.html`.
+2. Upload `shop.html` to the same GitHub repository (Add file → Upload files → Commit).
+3. The shop link is `https://<your-github-name>.github.io/surya-farms/shop.html`. Customers choose trays, type their name and town, and one button sends the order to the farm's WhatsApp.
+4. Copy that WhatsApp order message, open **ఆర్డర్లు → వాట్సాప్ మెసేజ్ నుండి ఆర్డర్ నింపండి**, paste: the order form fills itself.
+
+Make the file again whenever prices change, and upload it again.
+
+## Big link card in WhatsApp messages
+
+WhatsApp itself adds a big preview card under any link. To send plain messages: in WhatsApp go to **Settings → Privacy → Advanced → Disable link previews** (one time), or tap ✕ on the card before sending. In the app's **సందేశాలు** tab you can also choose **లింక్ వద్దు** (no link at the end).
+
 ## Files
 
-- `index.html` – the app (posters, messages, ideas, details)
+- `index.html` – the app (home, posters, photo collage, messages, ideas, details)
 - `studio.js` – video studio
 - `voice.js` – mic buttons: speak and it types Telugu (needs internet and Chrome)
 - `telugu.js` – the "తె" button: English names/words to Telugu (sentences use the free MyMemory translator when online)
 - `logo.js` – the four farm logo designs
-- `orders.js` – orders book, egg log, reminders, UPI payment QR, backup
+- `orders.js` – orders book, paste-from-WhatsApp, egg log, reminders, bill picture with UPI QR, backup
+- `home.js` – home screen: today's jobs, streak and badges
+- `shop.js` – makes the customer shop page (`shop.html`)
 - `music.js` – background music, generated in the app
 - `tts/` – Telugu voice engine and voice model (the two `.wasm`-named data files are the voice model and the pronunciation data, named that way so every host serves them as plain binary files)
 
