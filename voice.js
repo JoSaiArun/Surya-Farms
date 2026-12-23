@@ -29,9 +29,22 @@
       const had = document.activeElement === el;
       el.parentNode.insertBefore(w, el); w.append(el);
       const b = document.createElement('button'); b.type = 'button'; b.className = 'mic'; b.setAttribute('aria-label', 'మాట్లాడి రాయండి'); b.innerHTML = MIC; w.append(b);
+      if (!el.hasAttribute('data-noten')) { const t = document.createElement('button'); t.type = 'button'; t.className = 'tebtn'; t.textContent = 'తె'; t.setAttribute('aria-label', 'ఇంగ్లీష్ ని తెలుగులోకి మార్చండి'); w.append(t); }
+      mark(w);
       if (had) el.focus();
     });
   }
+  function mark(w) { const el = w.querySelector('input,textarea'); if (el) w.classList.toggle('en', !!w.querySelector('.tebtn') && /[A-Za-z]/.test(el.value)); }
+  document.addEventListener('input', e => { const w = e.target.parentNode; if (w && w.classList && w.classList.contains('micwrap')) mark(w); }, true);
+  document.addEventListener('click', async e => {
+    const t = e.target.closest('.tebtn'); if (!t || !window.TeluguConvert) return; e.preventDefault();
+    const w = t.parentNode, el = w.querySelector('input,textarea'), before = el.value; if (!/[A-Za-z]/.test(before)) return;
+    t.disabled = true; toast('తెలుగులోకి మారుస్తున్నాం…', null, 0);
+    const r = await TeluguConvert.convert(before); t.disabled = false;
+    el.value = r.text; el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true })); mark(w);
+    const undo = () => { el.value = before; el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true })); mark(w); };
+    toast((r.how === 'online' ? 'అనువాదం చేశాం ✓ ' : 'తెలుగులోకి మార్చాం ✓ ') + 'పేర్లు సరిగ్గా రాకపోతే వేలితో సరిచేయండి.', undo, 7000);
+  });
   let pend = 0; new MutationObserver(() => { if (!pend) pend = requestAnimationFrame(() => { pend = 0; scan(); }); }).observe(document.body, { childList: true, subtree: true });
   scan();
 

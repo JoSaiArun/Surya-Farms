@@ -18,6 +18,10 @@ On this hosted version the green **వాట్సాప్ / షేర్** but
 
 - `index.html` – the app (posters, messages, ideas, details)
 - `studio.js` – video studio
+- `voice.js` – mic buttons: speak and it types Telugu (needs internet and Chrome)
+- `telugu.js` – the "తె" button: English names/words to Telugu (sentences use the free MyMemory translator when online)
+- `logo.js` – the four farm logo designs
+- `orders.js` – orders book, egg log, reminders, UPI payment QR, backup
 - `music.js` – background music, generated in the app
 - `tts/` – Telugu voice engine and voice model (the two `.wasm`-named data files are the voice model and the pronunciation data, named that way so every host serves them as plain binary files)
 

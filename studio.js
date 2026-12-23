@@ -529,5 +529,5 @@ $('ytcopy2').onclick = e => SF.copy($('ytdesc').value, e.currentTarget);
 
 renderPlans(); renderControls(); renderScenes();
 { const p = PLANS.find(x => x.id === ST.plan); if (p) say('plandesc', `"${p.n}" ప్లాన్: ప్రతి సీన్ లో "ఏం తీయాలి" చూసి ఫోటో / వీడియో జోడించండి.`); }
-window.Studio = { shown: () => { idleInfo(); cardThumbs(); }, refresh: () => { renderControls(); renderScenes(); }, _test: { scenes: () => scenes, ST, addMany, run, timeline } };
+window.Studio = { fest: k => { ST.fest = k; save(); usePlan('fest', true); renderPlans(); renderControls(); renderScenes(); }, shown: () => { idleInfo(); cardThumbs(); }, refresh: () => { renderControls(); renderScenes(); }, _test: { scenes: () => scenes, ST, addMany, run, timeline } };
 })();

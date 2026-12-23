@@ -45,8 +45,8 @@ label{display:block;font-weight:700;font-size:15px;margin:12px 0 4px;color:var(-
 </div></header>
 
 <style>
-nav.bot{position:fixed;inset:auto 0 0 0;z-index:5;background:var(--bg);border-top:2px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom)}
-nav.bot button{border:0;background:none;min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:13px;font-weight:700;color:var(--mute);cursor:pointer}
+nav.bot{position:fixed;inset:auto 0 0 0;z-index:5;background:var(--bg);border-top:2px solid var(--line);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom)}
+nav.bot button{border:0;background:none;min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;padding:0 2px;font-weight:700;color:var(--mute);cursor:pointer}
 nav.bot button[aria-current=page]{color:var(--sun2)}
 nav.bot svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 @media(min-width:900px){nav.bot{max-width:720px;margin:0 auto;border:2px solid var(--line);border-bottom:0;border-radius:18px 18px 0 0}}
@@ -54,6 +54,7 @@ nav.bot svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;
 <nav class="bot" aria-label="విభాగాలు">
   <button data-nav="poster"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg>పోస్టర్</button>
   <button data-nav="video"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/></svg>వీడియో</button>
+  <button data-nav="orders"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>ఆర్డర్లు</button>
   <button data-nav="messages"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12z"/></svg>సందేశాలు</button>
   <button data-nav="ideas"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>ఐడియాలు</button>
   <button data-nav="details"><svg viewBox="0 0 24 24"><path d="M3 10l9-7 9 7v10a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>వివరాలు</button>
@@ -121,6 +122,7 @@ nav.bot svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;
   <h2>పోస్టర్ తయారు చేయండి</h2>
   <div class="steps"><span><i>1</i>పోస్టర్ ఎంచుకోండి</span><span><i>2</i>ఫోటో, మాటలు మార్చండి</span><span><i>3</i>వాట్సాప్ కి షేర్</span></div>
   <div class="tpls scroll" id="tpls" role="group" aria-label="పోస్టర్ రకాలు"></div>
+  <div id="pfest"></div>
   <div id="pwarn"></div>
   <div class="pgrid">
     <div class="pv">
@@ -276,6 +278,78 @@ nav.bot svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;
 @media(min-width:900px){.msgs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .link{word-break:break-all;font-size:15px;background:var(--bg);border-radius:10px;padding:8px 10px;border:1px solid var(--line)}
 </style>
+<style>
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0 0 14px}
+.stat{background:var(--card);border-radius:16px;padding:12px 14px}.stat small{display:block;color:var(--mute);font-weight:700;font-size:13px}.stat b{display:block;font:900 26px/1.3 "Noto Sans Telugu",sans-serif;color:var(--leaf)}.stat span{font-size:13px;color:var(--mute)}
+.week7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;height:140px;align-items:end;margin-top:12px}
+.week7 .bar{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:2px}
+.week7 .bar span{width:70%;background:linear-gradient(var(--yolk),var(--sun));border-radius:8px 8px 3px 3px;min-height:3px}
+.week7 .bar b{font-size:12px}.week7 .bar small{font-size:12px;color:var(--mute)}
+.orow{display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap}.orow>div{flex:1 1 140px}
+.oform{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}.oform .full{grid-column:1/-1}
+.ocalc{font-weight:900;color:var(--leaf);min-height:1.4em;margin:8px 0}
+.oc{background:var(--bg);border:2px solid var(--line);border-radius:16px;padding:12px;margin:0 0 10px}.oc.done{opacity:.75}
+.oh{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}.oh b{font-size:18px}.oh span{color:var(--mute)}.oh small{margin-inline-start:auto;color:var(--mute)}
+.ol{margin:4px 0 6px}
+.tags2{display:flex;gap:6px;flex-wrap:wrap}.tags2 span{font-size:13px;font-weight:700;border-radius:999px;padding:3px 10px}
+.tags2 .ok{background:light-dark(#e3f3dc,#1f3a18);color:var(--leaf)}.tags2 .todo{background:light-dark(#fff1d0,#3a3112);color:var(--sun2)}.tags2 .late{background:#d9480f;color:#fff}
+.oc .acts .b{flex:1 1 auto}
+.fbbox,.delask{margin-top:10px}
+.rem{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}.rem small{display:block;color:var(--mute)}
+.fest{background:linear-gradient(90deg,#7a0f1d,#d9480f);color:#fff;border-radius:16px;padding:12px 14px;margin:0 0 12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.fest b{font-size:18px}.fest span{flex:1 1 160px}.fest button{background:var(--yolk);color:#3a2208;border:0;border-radius:10px;min-height:40px;padding:4px 12px;font-weight:900;cursor:pointer}
+.cal{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}.cal div{padding:8px 0;border-bottom:1px solid var(--line)}.cal small{color:var(--mute)}
+.logos{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;margin-top:10px}
+.logos button{border:3px solid var(--line);border-radius:16px;background:var(--bg);padding:6px;cursor:pointer;font-weight:700;font-size:13px;display:flex;flex-direction:column;align-items:center;gap:4px;min-height:120px;justify-content:center}
+.logos button img{width:96px;height:96px}.logos button[aria-pressed=true]{border-color:var(--sun);background:light-dark(#fff0dc,#3a2713)}
+.micwrap.en>input,.micwrap.en>textarea{padding-inline-end:106px}
+.tebtn{display:none;position:absolute;inset-inline-end:52px;top:50%;transform:translateY(-50%);width:44px;height:42px;border-radius:12px;border:0;background:var(--sun);color:#fff;font:900 17px "Noto Sans Telugu",sans-serif;cursor:pointer;padding:0}
+.micwrap.ta>.tebtn{top:5px;transform:none}.micwrap.en>.tebtn{display:block}
+</style>
+<section id="orders" class="view wrap" hidden>
+  <h2>ఆర్డర్లు & లెక్కలు</h2>
+  <p class="lead">ఆర్డర్ రాస్తే చాలు: కస్టమర్ కి మెసేజ్ లు, డబ్బు లెక్కలు, మళ్లీ ఆర్డర్ గుర్తు చేయడం అన్నీ యాప్ చూసుకుంటుంది. అన్నీ ఈ ఫోన్ లోనే ఉంటాయి.</p>
+  <div class="stats" id="osum"></div>
+  <p class="hint" id="ohint" role="status"></p>
+  <div class="cols">
+    <div>
+      <div class="card"><h3>కొత్త ఆర్డర్</h3>
+        <form class="oform" id="oform" autocomplete="off">
+          <div class="full"><label for="of-name">కస్టమర్ పేరు</label><input id="of-name" list="custlist" placeholder="ఉదా: ప్రసన్న"><datalist id="custlist"></datalist></div>
+          <div><label for="of-phone">ఫోన్ నంబర్</label><input id="of-phone" type="tel" inputmode="numeric" placeholder="10 అంకెలు"></div>
+          <div><label for="of-place">ఊరు</label><input id="of-place" placeholder="ఉదా: హైదరాబాద్"></div>
+          <div><label for="of-trays">ఎన్ని ట్రేలు?</label><input id="of-trays" type="number" inputmode="decimal" min="0" step="0.5"></div>
+          <div><label for="of-rate">ఒక ట్రే ధర ₹</label><input id="of-rate" type="number" inputmode="numeric" min="0"></div>
+          <div><label for="of-dc">డెలివరీ ఛార్జీ ₹</label><input id="of-dc" type="number" inputmode="numeric" min="0"></div>
+          <div><label for="of-when">పంపే రోజు</label><input id="of-when" placeholder="ఉదా: రేపు ఉదయం"></div>
+          <div class="full"><label for="of-note">బస్సు / కొరియర్ వివరాలు (ఉంటే)</label><input id="of-note" placeholder="ఉదా: ఆరెంజ్ ట్రావెల్స్, సాయంత్రం 7 కి"></div>
+        </form>
+        <p class="ocalc" id="ocalc"></p>
+        <div class="acts"><button class="b pri" type="button" id="osave">ఆర్డర్ సేవ్ చేయండి</button><button class="b" type="button" id="ocancel" hidden>రద్దు</button></div>
+        <div class="warn" id="osaved" hidden style="margin-top:12px"></div>
+      </div>
+      <div class="card"><h3>ఆర్డర్లు</h3>
+        <div class="seg" id="ofilt" style="margin:10px 0"><button data-f="open">పని ఉన్నవి</button><button data-f="unpaid">డబ్బు రావాలి</button><button data-f="all">అన్నీ</button></div>
+        <div id="olist"></div>
+      </div>
+    </div>
+    <div>
+      <div class="card"><h3>ఈరోజు గుడ్ల సేకరణ</h3>
+        <div class="orow" style="margin-top:8px"><div><label for="oeggs">ఎన్ని గుడ్లు?</label><input id="oeggs" type="number" inputmode="numeric" min="0"></div><button class="b pri" id="oeggsave" type="button">సేవ్</button></div>
+        <p class="small" id="oeggsays"></p>
+        <div class="week7" id="oweek" aria-label="ఈ 7 రోజుల గుడ్ల సేకరణ"></div>
+        <p class="small" id="oeggweek"></p>
+      </div>
+      <div class="card" id="oremcard" hidden><h3>మళ్లీ ఆర్డర్ అడగండి</h3><p class="small" style="margin:4px 0 6px">10 రోజులకు పైగా ఆర్డర్ చేయని కస్టమర్లు. ఒక్క నొక్కుతో మర్యాదగా గుర్తు చేయండి.</p><div id="orem"></div></div>
+      <div class="card"><h3>ఆటోమేటిక్ పోస్టర్లు</h3><p class="small" style="margin:4px 0 10px">మీ నిజమైన లెక్కలతో పోస్టర్ తయారవుతుంది.</p>
+        <div class="acts" style="margin-top:0"><button class="b" id="ostock" type="button">ఈరోజు స్టాక్ పోస్టర్</button><button class="b" id="oweekp" type="button">ఈ వారం రిపోర్ట్ పోస్టర్</button><button class="b" id="oreview" type="button">కస్టమర్ మాట పోస్టర్</button></div></div>
+      <div class="card"><h3>బ్యాకప్ (చాలా ముఖ్యం)</h3><p class="small" style="margin:4px 0 10px">ఫోన్ మారినా, బ్రౌజర్ డేటా పోయినా మీ ఆర్డర్లు పోకుండా వారానికి ఒకసారి బ్యాకప్ సేవ్ చేసి వాట్సాప్ లో మీకే పంపుకోండి.</p>
+        <div class="acts" style="margin-top:0"><button class="b" id="obackup" type="button">బ్యాకప్ సేవ్ / షేర్</button><span class="b add">బ్యాకప్ తెచ్చుకో<input type="file" id="orestore" accept=".txt,.json,text/plain,application/json" aria-label="బ్యాకప్ ఫైల్"></span></div>
+        <div class="warn" id="oask" hidden style="margin-top:12px"></div></div>
+    </div>
+  </div>
+</section>
+
 <section id="messages" class="view wrap" hidden>
   <h2>వాట్సాప్ సందేశాలు</h2>
   <p class="lead">కాపీ చేసి వాట్సాప్ లో పేస్ట్ చేయండి, లేదా "వాట్సాప్ లో పంపండి" నొక్కి కస్టమర్ ని ఎంచుకోండి.</p>
@@ -315,6 +389,7 @@ nav.bot svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;
 <section id="ideas" class="view wrap" hidden>
   <h2>ఏం పోస్ట్ చేయాలి?</h2>
   <p class="lead">రోజుకి ఒక్క పోస్ట్ చాలు. ప్రతిరోజూ క్రమం తప్పకుండా పెడితే కస్టమర్లు గుర్తుంచుకుంటారు.</p>
+  <div id="ifest"></div>
   <div class="today" id="today"></div>
   <div class="cols">
     <div class="card"><h3>వారం ప్లాన్</h3><div id="week"></div></div>
@@ -322,6 +397,7 @@ nav.bot svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;
       <div class="card"><h3>మంచి వీడియో / ఫోటో తీయడం ఎలా?</h3><ol class="tips" id="shoot"></ol></div>
       <div class="card"><h3>ఎక్కడ పెట్టాలి?</h3><ul class="tips" id="where"></ul></div>
       <div class="card"><h3>WhatsApp Business యాప్</h3><ul class="tips" id="wab"></ul></div>
+      <div class="card"><h3>పండుగల క్యాలెండర్</h3><div class="cal" id="ical"></div><p class="small">ఆంధ్రప్రదేశ్ ప్రభుత్వ 2027 సెలవుల జాబితా ప్రకారం. రంజాన్, బక్రీద్ తేదీలు చంద్రుడిని బట్టి ఒక రోజు మారొచ్చు.</p></div>
       <div class="card"><h3>YouTube ఛానెల్ మొదలుపెట్టినప్పుడు</h3><ul class="tips" id="ytips"></ul></div>
       <div class="card"><h3>Instagram / YouTube హ్యాష్‌ట్యాగ్‌లు</h3><p class="tags" id="tags"></p><div class="acts"><button class="b" id="tagcopy">కాపీ</button></div></div>
     </div>
@@ -336,8 +412,10 @@ nav.bot svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;
   <h2>మా వివరాలు</h2>
   <p class="lead">ఇక్కడ ఒక్కసారి నింపితే అన్ని పోస్టర్లు, వీడియోలు, సందేశాల్లో ఇవే వస్తాయి. ఈ ఫోన్ లోనే సేవ్ అవుతాయి.</p>
   <div class="card"><h3>మా లోగో</h3>
-    <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:10px"><img id="dlogo" class="hlogo" style="width:72px;height:72px;border-color:var(--line)" alt="లోగో" hidden><span class="b add">లోగో / ఫోటో ఎంచుకోండి<input type="file" id="dlogofile" accept="image/*" aria-label="లోగో ఫోటో"></span><button class="b" id="dlogodel" hidden>తీసేయి</button></div>
-    <p class="small">పిల్లలు గీసిన బొమ్మ ఫోటో అయినా సరే! పోస్టర్ల పైన ఎడమ మూలలో, యాప్ పైన కనిపిస్తుంది.</p></div>
+    <p class="small" style="margin:4px 0 0">ఒకటి ఎంచుకోండి – మీ ఫార్మ్ పేరుతో తయారవుతుంది. పోస్టర్లు, వీడియోలు, యాప్ అన్నింటిలో వస్తుంది.</p>
+    <div class="logos" id="dlogos"></div>
+    <div class="acts"><span class="b add">పిల్లలు గీసిన బొమ్మ / ఫోటో<input type="file" id="dlogofile" accept="image/*" aria-label="లోగో ఫోటో"></span><button class="b" id="dlogobig">ప్రింట్ కోసం పెద్ద లోగో సేవ్</button></div>
+    <img id="dlogo" alt="" hidden><button id="dlogodel" hidden></button></div>
   <div class="card"><div class="dgrid" id="dform"></div></div>
   <div class="acts"><button class="b" id="dreset">మొదటి వివరాలకు మార్చు</button></div>
   <div class="card" style="margin-top:16px"><h3>మాట్లాడి రాయడం</h3>
@@ -374,6 +452,7 @@ nav.bot svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;
   <div id="telemic"><label for="telefile" style="color:#d8c9b0">లేదా ఫోన్ రికార్డర్ లో రికార్డ్ చేసిన ఆడియో ఫైల్ ఎంచుకోండి</label><input type="file" id="telefile" accept="audio/*"></div></div>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script src="logo.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i);
@@ -381,8 +460,8 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 
 /* ---------- farm details ---------- */
-const DEF={farm:'సూర్య ఫార్మ్\u200cస్',product:'నాటు కోడి గుడ్లు',phone:'9676424040',owner:'J జగదీష్ కుమార్',place:'కొయ్యలగూడెం, పశ్చిమ గోదావరి జిల్లా, ఆంధ్రప్రదేశ్',hens:'300',egg:'',dozen:'',tray:'',dnote:'డెలివరీ ఛార్జీ దూరాన్ని బట్టి ఉంటుంది',upi:'',family:'',logo:''};
-const DF=[['family','ఈ యాప్ ఎవరిది? (మీ కుటుంబం / పిల్లల పేర్లు)'],['farm','ఫార్మ్ పేరు'],['product','ఏం అమ్ముతారు?'],['phone','ఫోన్ / వాట్సాప్ నంబర్','tel'],['owner','యజమాని పేరు'],['place','ఊరు, జిల్లా, రాష్ట్రం'],['hens','ఎన్ని కోళ్లు ఉన్నాయి?','number'],['tray','1 ట్రే (30 గుడ్లు) ధర ₹','number'],['dozen','డజను (12 గుడ్లు) ధర ₹','number'],['egg','1 గుడ్డు ధర ₹','number'],['dnote','డెలివరీ గురించి ఒక మాట'],['upi','UPI ID (డబ్బులు తీసుకోవడానికి)']];
+const DEF={farm:'సూర్య ఫార్మ్\u200cస్',product:'నాటు కోడి గుడ్లు',phone:'9676424040',owner:'J జగదీష్ కుమార్',place:'కొయ్యలగూడెం, పశ్చిమ గోదావరి జిల్లా, ఆంధ్రప్రదేశ్',hens:'300',egg:'',dozen:'',tray:'',dnote:'డెలివరీ ఛార్జీ దూరాన్ని బట్టి ఉంటుంది',upi:'',family:'',logo:'',farmEn:'SURYA FARMS',logoStyle:''};
+const DF=[['family','ఈ యాప్ ఎవరిది? (మీ కుటుంబం / పిల్లల పేర్లు)'],['farm','ఫార్మ్ పేరు'],['farmEn','ఫార్మ్ పేరు English లో (లోగో, UPI కోసం)'],['product','ఏం అమ్ముతారు?'],['phone','ఫోన్ / వాట్సాప్ నంబర్','tel'],['owner','యజమాని పేరు'],['place','ఊరు, జిల్లా, రాష్ట్రం'],['hens','ఎన్ని కోళ్లు ఉన్నాయి?','number'],['tray','1 ట్రే (30 గుడ్లు) ధర ₹','number'],['dozen','డజను (12 గుడ్లు) ధర ₹','number'],['egg','1 గుడ్డు ధర ₹','number'],['dnote','డెలివరీ గురించి ఒక మాట'],['upi','UPI ID (డబ్బులు తీసుకోవడానికి)']];
 const D=Object.assign({},DEF,LS.get('sf-details-v1',{}));
 const ph=()=>String(D.phone).replace(/\D/g,'').slice(-10);
 const phFmt=()=>{const p=ph();return p.length===10?p.slice(0,5)+' '+p.slice(5):D.phone};
@@ -405,9 +484,17 @@ const FEST={
   vinayaka:{n:'వినాయక చవితి',g:'వినాయక చవితి శుభాకాంక్షలు',i:'diya'},
   dasara:{n:'దసరా',g:'దసరా శుభాకాంక్షలు',i:'diya'},
   diwali:{n:'దీపావళి',g:'దీపావళి శుభాకాంక్షలు',i:'diya'},
-  christmas:{n:'క్రిస్మస్',g:'క్రిస్మస్ శుభాకాంక్షలు',i:'star'}
+  christmas:{n:'క్రిస్మస్',g:'క్రిస్మస్ శుభాకాంక్షలు',i:'star'},
+  sivaratri:{n:'మహా శివరాత్రి',g:'మహా శివరాత్రి శుభాకాంక్షలు',i:'diya'},
+  bakrid:{n:'బక్రీద్',g:'బక్రీద్ శుభాకాంక్షలు',i:'moon'},
+  varalakshmi:{n:'వరలక్ష్మీ వ్రతం',g:'వరలక్ష్మీ వ్రతం శుభాకాంక్షలు',i:'diya'},
+  krishna:{n:'శ్రీ కృష్ణాష్టమి',g:'శ్రీ కృష్ణాష్టమి శుభాకాంక్షలు',i:'diya'}
 };
-const defFest=()=>{const d=new Date(),m=d.getMonth()+1,x=d.getDate();if(m===12&&x<=25)return'christmas';if((m===12&&x>25)||(m===1&&x<2))return'newyear';if(m===1&&x<=16)return'sankranti';if(m===1)return'republic';if(m===8&&x<=15)return'independence';return'sankranti'};
+const FESTCAL=[['christmas','2026-12-25'],['newyear','2027-01-01'],['sankranti','2027-01-15'],['republic','2027-01-26'],['sivaratri','2027-03-06'],['ramzan','2027-03-10'],['ugadi','2027-04-07'],['ramanavami','2027-04-15'],['bakrid','2027-05-17'],['varalakshmi','2027-08-13'],['independence','2027-08-15'],['krishna','2027-08-24'],['vinayaka','2027-09-04'],['dasara','2027-10-09'],['diwali','2027-10-29'],['christmas','2027-12-25'],['newyear','2028-01-01']];
+const TMON=['జనవరి','ఫిబ్రవరి','మార్చి','ఏప్రిల్','మే','జూన్','జూలై','ఆగస్టు','సెప్టెంబర్','అక్టోబర్','నవంబర్','డిసెంబర్'],TDAY=['ఆదివారం','సోమవారం','మంగళవారం','బుధవారం','గురువారం','శుక్రవారం','శనివారం'];
+const upcoming=n=>{const t=new Date();t.setHours(0,0,0,0);return FESTCAL.map(([k,d])=>{const dt=new Date(d+'T00:00');return{k,dt,days:Math.round((dt-t)/864e5)}}).filter(f=>f.days>=0).slice(0,n)};
+const fdate=dt=>`${TMON[dt.getMonth()]} ${dt.getDate()}, ${TDAY[dt.getDay()]}`;
+const defFest=()=>{const u=upcoming(1)[0];if(u&&u.days<=30)return u.k;const d=new Date(),m=d.getMonth()+1,x=d.getDate();if(m===12&&x<=25)return'christmas';if((m===12&&x>25)||(m===1&&x<2))return'newyear';if(m===1&&x<=16)return'sankranti';if(m===1)return'republic';if(m===8&&x<=15)return'independence';return'sankranti'};
 const nextYear=()=>{const d=new Date();return d.getMonth()>=10?d.getFullYear()+1:d.getFullYear()};
 
 /* ---------- poster templates ---------- */
@@ -439,6 +526,9 @@ const TPL={
   recipe:{n:'వంటకం',e:'Recipe idea',art:'basket',alts:[{head:'నాటు కోడి గుడ్డు పులుసు',items:'గుడ్లు 4 • ఉల్లిపాయలు 2 • టమాటాలు 2 • చింతపండు రసం • కారం, ఉప్పు, పసుపు'},{head:'గుడ్డు కూర',items:'గుడ్లు 4 • ఉల్లిపాయలు 2 • టమాటా 1 • అల్లం వెల్లుల్లి ముద్ద • కారం, గరం మసాలా'},{head:'గుడ్డు అట్టు (ఆమ్లెట్)',items:'గుడ్లు 2 • ఉల్లిపాయ 1 • పచ్చిమిర్చి 2 • కొత్తిమీర • ఉప్పు, మిరియాల పొడి'},{head:'గుడ్డు ఫ్రై',items:'ఉడికించిన గుడ్లు 4 • కారం • పసుపు • ఉప్పు • కరివేపాకు • నూనె'}],
     f:[['head','వంటకం పేరు','నాటు కోడి గుడ్డు పులుసు'],['items','కావాల్సినవి','గుడ్లు 4 • ఉల్లిపాయలు 2 • టమాటాలు 2 • చింతపండు రసం • కారం, ఉప్పు, పసుపు'],['sub','చిన్న మాట','మా తాజా నాటు కోడి గుడ్లతో చేస్తే రుచి ఇంకా బాగుంటుంది!']],
     els:v=>[{r:'tag',t:'ఈరోజు వంటకం'},{r:'h1',t:v.head},{r:'h3',t:v.items},{r:'sub',t:v.sub}]},
+  review:{n:'కస్టమర్ మాట',e:'Customer review',art:'basket',
+    f:[['quote','కస్టమర్ చెప్పిన మాట (నిజమైనది, వారి అనుమతితో)','',null,()=>'ఖాళీగా ఉంటే "మీ అభిప్రాయం చెప్పండి" పోస్టర్ వస్తుంది'],['who','ఎవరు?','',null,()=>'ఉదా: లక్ష్మి గారు'],['place','ఊరు','']],
+    els:v=>v.quote&&v.quote.trim()?[{r:'tag',t:'మా కస్టమర్ మాట'},{r:'h1',t:'“'+v.quote.trim()+'”'},{r:'h3',t:v.who?('– '+v.who+(v.place?', '+v.place:'')):''},{r:'chip',t:'మీరు కూడా రుచి చూడండి!'}]:[{r:'tag',t:'మీ మాట మాకు ముఖ్యం'},{r:'h1',t:'మా గుడ్లు ఎలా ఉన్నాయి?'},{r:'sub',t:'మీ అభిప్రాయం ఒక్క లైన్ లో వాట్సాప్ లో చెప్పండి'},{r:'chip',t:phFmt()}]},
   custom:{n:'మీ సొంత మాట',e:'Your own',art:'basket',alts:[{head:'మా పొలం నుండి మీ కుటుంబానికి'},{head:'మంచి ఆహారం – మంచి ఆరోగ్యం'},{head:'సహజంగా పెంచిన కోళ్లు, సహజమైన గుడ్లు'},{head:'ప్రతి గుడ్డులో మా కష్టం, మా నమ్మకం'}],
     f:[['head','పెద్ద మాట','మా పొలం నుండి మీ కుటుంబానికి'],['sub','చిన్న మాట','సహజమైన రుచి, సంపూర్ణ పోషణ'],['chip','కింద పట్టీ (ఖాళీగా వదలొచ్చు)','మంచి ఆహారం – మంచి ఆరోగ్యం']],
     els:v=>[{r:'h1',t:v.head},{r:'sub',t:v.sub},{r:'chip',t:v.chip}]}
@@ -583,13 +673,13 @@ const PIN=new Path2D('M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.8
 function icon(x,p,a,b,s,col){x.save();x.translate(a-s/2,b-s/2);x.scale(s/24,s/24);x.fillStyle=col;x.fill(p);x.restore()}
 function qr(x,a,b,s){if(!window.qrcode)return;const q=qrcode(0,'M');q.addData(waLink());q.make();const n=q.getModuleCount();x.fillStyle='#fff';rr(x,a,b,s,s,s*.06);x.fill();const pad=s*.07,c=(s-pad*2)/n;x.fillStyle='#111';for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(q.isDark(r,k))x.fillRect(a+pad+k*c,b+pad+r*c,Math.ceil(c),Math.ceil(c))}
 function brand(x,W,S,p,top){
-  const lw=logoImg?S.brand*1.3+24:0,f=fit(x,D.farm||'మా ఫార్మ్',FH,400,S.brand,W-S.m*2-lw*2,1),cy=top+f.s*.62;font(x,400,f.s,FH);x.textAlign='center';x.textBaseline='middle';
+  const lw=logoImg?S.brand*1.44+24:0,f=fit(x,D.farm||'మా ఫార్మ్',FH,400,S.brand,W-S.m*2-lw*2,1),cy=top+f.s*.62;font(x,400,f.s,FH);x.textAlign='center';x.textBaseline='middle';
   x.save();if(p){x.shadowColor='rgba(0,0,0,.7)';x.shadowBlur=f.s*.3;x.fillStyle='#ffffff';x.fillText(f.L[0],W/2,cy)}
   else{x.shadowColor='rgba(120,50,0,.35)';x.shadowBlur=f.s*.2;x.shadowOffsetY=f.s*.06;x.lineJoin='round';x.lineWidth=f.s*.2;x.strokeStyle=TH.stroke;x.strokeText(f.L[0],W/2,cy);x.shadowColor='transparent';const g=x.createLinearGradient(0,cy-f.s*.5,0,cy+f.s*.5);g.addColorStop(0,TH.title[0]);g.addColorStop(1,TH.title[1]);x.fillStyle=g;x.fillText(f.L[0],W/2,cy)}
   x.restore();
   const y=top+S.brand*1.24,pf=fit(x,D.product||'నాటు కోడి గుడ్లు',FB,700,S.pill,W-S.m*2-80,1);font(x,700,pf.s,FB);const pw=x.measureText(pf.L[0]).width+pf.s*1.6,phh=pf.s*1.75;
   x.save();x.shadowColor='rgba(0,0,0,.2)';x.shadowBlur=10;rr(x,W/2-pw/2,y,pw,phh,phh/2);x.fillStyle=p?C.green:TH.foot;x.fill();x.restore();
-  if(logoImg){const r=S.brand*.65,lx=S.m+r,ly=top+r;x.save();x.shadowColor='rgba(0,0,0,.3)';x.shadowBlur=14;x.beginPath();x.arc(lx,ly,r+6,0,7);x.fillStyle='#ffffff';x.fill();x.restore();x.save();x.beginPath();x.arc(lx,ly,r,0,7);x.clip();const iw=logoImg.width,ih=logoImg.height,k=Math.max(2*r/iw,2*r/ih);x.drawImage(logoImg,lx-iw*k/2,ly-ih*k/2,iw*k,ih*k);x.restore()}lines(x,pf.L,pf.s,FB,700,W/2,y+(phh-pf.s*1.3)/2,1.3,'#ffffff',null,0);
+  if(logoImg){const r=S.brand*.72,lx=S.m+r,ly=top+r*.92;x.save();x.shadowColor='rgba(0,0,0,.3)';x.shadowBlur=14;x.beginPath();x.arc(lx,ly,r+6,0,7);x.fillStyle='#ffffff';x.fill();x.restore();x.save();x.beginPath();x.arc(lx,ly,r,0,7);x.clip();const iw=logoImg.width,ih=logoImg.height,k=Math.max(2*r/iw,2*r/ih);x.drawImage(logoImg,lx-iw*k/2,ly-ih*k/2,iw*k,ih*k);x.restore()}lines(x,pf.L,pf.s,FB,700,W/2,y+(phh-pf.s*1.3)/2,1.3,'#ffffff',null,0);
   return y+phh}
 function footer(x,W,H,S,p,withQR){
   const m=S.m,h=S.foot,a=m,y=H-m-h,w=W-2*m;
@@ -769,7 +859,7 @@ function msgs(){const o=order(),upi=D.upi?`UPI: ${D.upi}`:'UPI / ఫోన్ �
   ['కొత్త గ్రూప్ లో పరిచయం','ముందు గ్రూప్ అడ్మిన్ అనుమతి తీసుకోండి',`నమస్కారం 🙏 మేము ${town()} నుండి ${D.farm}.\nమా పొలంలో ${D.hens||'___'} కి పైగా నాటు కోళ్లను సహజ పద్ధతిలో పెంచుతున్నాం.\nప్రతిరోజూ తాజా ${D.product} ఆంధ్రప్రదేశ్ & తెలంగాణ అంతటా పంపిస్తాం.\n📞 ${phFmt()} (${D.owner})\n👉 ${orderLink()}`],
   ['పాలు – ముందుగా పేర్లు','డెయిరీ మొదలుపెట్టే ముందు',`🥛 త్వరలో ${D.farm} నుండి స్వచ్ఛమైన గేదె & ఆవు పాలు, పెరుగు, నెయ్యి!\n${town()} చుట్టుపక్కల ఇంటికే అందిస్తాం.\nముందుగా పేరు ఇచ్చిన వారికి మొదటి ప్రాధాన్యత.\nఆసక్తి ఉంటే "పాలు" అని మెసేజ్ పెట్టండి: ${phFmt()}`]]}
 let MS=[];
-function buildMsgs(){MS=msgs();$('msglist').innerHTML=MS.map(([h,w,t],i)=>`<div class="msg"><h3>${esc(h)}</h3><p class="when">${esc(w)}</p><div class="txt">${esc(t)}</div><div class="acts"><button class="b" data-cp="${i}">కాపీ</button><a class="b pri" href="https://wa.me/?text=${encodeURIComponent(t)}" target="_blank" rel="noopener">వాట్సాప్ లో పంపండి</a></div></div>`).join('');$('walink').textContent=orderLink()}
+function buildMsgs(){MS=msgs();$('msglist').innerHTML=MS.map(([h,w,t],i)=>`<div class="msg"><h3>${esc(h)}</h3><p class="when">${esc(w)}</p><div class="txt">${esc(t)}</div><div class="acts"><button class="b" data-cp="${i}">కాపీ</button><a class="b pri" href="https://api.whatsapp.com/send?text=${encodeURIComponent(t)}" target="_blank" rel="noopener">వాట్సాప్ లో పంపండి</a></div></div>`).join('');$('walink').textContent=orderLink()}
 $('msglist').addEventListener('click',e=>{const b=e.target.closest('[data-cp]');if(b)copy(MS[+b.dataset.cp][2],b)});
 ['o-name','o-trays','o-dc','o-date'].forEach(i=>$(i).addEventListener('input',buildMsgs));
 $('wacopy').onclick=e=>copy(orderLink(),e.currentTarget);
@@ -787,43 +877,55 @@ const SHOOT=['ఫోన్ నిలువుగా పట్టుకుని 
 const WHERE=['<b>వాట్సాప్ స్టేటస్</b> – రోజూ 1–2. మీ నంబర్ సేవ్ చేసుకున్నవాళ్లకే కనిపిస్తుంది, అందుకే ప్రతి కస్టమర్ ని నంబర్ సేవ్ చేసుకోమని అడగండి.','<b>వాట్సాప్ గ్రూపులు</b> – కాలనీ, అపార్ట్మెంట్, ఊరి గ్రూపుల్లో. ముందు అడ్మిన్ అనుమతి తీసుకోండి; వారానికి 2–3 సార్లకు మించి పెట్టకండి.','<b>Instagram రీల్స్ & YouTube షార్ట్స్</b> – అదే నిలువు వీడియో రెండింటిలో పెట్టండి. Bio లో వాట్సాప్ ఆర్డర్ లింక్ పెట్టండి.','<b>Facebook</b> – జిల్లా, హైదరాబాద్, విజయవాడ buy & sell గ్రూపులు, Marketplace.','<b>Google Maps</b> – "Google Business Profile" ఉచితంగా పెడితే దగ్గర్లో వెతికేవాళ్లకు మీ ఫార్మ్ కనిపిస్తుంది.'];
 const YT=['ఛానెల్ పేరు: ఫార్మ్ పేరు + "నాటు కోడి గుడ్లు". ప్రొఫైల్ ఫోటోగా గుడ్ల ట్రే లేదా మీ లోగో పెట్టండి.','వారానికి ఒక పెద్ద వీడియో (స్టూడియోలో YouTube 16:9, 1–3 నిమిషాలు) + రోజూ ఒక చిన్న షార్ట్ (9:16).','టైటిల్ లో తెలుగు, ఇంగ్లీష్ రెండూ: "నాటు కోడి గుడ్లు ఎలా సేకరిస్తాం | Country eggs farm Andhra Pradesh".','స్టూడియో ఇచ్చే వివరణ కాపీ చేసి పెట్టండి – అందులో ఫోన్ నంబర్, వాట్సాప్ లింక్ ఉంటాయి.','ప్లేలిస్టులు: "మా ఫార్మ్", "కోళ్ల పెంపకం", "పాలు & పెరుగు" (డెయిరీ మొదలయ్యాక).','ప్రతి కామెంట్ కి జవాబు ఇవ్వండి – కొత్త ఛానెల్ కి అదే పెద్ద బలం.'];
 const WAB=['అదే నంబర్ తో ఉచిత "WhatsApp Business" యాప్ కి మారండి.','<b>Catalog</b>: గుడ్ల ట్రే ఫోటో, ధర పెట్టండి – కస్టమర్లు చూసి ఆర్డర్ చేస్తారు.','<b>Quick replies</b>: "/price" అని టైప్ చేస్తే ధరల మెసేజ్ వచ్చేలా సెట్ చేయండి (ఇక్కడి సందేశాలు కాపీ చేసి పెట్టండి).','<b>Labels</b>: కొత్త ఆర్డర్ • డబ్బులు వచ్చాయి • పంపించాం – ఎవరికి ఏం పెండింగ్ ఉందో తెలుస్తుంది.','<b>Away message</b>: రాత్రి వచ్చే మెసేజ్ లకు "ఉదయం జవాబు ఇస్తాం" అని ఆటో జవాబు.','<b>Broadcast list</b>: ఒకేసారి చాలా మంది కస్టమర్లకు పంపొచ్చు (మీ నంబర్ సేవ్ చేసుకున్నవాళ్లకే వెళ్తుంది).'];
+function festHTML(){const u=upcoming(2).filter(f=>f.days<=14);return u.map(f=>`<div class="fest"><span><b>${FEST[f.k].n}</b> – ${fdate(f.dt)} · ${f.days===0?'ఈరోజే!':f.days===1?'రేపే!':'ఇంకా '+f.days+' రోజులు'}</span><button data-fest="${f.k}" data-to="poster">పండుగ పోస్టర్</button><button data-fest="${f.k}" data-to="video">పండుగ వీడియో</button></div>`).join('')}
+function renderFest(){const h=festHTML();$('pfest').innerHTML=h;$('ifest').innerHTML=h;$('ical').innerHTML=upcoming(10).map(f=>`<div><b>${FEST[f.k].n}</b><br><small>${fdate(f.dt)}</small></div><div><small>${f.days===0?'ఈరోజే':f.days+' రోజుల్లో'}</small></div>`).join('')}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-fest]');if(!b)return;const k=b.dataset.fest;if(b.dataset.to==='video'){window.Studio&&Studio.fest&&Studio.fest(k);go('video')}else{(P.v.festival??={}).fest=k;P.v.festival.greet='';saveP();go('poster:festival')}});
 function buildIdeas(){const wd=new Date().getDay(),[d,t,h,go]=WEEK[wd];
-  $('today').innerHTML=`<p style="margin:0;font-weight:700;opacity:.9">ఈరోజు (${d})</p><h3>${t}</h3><p>${h}</p><button class="b" data-go="${go==='video'?'video':'poster:'+go}">${go==='video'?'వీడియో తయారు చేయండి':'ఈ పోస్టర్ తయారు చేయండి'}</button>`;
+  $('today').innerHTML=`<p style="margin:0;font-weight:700;opacity:.9">ఈరోజు (${d})</p><h3>${t}</h3><p>${h}</p><button class="b" data-go="${go==='video'?'video':'today'}">${go==='video'?'వీడియో తయారు చేయండి':'ఒక్క నొక్కుతో ఈరోజు పోస్టర్'}</button>`;
+  renderFest();
   $('week').innerHTML=WEEK.map(([d,t,h],i)=>`<div class="day${i===wd?' now':''}"><b>${d}</b><div><p style="font-weight:700">${t}</p><p class="small" style="margin:2px 0 0">${h}</p></div></div>`).join('');
   $('shoot').innerHTML=SHOOT.map(s=>`<li>${s}</li>`).join('');$('where').innerHTML=WHERE.map(s=>`<li>${s}</li>`).join('');$('wab').innerHTML=WAB.map(s=>`<li>${s}</li>`).join('');$('ytips').innerHTML=YT.map(s=>`<li>${esc(s)}</li>`).join('');$('tags').textContent=TAGS}
 $('tagcopy').onclick=e=>copy(TAGS,e.currentTarget);
 
 /* ---------- details ---------- */
-function buildD(){$('dform').innerHTML=DF.map(([k,l,t])=>`<div><label for="d-${k}">${l}</label><input id="d-${k}" data-d="${k}" type="${t==='number'?'number':t==='tel'?'tel':'text'}"${t==='number'||t==='tel'?' inputmode="numeric"':''} value="${esc(D[k])}"></div>`).join('')}
-function header(){$('appname').textContent=D.farm||'మా ఫార్మ్';$('appsub').textContent=(D.family?D.family+' · ':'')+'ప్రకటనల యాప్ · పోస్టర్లు, వీడియోలు, సందేశాలు';$('applogo').hidden=!D.logo;$('applogo0').style.display=D.logo?'none':'';if(D.logo)$('applogo').src=D.logo;$('dlogo').hidden=!D.logo;$('dlogodel').hidden=!D.logo;if(D.logo)$('dlogo').src=D.logo}
-function dChanged(){try{localStorage.setItem('sf-details-v1',JSON.stringify(D))}catch(e){}header();sched();buildMsgs();window.Studio&&Studio.refresh()}
-$('dlogofile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const img=await loadImg(f),s=Math.min(img.width,img.height),c=document.createElement('canvas');c.width=c.height=320;c.getContext('2d').drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,320,320);D.logo=c.toDataURL('image/jpeg',.85);loadLogo();dChanged()}catch(er){}};
-$('dlogodel').onclick=()=>{D.logo='';loadLogo();dChanged();draw()};
+function buildD(){$('dform').innerHTML=DF.map(([k,l,t])=>`<div><label for="d-${k}">${l}</label><input id="d-${k}" data-d="${k}" type="${t==='number'?'number':t==='tel'?'tel':'text'}"${t==='number'||t==='tel'?' inputmode="numeric"':''}${k==='upi'||k==='farmEn'?' data-noten':''}${k==='upi'?' data-nomic':''} value="${esc(D[k])}"></div>`).join('')}
+function header(){$('appname').textContent=D.farm||'మా ఫార్మ్';$('appsub').textContent=(D.family?D.family+' · ':'')+'ప్రకటనల యాప్ · పోస్టర్లు, వీడియోలు, సందేశాలు';$('applogo').hidden=!D.logo;$('applogo0').style.display=D.logo?'none':'';if(D.logo)$('applogo').src=D.logo;}
+function dChanged(){try{localStorage.setItem('sf-details-v1',JSON.stringify(D))}catch(e){}header();sched();buildMsgs();window.Studio&&Studio.refresh();clearTimeout(lgT);lgT=setTimeout(()=>{if(D.logoStyle&&D.logoStyle!=='photo'&&D.logoStyle!=='none'){applyLogo();renderLogos();draw()}},400)}
+$('dlogofile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const img=await loadImg(f),s=Math.min(img.width,img.height),c=document.createElement('canvas');c.width=c.height=320;c.getContext('2d').drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,320,320);D.logo=c.toDataURL('image/jpeg',.85);D.logoStyle='photo';loadLogo();dChanged();renderLogos()}catch(er){}};
+$('dlogodel').onclick=()=>{D.logo='';D.logoStyle='none';loadLogo();dChanged();renderLogos()};
+const logoOpts=()=>({te:D.farm,en:D.farmEn||'',sub:D.product});
+function applyLogo(){if(!window.FarmLogo)return;if(!D.logoStyle)D.logoStyle=D.logo?'photo':'nature';if(D.logoStyle==='none'){D.logo=''}else if(D.logoStyle!=='photo'){D.logo=FarmLogo.render(D.logoStyle,logoOpts(),360).toDataURL('image/png')}try{localStorage.setItem('sf-details-v1',JSON.stringify(D))}catch(e){}loadLogo();header()}
+function renderLogos(){if(!window.FarmLogo)return;const o=logoOpts();$('dlogos').innerHTML=FarmLogo.STYLES.map(s=>`<button data-ls="${s.id}" aria-pressed="${D.logoStyle===s.id}"><img src="${FarmLogo.render(s.id,o,192).toDataURL('image/png')}" alt="">${s.n}</button>`).join('')+(D.logoStyle==='photo'&&D.logo?`<button data-ls="photo" aria-pressed="true"><img src="${D.logo}" alt="" style="border-radius:50%">మీ ఫోటో</button>`:'')+`<button data-ls="none" aria-pressed="${D.logoStyle==='none'}"><span style="font-size:15px">లోగో వద్దు</span></button>`}
+$('dlogos').onclick=e=>{const b=e.target.closest('[data-ls]');if(!b)return;const k=b.dataset.ls;if(k==='photo')return;D.logoStyle=k;applyLogo();renderLogos();draw();window.Studio&&Studio.refresh()};
+$('dlogobig').onclick=async()=>{if(!D.logo)return;let c;if(D.logoStyle&&D.logoStyle!=='photo'&&window.FarmLogo)c=FarmLogo.render(D.logoStyle,logoOpts(),1200);else{c=document.createElement('canvas');c.width=c.height=320;const i=new Image();await new Promise(r=>{i.onload=r;i.src=D.logo});c.getContext('2d').drawImage(i,0,0,320,320)}const b=await toBlob(c,'image/png');save(b,`logo-${stamp()}.png`,'phint',()=>{})};
+let lgT=0;
 {const ml=()=>{try{return localStorage.getItem('sf-mic-lang')||'te'}catch(e){return'te'}};segs('miclang',ml());$('miclang').onclick=e=>{const b=e.target.closest('button');if(!b)return;try{localStorage.setItem('sf-mic-lang',b.dataset.v)}catch(er){}segs('miclang',b.dataset.v)}}
 $('dform').addEventListener('input',e=>{const k=e.target.dataset.d;if(!k)return;D[k]=e.target.value;dChanged()});
 $('dreset').onclick=()=>{const keep={logo:D.logo,family:D.family};Object.assign(D,DEF,keep);buildD();dChanged()};
 
 /* ---------- navigation ---------- */
-const VIEWS=['poster','video','messages','ideas','details'];
-function show(v){if(!VIEWS.includes(v))v='poster';VIEWS.forEach(n=>{$(n).hidden=n!==v;document.querySelector(`[data-nav="${n}"]`).setAttribute('aria-current',n===v?'page':'false')});if(v==='messages')buildMsgs();if(v==='video'&&window.Studio)Studio.shown();window.scrollTo(0,0)}
-function go(t){const [v,k]=t.split(':');if(k&&TPL[k]){P.tpl=k;saveP();buildTpls();buildFields();draw()}if(location.hash==='#'+v)show(v);else location.hash=v}
+const VIEWS=['poster','video','orders','messages','ideas','details'];
+function show(v){if(!VIEWS.includes(v))v='poster';VIEWS.forEach(n=>{$(n).hidden=n!==v;document.querySelector(`[data-nav="${n}"]`).setAttribute('aria-current',n===v?'page':'false')});if(v==='messages')buildMsgs();if(v==='video'&&window.Studio)Studio.shown();if(v==='orders'&&window.Orders)Orders.refresh();window.scrollTo(0,0)}
+function go(t){if(t==='today'){const tpl=WEEK[new Date().getDay()][3];if(TPL[tpl]){P.tpl=tpl;const ks=Object.keys(THEMES).filter(k=>k!==P.theme);P.theme=ks[Math.floor(Math.random()*ks.length)];const tv=(P.v[tpl]??={}),a=TPL[tpl].alts;if(a)Object.assign(tv,a[Math.floor(Math.random()*a.length)]);if(tpl==='fresh'){try{const e=JSON.parse(localStorage.getItem('sf-eggs-v1')||'{}'),z=n=>String(n).padStart(2,'0'),d=new Date(),k=`${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}`;if(+e[k])tv.stock=String(Math.floor(+e[k]/30))}catch(er){}}saveP();renderThemes()}t='poster'}const [v,k]=t.split(':');if(k&&TPL[k]){P.tpl=k;saveP();buildTpls();buildFields();draw()}if(location.hash==='#'+v)show(v);else location.hash=v}
 document.querySelector('nav.bot').onclick=e=>{const b=e.target.closest('[data-nav]');if(b)go(b.dataset.nav)};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
 addEventListener('hashchange',()=>show(location.hash.slice(1)));
 
 /* ---------- start ---------- */
-header();loadLogo();renderThemes();renderGal();
+header();loadLogo();renderThemes();renderGal();renderFest();renderLogos();
 buildTpls();buildFields();buildD();buildIdeas();renderLib();segs('pfmt',P.fmt);$('pqr').checked=!!P.qr;
 if(!window.qrcode)$('qrrow').hidden=true;
 show(location.hash.slice(1));draw();
 const fl=['400 40px Ramabhadra','400 40px "Noto Sans Telugu"','700 40px "Noto Sans Telugu"','900 40px "Noto Sans Telugu"'].map(f=>document.fonts.load(f,'సూర్య 123').catch(()=>{}));
-const redraw=()=>{draw();window.Studio&&Studio.refresh()};Promise.all(fl).then(redraw);document.fonts.ready.then(redraw);
-window.SF={D,DEF,LS,esc,ph,phFmt,waLink,town,priceLine,poster,fit,lines,font,rr,FH,FB,C,TPL,FEST,defFest,share,save,copy,stamp,inClaude};
+const redraw=()=>{applyLogo();renderLogos();draw();window.Studio&&Studio.refresh()};Promise.all(fl).then(redraw);document.fonts.ready.then(redraw);
+window.SF={D,DEF,LS,esc,ph,phFmt,waLink,town,priceLine,poster,fit,lines,font,rr,FH,FB,C,TPL,FEST,defFest,share,save,copy,stamp,inClaude,P,saveP,go,buildFields,buildTpls,draw,THEMES};
 }
 </script>
 <script src="music.js"></script>
 <script src="tts/tts.js"></script>
 <script src="studio.js"></script>
+<script src="orders.js"></script>
+<script src="telugu.js"></script>
 <script src="voice.js"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
