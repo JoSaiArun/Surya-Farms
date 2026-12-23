@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>సూర్య ఫార్మ్&zwnj;స్ ప్రకటనల యాప్</title>
+<meta name="claude:search" content="A Telugu phone app for a small country-egg farm that makes WhatsApp status posters, Instagram posts, and reels or YouTube videos from the farm's own photos and videos, with Telugu male and female voice-over and built-in background music. It also has ready-to-send Telugu WhatsApp order messages, a weekly posting plan and shooting tips. Warm sunrise orange and leaf green with drawn egg baskets, like a simple status-maker or poster-maker app.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23e8730c'/%3E%3Cpath d='M32 10c9 0 16 14 16 26a16 16 0 0 1-32 0c0-12 7-26 16-26z' fill='%23fbe3c4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;700;900&family=Ramabhadra&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffdf8,#15120d);--card:light-dark(#fff3e0,#231d14);--ink:light-dark(#2b1d0f,#f6eee0);--mute:light-dark(#6e5a42,#bba98f);--line:light-dark(#efd9ba,#3d3324);--sun:#e8730c;--sun2:light-dark(#b4500a,#ffa552);--leaf:light-dark(#2f6b26,#8ccc7a);--yolk:#ffc23a;--hf:"Ramabhadra","Noto Sans Telugu",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans Telugu",system-ui,sans-serif;overflow-x:clip;padding-bottom:88px}
+button,input,select,textarea{font:inherit;color:inherit}
+h2,h3{font-family:var(--hf);font-weight:400;line-height:1.2;margin:0}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:8px 18px;border-radius:14px;border:2px solid var(--line);background:var(--bg);font-weight:700;cursor:pointer;text-decoration:none;color:var(--ink)}
+.b.pri{background:var(--leaf);border-color:var(--leaf);color:light-dark(#fff,#10200c)}
+.b:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--yolk);outline-offset:2px}
+input,select,textarea{width:100%;min-height:48px;font-size:17px;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg)}
+label{display:block;font-weight:700;font-size:15px;margin:12px 0 4px;color:var(--mute)}
+.card{background:var(--card);border-radius:18px;padding:16px;margin:0 0 14px}
+.small{font-size:14px;color:var(--mute);margin:8px 0 0}
+.scroll{overflow-x:auto}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--sun);color:#fff}
+.top .wrap{display:flex;align-items:center;gap:12px;padding-block:12px}
+.top h1{font:400 28px/1.1 var(--hf);margin:0}
+.top p{margin:2px 0 0;font-size:14px;opacity:.95}
+.top svg{flex:none}
+</style>
+<header class="top"><div class="wrap">
+  <svg width="44" height="44" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#ffc23a"/><path d="M32 12c8 0 14 12 14 22a14 14 0 0 1-28 0c0-10 6-22 14-22z" fill="#fff4e2"/></svg>
+  <div><h1 id="appname">సూర్య ఫార్మ్&zwnj;స్</h1><p>ప్రకటనల యాప్ · పోస్టర్లు, వీడియోలు, సందేశాలు</p></div>
+</div></header>
+
+<style>
+nav.bot{position:fixed;inset:auto 0 0 0;z-index:5;background:var(--bg);border-top:2px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom)}
+nav.bot button{border:0;background:none;min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:13px;font-weight:700;color:var(--mute);cursor:pointer}
+nav.bot button[aria-current=page]{color:var(--sun2)}
+nav.bot svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media(min-width:900px){nav.bot{max-width:720px;margin:0 auto;border:2px solid var(--line);border-bottom:0;border-radius:18px 18px 0 0}}
+</style>
+<nav class="bot" aria-label="విభాగాలు">
+  <button data-nav="poster"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg>పోస్టర్</button>
+  <button data-nav="video"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/></svg>వీడియో</button>
+  <button data-nav="messages"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12z"/></svg>సందేశాలు</button>
+  <button data-nav="ideas"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>ఐడియాలు</button>
+  <button data-nav="details"><svg viewBox="0 0 24 24"><path d="M3 10l9-7 9 7v10a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>వివరాలు</button>
+</nav>
+
+<style>
+.view{padding-block:18px}
+.view>h2{font-size:30px;margin:0 0 4px}
+.lead{margin:0 0 14px;color:var(--mute)}
+.steps{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0 0 12px;font-weight:700;font-size:14px;color:var(--leaf)}
+.steps span{display:inline-flex;gap:6px;align-items:center}
+.steps i{font-style:normal;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--leaf);color:var(--bg);font-size:13px}
+.tpls{display:flex;gap:10px;padding:2px 2px 12px;scroll-snap-type:x mandatory}
+.tp{flex:none;scroll-snap-align:start;width:132px;min-height:76px;text-align:start;border-radius:14px;border:2px solid var(--line);background:var(--bg);padding:10px 12px;cursor:pointer}
+.tp b{display:block;font-size:15px;line-height:1.35}
+.tp small{color:var(--mute);font-size:13px}
+.tp.on{border-color:var(--sun);background:light-dark(#fff0dc,#3a2713)}
+.pgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+@media(min-width:900px){.pgrid{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}.pv{position:sticky;top:12px}}
+.stage{background:light-dark(#f4e6cf,#0d0b08);border-radius:18px;padding:12px;display:grid;place-items:center}
+.stage canvas,.stage img,.stage video{display:block;max-width:100%;max-height:64vh;width:auto;height:auto;border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.acts .b{flex:1 1 140px}
+.hint{min-height:1.6em;margin:10px 0 0;font-weight:700;color:var(--sun2)}
+.warn{background:light-dark(#fff7d6,#3a3112);border-radius:14px;padding:10px 14px;margin:0 0 12px;font-size:15px}
+.warn button{border:0;background:none;color:var(--sun2);font-weight:700;text-decoration:underline;cursor:pointer;padding:0;min-height:0}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{flex:1 1 120px;min-height:48px;border-radius:12px;border:2px solid var(--line);background:var(--bg);font-weight:700;cursor:pointer;padding:6px 10px;line-height:1.3}
+.seg button small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+#vsec button{flex-basis:60px}
+.seg button[aria-pressed=true]{border-color:var(--sun);background:light-dark(#fff0dc,#3a2713)}
+.lib{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px}
+.th{width:72px;height:72px;border-radius:12px;border:3px solid transparent;padding:0;overflow:hidden;background:var(--bg);cursor:pointer;font-weight:700;font-size:13px;line-height:1.2}
+.th img{width:100%;height:100%;object-fit:cover;display:block}
+.th.on{border-color:var(--sun)}
+.th.art{background:linear-gradient(#ffcf7a,#fff1d2 55%,#8cc265 56%);color:#4a2a0c}
+.add{position:relative;overflow:hidden}
+.add input{position:absolute;inset:0;opacity:0;cursor:pointer;min-height:0}
+.chk{display:flex;gap:10px;align-items:center;font-weight:700;color:var(--ink);margin-top:14px}
+.chk input{width:24px;height:24px;min-height:0;flex:none}
+</style>
+<main>
+<section id="poster" class="view wrap">
+  <h2>పోస్టర్ తయారు చేయండి</h2>
+  <div class="steps"><span><i>1</i>పోస్టర్ ఎంచుకోండి</span><span><i>2</i>ఫోటో, మాటలు మార్చండి</span><span><i>3</i>వాట్సాప్ కి షేర్</span></div>
+  <div class="tpls scroll" id="tpls" role="group" aria-label="పోస్టర్ రకాలు"></div>
+  <div id="pwarn"></div>
+  <div class="pgrid">
+    <div class="pv">
+      <div class="stage"><canvas id="pc" width="1080" height="1920" aria-label="పోస్టర్ ప్రివ్యూ"></canvas><img id="pimg" alt="తయారైన పోస్టర్" hidden></div>
+      <div class="acts">
+        <button class="b pri" id="pshare">వాట్సాప్ / షేర్</button>
+        <button class="b" id="psave">ఫోన్ లో సేవ్</button>
+        <button class="b" id="pcap">క్యాప్షన్ కాపీ</button>
+      </div>
+      <p class="hint" id="phint" role="status"></p>
+    </div>
+    <div>
+      <div class="card">
+        <h3>సైజు</h3>
+        <div class="seg" id="pfmt" style="margin-top:10px">
+          <button data-v="story">స్టేటస్ / రీల్<small>నిలువు 9:16</small></button>
+          <button data-v="square">పోస్ట్<small>చతురస్రం 1:1</small></button>
+        </div>
+      </div>
+      <div class="card">
+        <h3>ఫోటో</h3>
+        <div class="lib" id="plib"></div>
+        <span class="b add">+ ఫోటోలు జోడించండి<input type="file" id="pfile" accept="image/*" multiple aria-label="ఫోటోలు జోడించండి"></span>
+        <p class="small">గుడ్ల ట్రే, కోళ్లు, ఫార్మ్ ఫోటోలు ఎంచుకోండి. ఫోటోలు ఈ ఫోన్ లోనే ఉంటాయి, ఎక్కడికీ అప్లోడ్ కావు.</p>
+      </div>
+      <div class="card">
+        <h3>మాటలు మార్చండి</h3>
+        <div id="pfields"></div>
+        <label class="chk" id="qrrow"><input type="checkbox" id="pqr"> వాట్సాప్ QR కోడ్ చేర్చండి (ప్రింట్ చేసే పోస్టర్లకు)</label>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.sgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+@media(min-width:900px){.sgrid{grid-template-columns:minmax(0,6fr) minmax(0,5fr);align-items:start}.sgrid .pv{position:sticky;top:12px}}
+.step h3{display:flex;align-items:center;gap:10px;font-size:22px;margin-bottom:10px}
+.step h3 i{font:700 15px/1 "Noto Sans Telugu",sans-serif;font-style:normal;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--sun);color:#fff;flex:none}
+.locked{pointer-events:none;opacity:.55}
+.sc{background:var(--bg);border:2px solid var(--line);border-radius:16px;padding:12px;margin:0 0 12px}
+.schead{display:flex;align-items:center;gap:8px}.schead b{color:var(--sun2)}.schead span{font-size:13px;color:var(--mute)}
+.scb{margin-inline-start:auto;display:flex;gap:6px}
+.ib{width:44px;height:40px;border-radius:10px;border:2px solid var(--line);background:var(--bg);cursor:pointer}.ib:disabled{opacity:.35}
+.shot{margin:6px 0 8px;font-size:14px;background:light-dark(#fff7d6,#3a3112);border-radius:10px;padding:6px 10px}
+.scm{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:start}
+.slot{position:relative;display:grid;place-items:center;width:96px;height:128px;border-radius:12px;overflow:hidden;background:var(--card);border:2px dashed var(--line);text-align:center;font-weight:700;font-size:13px;color:var(--mute);margin:0;cursor:pointer;padding:4px}
+.slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.slot input{position:absolute;inset:0;opacity:0;cursor:pointer;min-height:0}
+.slot .tag{position:absolute;left:4px;right:4px;bottom:4px;background:rgba(0,0,0,.65);color:#fff;border-radius:8px;font-size:11px;padding:2px}
+.slot.empty{border-color:var(--sun);color:var(--sun2)}
+.card-slot{cursor:default;background:linear-gradient(#ffcf7a,#fff1d2 60%,#8cc265 61%);color:#4a2a0c;border-style:solid}
+.card-slot small{display:block;font-weight:400;font-size:12px}
+.scf label{margin-top:0}.scf input,.scf textarea{min-height:44px;font-size:16px;margin-bottom:8px}
+.scf textarea{resize:vertical;line-height:1.5}
+.vrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.b.sm{min-height:40px;padding:4px 12px;font-size:14px}.b.rec{border-color:#d9480f;color:#d9480f}
+.vnote{color:var(--mute)}
+.adv{margin-top:8px}.adv summary{cursor:pointer;font-weight:700;color:var(--leaf);min-height:36px;display:flex;align-items:center}
+.advg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:4px 12px}
+.advg label{font-size:14px}.advg input[type=range]{min-height:36px;padding:0;border:0;accent-color:var(--sun)}
+.chipz{display:flex;flex-wrap:wrap;gap:8px}
+.chipz button{flex:1 1 110px;min-height:48px;border-radius:12px;border:2px solid var(--line);background:var(--bg);font-weight:700;cursor:pointer;padding:6px 10px;line-height:1.3}
+.chipz button small{display:block;font-weight:400;color:var(--mute);font-size:12px}
+.chipz button[aria-pressed=true]{border-color:var(--sun);background:light-dark(#fff0dc,#3a2713)}
+.mus{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.mu{display:flex;border:2px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg)}
+.mu.on{border-color:var(--sun);background:light-dark(#fff0dc,#3a2713)}
+.mpick{flex:1;border:0;background:none;text-align:start;padding:8px 10px;cursor:pointer;min-height:56px;line-height:1.3}
+.mpick small{display:block;color:var(--mute);font-size:12px}
+.mplay{width:48px;border:0;border-inline-start:2px solid var(--line);background:none;cursor:pointer;font-size:16px;color:var(--leaf)}
+.sub2{font-weight:700;font-size:15px;color:var(--mute);margin:14px 0 6px}
+.sinfo{margin-top:10px;font-weight:700;color:var(--leaf)}
+#sstop{background:#d9480f;border-color:#d9480f;color:#fff}
+.yt textarea{min-height:160px;font-size:15px}
+.tele{position:fixed;inset:0;z-index:10;background:#14110c;color:#fff;display:grid;grid-template-rows:auto 1fr auto;padding:18px;gap:12px}
+.tele p.tt{font:400 clamp(28px,7vw,48px)/1.5 var(--hf);margin:0;align-self:center;text-align:center;overflow:auto}
+.tele .acts .b{background:#2b241a;color:#fff;border-color:#4a3f2e}
+.tele #telerec{background:#d9480f;border-color:#d9480f}
+.tele small{color:#d8c9b0}
+</style>
+<section id="video" class="view wrap" hidden>
+  <h2>వీడియో స్టూడియో</h2>
+  <p class="lead">ప్లాన్ ఎంచుకోండి → ప్రతి సీన్ కి ఫోటో / వీడియో జోడించండి → గొంతు, సంగీతం ఎంచుకోండి → "వీడియో తయారు చేయండి". మిగతావన్నీ యాప్ చూసుకుంటుంది.</p>
+  <div class="sgrid">
+    <div>
+      <div class="card step lockable"><h3><i>1</i>వీడియో ప్లాన్</h3>
+        <div class="tpls scroll" id="plans" role="group" aria-label="వీడియో ప్లాన్లు"></div>
+        <p class="small" id="plandesc"></p>
+        <div id="sfestrow" hidden><p class="sub2">ఏ పండుగ?</p><div class="chipz" id="sfest"></div></div>
+      </div>
+      <div class="card step lockable"><h3><i>2</i>సీన్లు</h3>
+        <div id="scenes"></div>
+        <div class="acts"><span class="b add pri">+ ఫోటోలు / వీడియోలు<input type="file" id="sfiles" accept="image/*,video/*" multiple aria-label="ఫోటోలు, వీడియోలు ఒకేసారి"></span><button class="b" id="saddm">+ ఖాళీ సీన్</button><button class="b" id="saddc">+ ఫోన్ నంబర్ కార్డు</button><button class="b" id="sreset">మాటలు మొదటిలా</button></div>
+        <p class="small">ఒకేసారి ఎంచుకుంటే ఖాళీ సీన్లు వరుసగా నిండుతాయి. ఫోటోలు, వీడియోలు ఈ ఫోన్ లోనే ఉంటాయి.</p>
+      </div>
+      <div class="card step lockable"><h3><i>3</i>గొంతు (వాయిస్ ఓవర్)</h3>
+        <div class="chipz" id="svoice"></div>
+        <select id="svmore" aria-label="ఇంకా గొంతులు" style="margin-top:8px"></select>
+        <p class="sub2">మాట్లాడే వేగం</p><div class="chipz" id="sspeed"></div>
+        <p class="small" id="svnote"></p><progress id="svprog" max="1" value="0" hidden></progress>
+      </div>
+      <div class="card step lockable"><h3><i>4</i>సంగీతం</h3>
+        <div class="mus" id="smusic"></div><input type="file" id="smfile" accept="audio/*" hidden>
+        <label for="smvol">సంగీతం శబ్దం (మాట్లాడేటప్పుడు ఆటోమేటిక్ గా తగ్గుతుంది)</label><input type="range" id="smvol" min="0" max="1" step="0.05" style="padding:0;border:0;accent-color:var(--sun)">
+        <p class="small">పాటలన్నీ ఈ యాప్ లోనే తయారవుతాయి – కాపీరైట్ సమస్య ఉండదు. "నా పాట" తో మీ సొంత పాట కూడా పెట్టొచ్చు (కాపీరైట్ లేని పాట అయితేనే).</p>
+      </div>
+      <div class="card step lockable"><h3><i>5</i>లుక్</h3>
+        <p class="sub2" style="margin-top:0">సైజు</p><div class="chipz" id="sfmt"></div>
+        <p class="sub2">రంగు</p><div class="chipz" id="slook"></div>
+        <p class="sub2">సీన్ మారేటప్పుడు</p><div class="chipz" id="strans"></div>
+        <p class="sub2">తెర మీద మాటలు</p><div class="chipz" id="stext"></div>
+        <label class="chk"><input type="checkbox" id="swm"> పైన ఫార్మ్ పేరు + ఫోన్ నంబర్</label>
+        <label class="chk"><input type="checkbox" id="sorig"> వీడియోల అసలు శబ్దం (కోళ్ల అరుపులు వంటివి)</label>
+        <label class="chk"><input type="checkbox" id="shd"> HD 1080p (బాగుంటుంది, కానీ ఫైల్ పెద్దది, నెమ్మది)</label>
+      </div>
+    </div>
+    <div class="pv">
+      <div class="stage"><canvas id="scv" width="720" height="1280" aria-label="వీడియో ప్రివ్యూ"></canvas></div>
+      <p class="sinfo" id="sinfo"></p>
+      <div class="acts"><button class="b" id="sprev">▶ ప్రివ్యూ</button><button class="b pri" id="smake">వీడియో తయారు చేయండి</button><button class="b" id="sstop" hidden>■ ఆపు</button></div>
+      <progress id="sprog" max="1" value="0" hidden></progress>
+      <p class="hint" id="shint" role="status"></p>
+      <div class="card" id="sres" hidden style="margin-top:14px"><h3>మీ వీడియో సిద్ధం</h3>
+        <div class="stage" style="margin-top:10px"><video id="sout" controls playsinline></video></div>
+        <div class="acts"><button class="b pri" id="sshare">వాట్సాప్ / షేర్</button><button class="b" id="ssave">ఫోన్ లో సేవ్</button></div>
+        <div class="yt"><p class="sub2">YouTube / Instagram కోసం</p>
+        <label for="yttitle">టైటిల్</label><input id="yttitle"><div class="acts"><button class="b sm" id="ytcopy1">టైటిల్ కాపీ</button></div>
+        <label for="ytdesc">వివరణ</label><textarea id="ytdesc"></textarea><div class="acts"><button class="b sm" id="ytcopy2">వివరణ కాపీ</button></div></div></div>
+      <p class="small">వీడియో తయారయ్యేటప్పుడు శబ్దం వినిపిస్తుంది – అదే వీడియోలో వస్తుంది. పూర్తయ్యే వరకు ఈ పేజీ లోనే ఉండండి.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.ord{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+.msg{background:var(--card);border-radius:18px;padding:16px;margin:0 0 14px}
+.msg h3{font-size:21px;color:var(--sun2)}
+.msg p.when{margin:2px 0 8px;font-size:14px;color:var(--mute)}
+.msg .txt{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:16px;line-height:1.65}
+.msgs{display:grid;grid-template-columns:minmax(0,1fr);gap:0 14px}
+@media(min-width:900px){.msgs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.link{word-break:break-all;font-size:15px;background:var(--bg);border-radius:10px;padding:8px 10px;border:1px solid var(--line)}
+</style>
+<section id="messages" class="view wrap" hidden>
+  <h2>వాట్సాప్ సందేశాలు</h2>
+  <p class="lead">కాపీ చేసి వాట్సాప్ లో పేస్ట్ చేయండి, లేదా "వాట్సాప్ లో పంపండి" నొక్కి కస్టమర్ ని ఎంచుకోండి.</p>
+  <div class="card">
+    <h3>ఆర్డర్ వివరాలు (ఉంటే నింపండి)</h3>
+    <div class="ord">
+      <div><label for="o-name">కస్టమర్ పేరు</label><input id="o-name" placeholder="ఉదా: రమేష్"></div>
+      <div><label for="o-trays">ఎన్ని ట్రేలు?</label><input id="o-trays" type="number" inputmode="numeric" placeholder="2"></div>
+      <div><label for="o-dc">డెలివరీ ఛార్జీ ₹</label><input id="o-dc" type="number" inputmode="numeric" placeholder="0"></div>
+      <div><label for="o-date">పంపే రోజు</label><input id="o-date" placeholder="ఉదా: రేపు ఉదయం"></div>
+    </div>
+  </div>
+  <div class="msgs" id="msglist"></div>
+  <div class="card">
+    <h3>మీ వాట్సాప్ ఆర్డర్ లింక్</h3>
+    <p class="small" style="margin:6px 0 8px">ఈ లింక్ నొక్కితే కస్టమర్ కి మీ వాట్సాప్ చాట్ నేరుగా ఓపెన్ అవుతుంది. Instagram bio, YouTube వివరణ, Facebook పేజీ లో పెట్టండి.</p>
+    <div class="link" id="walink"></div>
+    <div class="acts"><button class="b" id="wacopy">లింక్ కాపీ</button></div>
+  </div>
+</section>
+
+<style>
+.today{background:var(--leaf);color:light-dark(#fff,#10200c);border-radius:20px;padding:18px;margin:0 0 16px}
+.today h3{font-size:28px;margin:4px 0 6px}
+.today p{margin:0 0 12px}
+.today .b{background:var(--yolk);border-color:var(--yolk);color:#3a2208}
+.day{display:grid;grid-template-columns:92px minmax(0,1fr);gap:4px 12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.day b{color:var(--sun2)}
+.day p{margin:0}
+.day.now{background:light-dark(#fff0dc,#3a2713);border-radius:12px;padding-inline:10px}
+.tips{margin:8px 0 0;padding-inline-start:22px}
+.tips li{margin:0 0 8px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr);gap:0 14px}
+@media(min-width:900px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tags{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px;font-size:15px;word-break:break-word}
+</style>
+<section id="ideas" class="view wrap" hidden>
+  <h2>ఏం పోస్ట్ చేయాలి?</h2>
+  <p class="lead">రోజుకి ఒక్క పోస్ట్ చాలు. ప్రతిరోజూ క్రమం తప్పకుండా పెడితే కస్టమర్లు గుర్తుంచుకుంటారు.</p>
+  <div class="today" id="today"></div>
+  <div class="cols">
+    <div class="card"><h3>వారం ప్లాన్</h3><div id="week"></div></div>
+    <div>
+      <div class="card"><h3>మంచి వీడియో / ఫోటో తీయడం ఎలా?</h3><ol class="tips" id="shoot"></ol></div>
+      <div class="card"><h3>ఎక్కడ పెట్టాలి?</h3><ul class="tips" id="where"></ul></div>
+      <div class="card"><h3>WhatsApp Business యాప్</h3><ul class="tips" id="wab"></ul></div>
+      <div class="card"><h3>YouTube ఛానెల్ మొదలుపెట్టినప్పుడు</h3><ul class="tips" id="ytips"></ul></div>
+      <div class="card"><h3>Instagram / YouTube హ్యాష్‌ట్యాగ్‌లు</h3><p class="tags" id="tags"></p><div class="acts"><button class="b" id="tagcopy">కాపీ</button></div></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.dgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:0 14px}
+@media(min-width:700px){.dgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section id="details" class="view wrap" hidden>
+  <h2>మా వివరాలు</h2>
+  <p class="lead">ఇక్కడ ఒక్కసారి నింపితే అన్ని పోస్టర్లు, వీడియోలు, సందేశాల్లో ఇవే వస్తాయి. ఈ ఫోన్ లోనే సేవ్ అవుతాయి.</p>
+  <div class="card"><div class="dgrid" id="dform"></div></div>
+  <div class="acts"><button class="b" id="dreset">మొదటి వివరాలకు మార్చు</button></div>
+  <p class="small" style="margin-top:18px">గొంతు: Piper TTS "te_IN-google" వాయిస్ (Google తెలుగు స్పీచ్ డేటా, CC BY-SA 4.0) · ఉచ్చారణ: eSpeak NG (GPL-3.0) · ONNX Runtime Web (MIT). సంగీతం: ఈ యాప్ లోనే తయారవుతుంది, ఎవరి పాటా కాదు.</p>
+</section>
+</main>
+
+<style>
+.modal{position:fixed;inset:0;z-index:9;background:rgba(0,0,0,.55);display:grid;place-items:center;padding:16px}
+.modal>div{background:var(--bg);border-radius:18px;padding:16px;max-width:560px;width:100%}
+.modal textarea{min-height:220px;font-size:15px}
+</style>
+<div class="modal" id="modal" hidden><div><h3>కాపీ చేయండి</h3><p class="small" style="margin:4px 0 8px">మాటల మీద వేలు నొక్కి పట్టి "అన్నీ ఎంచుకో" → "కాపీ" నొక్కండి.</p><textarea id="mtext" aria-label="కాపీ చేయాల్సిన మాటలు"></textarea><div class="acts"><button class="b pri" id="mclose">సరే</button></div></div></div>
+
+<div class="tele" id="tele" hidden>
+  <small id="telenote"></small>
+  <p class="tt" id="teletext"></p>
+  <div><div class="acts"><button class="b" id="telerec">● రికార్డ్</button><button class="b" id="telestop" hidden>■ ఆపు</button><button class="b" id="teleclose">రద్దు</button></div>
+  <div id="telemic"><label for="telefile" style="color:#d8c9b0">లేదా ఫోన్ రికార్డర్ లో రికార్డ్ చేసిన ఆడియో ఫైల్ ఎంచుకోండి</label><input type="file" id="telefile" accept="audio/*"></div></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* ---------- farm details ---------- */
+const DEF={farm:'సూర్య ఫార్మ్\u200cస్',product:'నాటు కోడి గుడ్లు',phone:'9676424040',owner:'J జగదీష్ కుమార్',place:'కొయ్యలగూడెం, పశ్చిమ గోదావరి జిల్లా, ఆంధ్రప్రదేశ్',hens:'300',egg:'',dozen:'',tray:'',dnote:'డెలివరీ ఛార్జీ దూరాన్ని బట్టి ఉంటుంది',upi:''};
+const DF=[['farm','ఫార్మ్ పేరు'],['product','ఏం అమ్ముతారు?'],['phone','ఫోన్ / వాట్సాప్ నంబర్','tel'],['owner','యజమాని పేరు'],['place','ఊరు, జిల్లా, రాష్ట్రం'],['hens','ఎన్ని కోళ్లు ఉన్నాయి?','number'],['tray','1 ట్రే (30 గుడ్లు) ధర ₹','number'],['dozen','డజను (12 గుడ్లు) ధర ₹','number'],['egg','1 గుడ్డు ధర ₹','number'],['dnote','డెలివరీ గురించి ఒక మాట'],['upi','UPI ID (డబ్బులు తీసుకోవడానికి)']];
+const D=Object.assign({},DEF,LS.get('sf-details-v1',{}));
+const ph=()=>String(D.phone).replace(/\D/g,'').slice(-10);
+const phFmt=()=>{const p=ph();return p.length===10?p.slice(0,5)+' '+p.slice(5):D.phone};
+const waLink=(t)=>'https://wa.me/91'+ph()+(t?'?text='+encodeURIComponent(t):'');
+const orderLink=()=>waLink();
+const town=()=>String(D.place).split(',')[0].trim();
+const priceLine=()=>D.tray?`1 ట్రే (30 గుడ్లు) ₹${D.tray}`:D.dozen?`డజను ₹${D.dozen}`:D.egg?`1 గుడ్డు ₹${D.egg}`:'ధర కోసం కాల్ చేయండి';
+const priceRows=()=>{const r=[];if(D.egg)r.push(['1 గుడ్డు','₹'+D.egg]);if(D.dozen)r.push(['డజను (12 గుడ్లు)','₹'+D.dozen]);if(D.tray)r.push(['1 ట్రే (30 గుడ్లు)','₹'+D.tray]);return r};
+const TAGS='#నాటుకోడిగుడ్లు #natukodiguddu #countryeggs #desieggs #naturalfarming #farmfresh #andhrapradesh #telangana #hyderabad #vijayawada #godavari';
+
+/* ---------- festivals ---------- */
+const FEST={
+  sankranti:{n:'సంక్రాంతి',g:'సంక్రాంతి శుభాకాంక్షలు',i:'kites'},
+  newyear:{n:'నూతన సంవత్సరం',g:'నూతన సంవత్సర శుభాకాంక్షలు',i:'year'},
+  republic:{n:'గణతంత్ర దినోత్సవం',g:'గణతంత్ర దినోత్సవ శుభాకాంక్షలు',i:'flag'},
+  ugadi:{n:'ఉగాది',g:'ఉగాది శుభాకాంక్షలు',i:'diya'},
+  ramanavami:{n:'శ్రీరామనవమి',g:'శ్రీరామనవమి శుభాకాంక్షలు',i:'diya'},
+  ramzan:{n:'రంజాన్',g:'రంజాన్ శుభాకాంక్షలు',i:'moon'},
+  independence:{n:'స్వాతంత్ర్య దినోత్సవం',g:'స్వాతంత్ర్య దినోత్సవ శుభాకాంక్షలు',i:'flag'},
+  vinayaka:{n:'వినాయక చవితి',g:'వినాయక చవితి శుభాకాంక్షలు',i:'diya'},
+  dasara:{n:'దసరా',g:'దసరా శుభాకాంక్షలు',i:'diya'},
+  diwali:{n:'దీపావళి',g:'దీపావళి శుభాకాంక్షలు',i:'diya'},
+  christmas:{n:'క్రిస్మస్',g:'క్రిస్మస్ శుభాకాంక్షలు',i:'star'}
+};
+const defFest=()=>{const d=new Date(),m=d.getMonth()+1,x=d.getDate();if(m===12&&x<=25)return'christmas';if((m===12&&x>25)||(m===1&&x<2))return'newyear';if(m===1&&x<=16)return'sankranti';if(m===1)return'republic';if(m===8&&x<=15)return'independence';return'sankranti'};
+const nextYear=()=>{const d=new Date();return d.getMonth()>=10?d.getFullYear()+1:d.getFullYear()};
+
+/* ---------- poster templates ---------- */
+const TPL={
+  fresh:{n:'ఈరోజు తాజా గుడ్లు',e:'Fresh today',art:'basket',
+    f:[['head','పెద్ద మాట','ఈరోజు తాజా నాటు కోడి గుడ్లు'],['sub','చిన్న మాట','సహజంగా పెంచిన కోళ్ల నుండి నేరుగా మీ ఇంటికి'],['stock','ఈరోజు ఎన్ని ట్రేలు సిద్ధం? (ఖాళీగా వదలొచ్చు)','','number']],
+    els:v=>[{r:'h1',t:v.head},{r:'sub',t:v.sub},v.stock?{r:'chip2',t:`ఈరోజు ${v.stock} ట్రేలు మాత్రమే`}:null,{r:'chip',t:priceLine()}]},
+  offer:{n:'ఆఫర్ / తగ్గింపు',e:'Offer',art:'basket',
+    f:[['head','పెద్ద మాట','ప్రత్యేక ఆఫర్!'],['offer','మీ ఆఫర్ రాయండి','2 ట్రేలు తీసుకుంటే ప్రత్యేక తగ్గింపు'],['till','ఎప్పటి వరకు?','ఈ వారం మాత్రమే']],
+    els:v=>[{r:'h1',t:v.head},{r:'badge',t:v.offer},{r:'tag',t:v.till}]},
+  price:{n:'ధరల పట్టిక',e:'Price list',art:'basket',
+    f:[['head','పెద్ద మాట','మా ధరలు'],['extra','ఇంకో మాట (ఖాళీగా వదలొచ్చు)','ఎన్ని ట్రేలైనా పంపిస్తాం']],
+    els:v=>{const r=priceRows();return[{r:'h1',t:v.head},r.length?{r:'rows',rows:r}:{r:'chip2',t:'ధరల కోసం కాల్ చేయండి'},{r:'sub',t:D.dnote},{r:'chip',t:v.extra}]}},
+  delivery:{n:'డెలివరీ',e:'Delivery',art:'truck',
+    f:[['head','పెద్ద మాట','ఆంధ్రప్రదేశ్ & తెలంగాణ అంతటా డెలివరీ'],['places','ఊర్లు','హైదరాబాద్ • విజయవాడ • విశాఖపట్నం • గుంటూరు • రాజమహేంద్రవరం • ఏలూరు • వరంగల్ • తిరుపతి'],['sub','చిన్న మాట','గుడ్లు పగలకుండా జాగ్రత్తగా ప్యాక్ చేసి పంపిస్తాం']],
+    els:v=>[{r:'h1',t:v.head},{r:'h3',t:v.places},{r:'sub',t:v.sub}]},
+  dispatch:{n:'ఈరోజు పంపించాం',e:'Sent today',art:'truck',
+    f:[['head','పెద్ద మాట','ఈరోజు ఆర్డర్లు పంపించాం!'],['place','ఏ ఊరికి?','హైదరాబాద్'],['count','ఎన్ని ట్రేలు? (ఖాళీగా వదలొచ్చు)','','number'],['sub','చిన్న మాట','మీ నమ్మకానికి ధన్యవాదాలు']],
+    els:v=>[{r:'h1',t:v.head},{r:'chip2',t:v.count?`${v.count} ట్రేలు • ${v.place}`:v.place},{r:'sub',t:v.sub}]},
+  soon:{n:'త్వరలో పాలు',e:'Milk soon',art:'milk',
+    f:[['head','పై మాట','త్వరలో…'],['big','పెద్ద మాట','స్వచ్ఛమైన పాలు'],['items','ఏమేమి?','గేదె పాలు • ఆవు పాలు • పెరుగు • నెయ్యి'],['area','ఎక్కడ?','',null,()=>town()+' చుట్టుపక్కల'],['sub','చిన్న మాట','ముందుగా పేరు నమోదు చేసుకోండి – వాట్సాప్ లో "పాలు" అని పంపండి']],
+    els:v=>[{r:'tag',t:v.head},{r:'h1',t:v.big},{r:'h3',t:v.items},{r:'chip2',t:v.area||town()+' చుట్టుపక్కల'},{r:'sub',t:v.sub}]},
+  festival:{n:'పండుగ శుభాకాంక్షలు',e:'Festival',art:'fest',top:92,
+    f:[['fest','ఏ పండుగ?',null,'fest'],['l1','పై మాట','మీకు, మీ కుటుంబానికి'],['greet','శుభాకాంక్షలు (ఖాళీగా ఉంటే పండుగ పేరుతో వస్తుంది)','',null,v=>(FEST[v.fest]||FEST.sankranti).g],['from','కింది మాట','',null,()=>`– ${D.farm} కుటుంబం`],['offer','పండుగ ఆఫర్ (ఖాళీగా వదలొచ్చు)','']],
+    els:v=>{const f=FEST[v.fest]||FEST.sankranti;return[{r:'sub',t:v.l1},{r:'h1',t:v.greet||f.g},f.i==='year'?{r:'h1',t:String(nextYear())}:null,{r:'h3',t:v.from||`– ${D.farm} కుటుంబం`},v.offer?{r:'chip',t:v.offer}:null]}},
+  custom:{n:'మీ సొంత మాట',e:'Your own',art:'basket',
+    f:[['head','పెద్ద మాట','మా పొలం నుండి మీ కుటుంబానికి'],['sub','చిన్న మాట','సహజమైన రుచి, సంపూర్ణ పోషణ'],['chip','కింద పట్టీ (ఖాళీగా వదలొచ్చు)','మంచి ఆహారం – మంచి ఆరోగ్యం']],
+    els:v=>[{r:'h1',t:v.head},{r:'sub',t:v.sub},{r:'chip',t:v.chip}]}
+};
+
+/* ---------- drawing ---------- */
+const FH='"Ramabhadra","Noto Sans Telugu",sans-serif',FB='"Noto Sans Telugu",sans-serif';
+const C={orange:'#e8730c',deep:'#c2410c',green:'#2f6b26',yolk:'#ffc23a',brown:'#4a2a0c'};
+const TONES=['#e9c79c','#dcb284','#f0d5ae','#d9a877','#e4bd90'];
+const font=(x,w,s,f)=>{x.font=`${w} ${s}px ${f}`};
+const ST={
+  h1:{fam:FH,w:400,lh:1.24,ml:3,c:['#c2410c','#ffffff'],k:['#ffffff',null]},
+  h3:{fam:FB,w:900,lh:1.36,ml:3,c:['#2f6b26','#ffd24a']},
+  sub:{fam:FB,w:700,lh:1.4,ml:3,c:['#4a2a0c','#ffffff']}
+};
+function sizes(W,H){const s=H/W>1.4,k=s?1:.84,m=s?54:40;return{story:s,m,gap:s?26:16,h1:Math.round(104*k),h3:Math.round(56*k),sub:Math.round(46*k),chip:Math.round(48*k),chip2:Math.round(48*k),tag:Math.round(42*k),row:Math.round(50*k),brand:Math.round(96*k),pill:Math.round(40*k),badge:s?600:440,cw:W-m*2-40,foot:s?250:196}}
+function wrap(x,text,maxW){const out=[];for(const para of String(text).split('\n')){const ws=para.split(/\s+/).filter(Boolean);let line='';for(const w of ws){const t=line?line+' '+w:w;if(!line||x.measureText(t).width<=maxW)line=t;else{out.push(line);line=w}}if(line)out.push(line)}return out}
+function fit(x,text,fam,w,size,maxW,ml){let s=size;const min=Math.round(size*.45);for(;;){font(x,w,s,fam);const L=wrap(x,text,maxW);if((L.length<=ml&&!L.some(l=>x.measureText(l).width>maxW))||s<=min)return{L,s};s-=3}}
+function lines(x,L,s,fam,w,cx,y,lh,color,stroke,shadow,align){
+  font(x,w,s,fam);x.textAlign=align||'center';x.textBaseline='middle';
+  L.forEach((l,i)=>{const yy=y+(i+.5)*s*lh;x.save();
+    if(shadow){x.shadowColor='rgba(0,0,0,.65)';x.shadowBlur=s*.28;x.shadowOffsetY=s*.05}
+    if(stroke){x.lineJoin='round';x.lineWidth=s*.17;x.strokeStyle=stroke;x.strokeText(l,cx,yy);x.shadowColor='transparent'}
+    x.fillStyle=color;x.fillText(l,cx,yy);x.restore()});
+  return y+L.length*s*lh}
+function rr(x,a,b,w,h,r){x.beginPath();x.roundRect(a,b,w,h,r)}
+
+function mEl(x,e,S){
+  const st=ST[e.r];
+  if(st){const f=fit(x,e.t,st.fam,st.w,S[e.r],S.cw,st.ml);e.L=f.L;e.s=f.s;return f.L.length*f.s*st.lh}
+  if(e.r==='chip'||e.r==='chip2'||e.r==='tag'){const f=fit(x,e.t,FB,900,S[e.r],S.cw-S[e.r]*1.4,2);e.L=f.L;e.s=f.s;return f.L.length*f.s*1.32+f.s*.85}
+  if(e.r==='badge'){e.d=Math.min(S.badge,S.cw);return e.d}
+  if(e.r==='rows')return e.rows.length*S.row*2+S.row*.8;
+  return 0}
+function dEl(x,e,S,W,y,p){
+  const cx=W/2,st=ST[e.r];
+  if(st){lines(x,e.L,e.s,st.fam,st.w,cx,y,st.lh,st.c[p],st.k&&st.k[p],p);return}
+  if(e.r==='chip'||e.r==='chip2'||e.r==='tag'){
+    font(x,900,e.s,FB);const tw=Math.max(...e.L.map(l=>x.measureText(l).width)),pw=tw+e.s*1.4;
+    const bg={chip:C.green,chip2:C.yolk,tag:C.deep}[e.r],fg={chip:'#ffffff',chip2:C.brown,tag:'#ffffff'}[e.r];
+    x.save();x.shadowColor='rgba(0,0,0,.25)';x.shadowBlur=18;x.shadowOffsetY=4;rr(x,cx-pw/2,y,pw,e.h,Math.min(e.h/2,e.s*.9));x.fillStyle=bg;x.fill();x.restore();
+    lines(x,e.L,e.s,FB,900,cx,y+e.s*.425,1.32,fg,null,0);return}
+  if(e.r==='badge'){const r=e.d/2,cy=y+r;burst(x,cx,cy,r);const f=fit(x,e.t,FB,900,Math.round(e.d*.12),e.d*.62,3);const h=f.L.length*f.s*1.3;lines(x,f.L,f.s,FB,900,cx,cy-h/2,1.3,'#ffffff',null,0);return}
+  if(e.r==='rows'){const w=S.cw,a=cx-w/2,rh=S.row*2;x.save();x.shadowColor='rgba(0,0,0,.2)';x.shadowBlur=20;rr(x,a,y,w,e.h,28);x.fillStyle='rgba(255,252,245,.95)';x.fill();x.restore();
+    e.rows.forEach(([l,v],i)=>{const yy=y+S.row*.4+i*rh+rh/2;x.textBaseline='middle';font(x,700,S.row,FB);x.textAlign='left';x.fillStyle=C.brown;x.fillText(l,a+34,yy);font(x,900,Math.round(S.row*1.2),FB);x.textAlign='right';x.fillStyle=C.deep;x.fillText(v,a+w-34,yy);
+      if(i){x.save();x.setLineDash([10,10]);x.strokeStyle='rgba(74,42,12,.3)';x.lineWidth=3;x.beginPath();x.moveTo(a+30,y+S.row*.4+i*rh);x.lineTo(a+w-30,y+S.row*.4+i*rh);x.stroke();x.restore()}})}
+}
+function burst(x,cx,cy,r){x.save();x.beginPath();const n=28;for(let i=0;i<n*2;i++){const a=i*Math.PI/n-Math.PI/2,q=i%2?r*.9:r;x.lineTo(cx+Math.cos(a)*q,cy+Math.sin(a)*q)}x.closePath();x.shadowColor='rgba(0,0,0,.28)';x.shadowBlur=26;x.fillStyle=C.yolk;x.fill();x.shadowColor='transparent';x.beginPath();x.arc(cx,cy,r*.82,0,7);x.fillStyle='#d9480f';x.fill();x.setLineDash([r*.04,r*.03]);x.lineWidth=r*.018;x.strokeStyle='rgba(255,255,255,.85)';x.beginPath();x.arc(cx,cy,r*.75,0,7);x.stroke();x.restore()}
+
+function egg(x,a,b,r,rot,tone){x.save();x.translate(a,b);x.rotate(rot);x.beginPath();x.moveTo(0,-1.3*r);x.bezierCurveTo(.72*r,-1.3*r,r,-.35*r,r,.2*r);x.bezierCurveTo(r,.75*r,.55*r,r,0,r);x.bezierCurveTo(-.55*r,r,-r,.75*r,-r,.2*r);x.bezierCurveTo(-r,-.35*r,-.72*r,-1.3*r,0,-1.3*r);const g=x.createRadialGradient(-.35*r,-.55*r,r*.08,0,0,r*1.45);g.addColorStop(0,'#fff6e6');g.addColorStop(.45,tone);g.addColorStop(1,'#93633a');x.fillStyle=g;x.fill();x.restore()}
+
+function scene(x,W,H,hy){
+  let g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#ffc96e');g.addColorStop(.35,'#ffe9c4');g.addColorStop(1,'#fff6e4');x.fillStyle=g;x.fillRect(0,0,W,H);
+  const sx=W*.8,sy=hy-W*.02,sr=W*.13;
+  g=x.createRadialGradient(sx,sy,sr*.5,sx,sy,sr*3.4);g.addColorStop(0,'rgba(255,214,102,.75)');g.addColorStop(1,'rgba(255,214,102,0)');x.fillStyle=g;x.fillRect(0,0,W,H);
+  x.save();x.translate(sx,sy);x.fillStyle='rgba(255,236,170,.45)';for(let i=0;i<14;i++){x.rotate(Math.PI/7);x.beginPath();x.moveTo(-sr*.12,0);x.lineTo(sr*.12,0);x.lineTo(0,-sr*3);x.closePath();x.fill()}x.restore();
+  g=x.createRadialGradient(sx,sy-sr*.2,sr*.1,sx,sy,sr);g.addColorStop(0,'#fff3a6');g.addColorStop(1,'#ffb020');x.fillStyle=g;x.beginPath();x.arc(sx,sy,sr,0,7);x.fill();
+  const hill=(y0,amp,col,ph)=>{x.beginPath();x.moveTo(0,y0+amp*Math.sin(ph));for(let i=1;i<=8;i++){const xx=W*i/8;x.quadraticCurveTo(xx-W/16,y0-amp*Math.cos(ph+i*1.3),xx,y0+amp*Math.sin(ph+i))}x.lineTo(W,H);x.lineTo(0,H);x.closePath();x.fillStyle=col;x.fill()};
+  hill(hy-W*.02,W*.025,'#c9de98',.4);
+  for(const [tx,ts] of [[.12,1],[.2,.8],[.58,.9],[.66,1.1],[.93,.8]]){const a=W*tx,s=W*.035*ts,b=hy-W*.03;x.fillStyle='#6d4a2a';x.fillRect(a-s*.12,b-s*.2,s*.24,s*1.1);x.fillStyle='#7fae52';x.beginPath();x.arc(a,b-s*.5,s,0,7);x.arc(a-s*.6,b-s*.1,s*.7,0,7);x.arc(a+s*.6,b-s*.1,s*.7,0,7);x.fill()}
+  hill(hy+W*.05,W*.02,'#9fca6e',1.7);
+  const hx=W*.16,hb=hy+W*.04,hw=W*.13;x.fillStyle='#f3e1c0';x.fillRect(hx,hb-hw*.45,hw,hw*.45);x.fillStyle='#b5532a';x.beginPath();x.moveTo(hx-hw*.12,hb-hw*.43);x.lineTo(hx+hw/2,hb-hw*.82);x.lineTo(hx+hw*1.12,hb-hw*.43);x.closePath();x.fill();x.fillStyle='#7a4a20';x.fillRect(hx+hw*.42,hb-hw*.27,hw*.16,hw*.27);
+  hill(hy+W*.13,W*.018,'#74b04c',2.9);
+  x.strokeStyle='rgba(255,255,255,.18)';x.lineWidth=W*.006;for(let i=1;i<6;i++){x.beginPath();x.moveTo(0,hy+W*.16+i*W*.05);x.quadraticCurveTo(W/2,hy+W*.12+i*W*.06,W,hy+W*.17+i*W*.05);x.stroke()}
+}
+function basket(x,cx,bot,w){
+  const bh=w*.4,rimY=bot-bh,rx=w/2,ry=w*.085,r=w*.085;
+  x.save();x.fillStyle='rgba(40,30,0,.22)';x.beginPath();x.ellipse(cx,bot,rx*1.1,ry*.7,0,0,7);x.fill();x.restore();
+  x.save();x.lineCap='round';x.strokeStyle='#7d4f25';x.lineWidth=w*.045;x.beginPath();x.ellipse(cx,rimY,rx*.86,w*.44,0,Math.PI,0);x.stroke();x.strokeStyle='#b07840';x.lineWidth=w*.016;x.setLineDash([w*.03,w*.025]);x.stroke();x.restore();
+  x.fillStyle='#5e3a1b';x.beginPath();x.ellipse(cx,rimY,rx,ry,0,0,7);x.fill();
+  let k=0;for(const [n,dy] of [[3,-2.05],[4,-1.05],[5,-.15]])for(let i=0;i<n;i++){egg(x,cx+(i-(n-1)/2)*r*1.95,rimY+dy*r,r,((k*37)%11-5)*.035,TONES[k%5]);k++}
+  x.save();x.beginPath();x.moveTo(cx-rx,rimY);x.bezierCurveTo(cx-rx,rimY+bh*.7,cx-rx*.74,bot,cx-rx*.6,bot);x.lineTo(cx+rx*.6,bot);x.bezierCurveTo(cx+rx*.74,bot,cx+rx,rimY+bh*.7,cx+rx,rimY);x.ellipse(cx,rimY,rx,ry,0,0,Math.PI);x.closePath();
+  const g=x.createLinearGradient(0,rimY,0,bot);g.addColorStop(0,'#cf9150');g.addColorStop(1,'#7a4a20');x.fillStyle=g;x.fill();x.clip();
+  x.lineWidth=w*.009;for(let yy=rimY+ry;yy<bot+ry;yy+=w*.05){const s=1-(yy-rimY)/bh*.3;x.strokeStyle='rgba(60,30,10,.35)';x.beginPath();x.ellipse(cx,yy,rx*s,ry,0,0,Math.PI);x.stroke();x.strokeStyle='rgba(255,220,160,.25)';x.beginPath();x.ellipse(cx,yy-w*.012,rx*s,ry,0,0,Math.PI);x.stroke()}
+  x.strokeStyle='rgba(60,30,10,.22)';for(let i=-7;i<=7;i++){x.beginPath();x.moveTo(cx+i*rx/7.5,rimY+ry);x.lineTo(cx+i*rx*.62/7.5,bot);x.stroke()}
+  x.restore();
+  x.lineWidth=w*.035;x.strokeStyle='#a8692e';x.beginPath();x.ellipse(cx,rimY,rx,ry,0,0,Math.PI);x.stroke();x.lineWidth=w*.01;x.strokeStyle='#e0a862';x.beginPath();x.ellipse(cx,rimY-w*.006,rx,ry,0,0,Math.PI);x.stroke();
+  x.strokeStyle='#d9b54a';x.lineWidth=w*.006;for(let i=0;i<14;i++){const a=cx+(i%2?1:-1)*(rx*.75+i*w*.012),b=bot-w*.01;x.beginPath();x.moveTo(a,b);x.lineTo(a+(i%3-1)*w*.05,b-w*.03-(i%4)*w*.008);x.stroke()}
+  egg(x,cx+rx*1.0,bot-r*.95,r*.95,.5,TONES[1]);egg(x,cx-rx*.98,bot-r*.9,r*.9,-.4,TONES[3]);
+}
+function truck(x,cx,bot,w){
+  const wr=w*.075,base=bot-wr*1.15,h=w*.5,bx=cx-w/2,bw=w*.63,by=base-h*.8,bhh=h*.72;
+  x.fillStyle='#5f6062';rr(x,cx-w*.62,bot-wr*.55,w*1.24,wr*1.1,wr*.5);x.fill();x.save();x.setLineDash([w*.05,w*.04]);x.strokeStyle='#fff';x.lineWidth=w*.008;x.beginPath();x.moveTo(cx-w*.58,bot);x.lineTo(cx+w*.58,bot);x.stroke();x.restore();
+  x.strokeStyle='rgba(80,50,20,.35)';x.lineWidth=w*.012;x.lineCap='round';for(let i=0;i<3;i++){x.beginPath();x.moveTo(bx-w*.04-i*w*.02,by+bhh*(.3+i*.2));x.lineTo(bx-w*.14-i*w*.03,by+bhh*(.3+i*.2));x.stroke()}
+  x.save();x.shadowColor='rgba(0,0,0,.2)';x.shadowBlur=16;rr(x,bx,by,bw,bhh,w*.03);x.fillStyle='#fffaf0';x.fill();x.restore();x.strokeStyle='#e2c9a3';x.lineWidth=w*.006;rr(x,bx,by,bw,bhh,w*.03);x.stroke();
+  x.fillStyle=C.orange;x.fillRect(bx,by+bhh*.7,bw,bhh*.1);x.fillStyle=C.green;x.fillRect(bx,by+bhh*.8,bw,bhh*.06);
+  egg(x,bx+bw*.15,by+bhh*.38,bhh*.15,0,'#e9c79c');
+  const f=fit(x,D.farm,FH,400,Math.round(bhh*.24),bw*.68,1);lines(x,f.L,f.s,FH,400,bx+bw*.6,by+bhh*.38-f.s*.62,1.24,C.green,null,0);
+  const c0=bx+bw+w*.01,cw=w*.33,ch=h*.64;x.beginPath();x.moveTo(c0,base-ch*.04);x.lineTo(c0,base-ch);x.lineTo(c0+cw*.55,base-ch);x.lineTo(c0+cw,base-ch*.48);x.lineTo(c0+cw,base-ch*.04);x.closePath();x.fillStyle=C.orange;x.fill();
+  x.beginPath();x.moveTo(c0+cw*.12,base-ch*.9);x.lineTo(c0+cw*.5,base-ch*.9);x.lineTo(c0+cw*.84,base-ch*.52);x.lineTo(c0+cw*.12,base-ch*.52);x.closePath();x.fillStyle='#cfe9f5';x.fill();
+  x.fillStyle='#3a3a3a';x.fillRect(bx,base-h*.06,bw+cw+w*.01,h*.08);x.fillStyle='#ffd84d';x.fillRect(c0+cw*.9,base-ch*.36,cw*.1,ch*.12);
+  for(const a of [bx+bw*.22,bx+bw*.78,c0+cw*.6]){x.fillStyle='#262626';x.beginPath();x.arc(a,base,wr,0,7);x.fill();x.fillStyle='#bdbdbd';x.beginPath();x.arc(a,base,wr*.45,0,7);x.fill()}
+}
+function milk(x,cx,bot,w){
+  x.save();x.fillStyle='rgba(40,30,0,.2)';x.beginPath();x.ellipse(cx,bot,w*.55,w*.04,0,0,7);x.fill();x.restore();
+  const pr=w*.15,px=cx-w*.34,py=bot-pr*.92;let g=x.createRadialGradient(px-pr*.4,py-pr*.4,pr*.1,px,py,pr*1.1);g.addColorStop(0,'#e48a50');g.addColorStop(1,'#8a3f1a');x.fillStyle=g;x.beginPath();x.ellipse(px,py,pr,pr*.9,0,0,7);x.fill();
+  x.fillStyle='#7a3415';x.beginPath();x.ellipse(px,py-pr*.86,pr*.56,pr*.15,0,0,7);x.fill();x.fillStyle='#fffdf5';x.beginPath();x.ellipse(px,py-pr*.86,pr*.44,pr*.09,0,0,7);x.fill();
+  x.strokeStyle='#f2c79b';x.lineWidth=w*.008;x.beginPath();x.ellipse(px,py-pr*.1,pr*.97,pr*.25,0,0,Math.PI);x.stroke();
+  const cw=w*.3,ch=w*.5,c0=cx-cw/2+w*.02,top=bot-ch;g=x.createLinearGradient(c0,0,c0+cw,0);g.addColorStop(0,'#8c959d');g.addColorStop(.35,'#eef2f5');g.addColorStop(.6,'#c2c9cf');g.addColorStop(1,'#7b848c');x.fillStyle=g;
+  rr(x,c0,top+ch*.3,cw,ch*.7,cw*.1);x.fill();x.beginPath();x.moveTo(c0,top+ch*.34);x.lineTo(c0+cw*.3,top+ch*.14);x.lineTo(c0+cw*.7,top+ch*.14);x.lineTo(c0+cw,top+ch*.34);x.closePath();x.fill();x.fillRect(c0+cw*.3,top+ch*.04,cw*.4,ch*.11);
+  x.fillStyle='#9aa3ab';x.beginPath();x.ellipse(c0+cw/2,top+ch*.04,cw*.25,cw*.06,0,0,7);x.fill();
+  x.strokeStyle='#7b848c';x.lineWidth=w*.014;x.beginPath();x.arc(c0,top+ch*.45,cw*.12,Math.PI*.5,Math.PI*1.5);x.stroke();x.beginPath();x.arc(c0+cw,top+ch*.45,cw*.12,-Math.PI*.5,Math.PI*.5);x.stroke();
+  x.fillStyle=C.green;x.fillRect(c0,top+ch*.55,cw,ch*.17);const f=fit(x,'పాలు',FH,400,Math.round(ch*.13),cw*.8,1);lines(x,f.L,f.s,FH,400,c0+cw/2,top+ch*.635-f.s*.62,1.24,'#ffffff',null,0);
+  const gx=cx+w*.34,gw=w*.15,gh=w*.24,gt=bot-gh;x.fillStyle='rgba(255,255,255,.75)';x.strokeStyle='#b8c4ca';x.lineWidth=w*.006;x.beginPath();x.moveTo(gx-gw/2,gt);x.lineTo(gx+gw/2,gt);x.lineTo(gx+gw*.4,bot);x.lineTo(gx-gw*.4,bot);x.closePath();x.fill();x.stroke();
+  x.fillStyle='#fffef6';x.beginPath();x.moveTo(gx-gw*.46,gt+gh*.15);x.lineTo(gx+gw*.46,gt+gh*.15);x.lineTo(gx+gw*.39,bot-w*.006);x.lineTo(gx-gw*.39,bot-w*.006);x.closePath();x.fill();x.fillStyle='#f3efe2';x.beginPath();x.ellipse(gx,gt+gh*.15,gw*.46,gw*.08,0,0,7);x.fill();
+}
+function petals(x,n,d,len,col){for(let i=0;i<n;i++){x.save();x.rotate(i*Math.PI*2/n);x.beginPath();x.ellipse(d,0,len*.5,len*.24,0,0,7);x.fillStyle=col;x.fill();x.lineWidth=len*.05;x.strokeStyle='rgba(255,255,255,.8)';x.stroke();x.restore()}}
+function rangoli(x,cx,cy,R){x.save();x.translate(cx,cy);x.scale(1,.5);x.beginPath();x.arc(0,0,R,0,7);x.fillStyle='rgba(255,255,255,.55)';x.fill();
+  petals(x,16,R*.66,R*.36,'#e8590c');petals(x,12,R*.44,R*.28,'#d6336c');petals(x,8,R*.25,R*.22,'#ffc23a');x.fillStyle='#2f9e44';x.beginPath();x.arc(0,0,R*.13,0,7);x.fill();x.fillStyle='#fff';x.beginPath();x.arc(0,0,R*.06,0,7);x.fill();
+  for(let i=0;i<32;i++){const a=i*Math.PI/16;x.fillStyle=i%2?'#1c7ed6':'#ffffff';x.beginPath();x.arc(Math.cos(a)*R*.92,Math.sin(a)*R*.92,R*.035,0,7);x.fill()}x.restore()}
+function kite(x,a,b,s,col,rot){x.save();x.translate(a,b);x.rotate(rot);x.strokeStyle='rgba(60,40,20,.35)';x.lineWidth=s*.03;x.beginPath();x.moveTo(0,s*1.1);x.bezierCurveTo(s*.6,s*2,-s*.4,s*2.6,s*.3,s*3.4);x.stroke();x.beginPath();x.moveTo(0,-s);x.lineTo(s*.8,0);x.lineTo(0,s*1.1);x.lineTo(-s*.8,0);x.closePath();x.fillStyle=col;x.fill();x.strokeStyle='rgba(0,0,0,.3)';x.lineWidth=s*.04;x.beginPath();x.moveTo(0,-s);x.lineTo(0,s*1.1);x.moveTo(-s*.8,0);x.quadraticCurveTo(0,-s*.35,s*.8,0);x.stroke();x.fillStyle='#fff';x.beginPath();x.moveTo(0,s*1.05);x.lineTo(s*.22,s*1.4);x.lineTo(-s*.22,s*1.4);x.closePath();x.fill();x.restore()}
+function diya(x,a,b,s){let g=x.createRadialGradient(a,b-s*.9,s*.1,a,b-s*.9,s*1.6);g.addColorStop(0,'rgba(255,220,100,.7)');g.addColorStop(1,'rgba(255,220,100,0)');x.fillStyle=g;x.fillRect(a-s*1.8,b-s*2.6,s*3.6,s*3.2);
+  x.fillStyle='#b5541c';x.beginPath();x.ellipse(a,b-s*.25,s,s*.55,0,0,Math.PI);x.fill();x.fillStyle='#d9772f';x.beginPath();x.ellipse(a,b-s*.25,s,s*.2,0,0,7);x.fill();
+  g=x.createLinearGradient(0,b-s*1.3,0,b-s*.3);g.addColorStop(0,'#fff59a');g.addColorStop(1,'#ff8c1a');x.fillStyle=g;x.beginPath();x.moveTo(a,b-s*1.35);x.quadraticCurveTo(a+s*.32,b-s*.6,a,b-s*.32);x.quadraticCurveTo(a-s*.32,b-s*.6,a,b-s*1.35);x.fill()}
+function star(x,a,b,r){x.save();let g=x.createRadialGradient(a,b,r*.2,a,b,r*2.4);g.addColorStop(0,'rgba(255,230,120,.8)');g.addColorStop(1,'rgba(255,230,120,0)');x.fillStyle=g;x.beginPath();x.arc(a,b,r*2.4,0,7);x.fill();x.beginPath();for(let i=0;i<10;i++){const q=i%2?r*.42:r,t=i*Math.PI/5-Math.PI/2;x.lineTo(a+Math.cos(t)*q,b+Math.sin(t)*q)}x.closePath();x.fillStyle='#ffc23a';x.fill();x.strokeStyle='#e8730c';x.lineWidth=r*.06;x.stroke();x.restore()}
+function moon(x,a,b,r){x.save();x.beginPath();x.arc(a,b,r,0,7);x.arc(a+r*.45,b-r*.18,r*.85,0,7,true);x.fillStyle='#ffc23a';x.fill('evenodd');x.restore();star(x,a+r*1.2,b-r*.6,r*.3)}
+function flag(x,a,b,w){const h=w*2/3;x.fillStyle='#6d4a2a';x.fillRect(a-w*.04,b,w*.04,w*1.6);x.fillStyle='#ff9933';x.fillRect(a,b,w,h/3);x.fillStyle='#ffffff';x.fillRect(a,b+h/3,w,h/3);x.fillStyle='#138808';x.fillRect(a,b+h*2/3,w,h/3);x.strokeStyle='#000080';x.lineWidth=w*.012;const cx=a+w/2,cy=b+h/2,r=h/6*.9;x.beginPath();x.arc(cx,cy,r,0,7);x.stroke();x.beginPath();for(let i=0;i<24;i++){const t=i*Math.PI/12;x.moveTo(cx,cy);x.lineTo(cx+Math.cos(t)*r,cy+Math.sin(t)*r)}x.lineWidth=w*.005;x.stroke()}
+function festArt(x,cx,bot,w,v){
+  const f=FEST[v.fest]||FEST.sankranti,R=w*.4,cy=bot-R*.52;rangoli(x,cx,cy,R);
+  if(f.i==='kites'){kite(x,cx-w*.36,bot-w*.66,w*.12,'#d6336c',-.3);kite(x,cx+w*.36,bot-w*.74,w*.1,'#1c7ed6',.25);kite(x,cx+w*.02,bot-w*.86,w*.08,'#2f9e44',.08)}
+  else if(f.i==='star')star(x,cx,bot-w*.66,w*.1);
+  else if(f.i==='moon')moon(x,cx+w*.3,bot-w*.68,w*.1);
+  else if(f.i==='flag')flag(x,cx-w*.48,bot-w*.75,w*.28);
+  if(f.i!=='kites'&&f.i!=='flag')for(let i=0;i<5;i++)diya(x,cx+(i-2)*w*.2,bot-(i%2?w*.06:w*.02),w*.065);
+}
+function thoranam(x,W){x.strokeStyle='#7a4a20';x.lineWidth=5;x.beginPath();x.moveTo(0,14);x.lineTo(W,14);x.stroke();
+  for(let a=24;a<W;a+=68){x.save();x.translate(a,14);x.beginPath();x.moveTo(0,0);x.quadraticCurveTo(24,42,0,98);x.quadraticCurveTo(-24,42,0,0);x.fillStyle='#3f8f2f';x.fill();x.strokeStyle='#2b6a20';x.lineWidth=3;x.beginPath();x.moveTo(0,4);x.lineTo(0,92);x.stroke();x.restore();
+    const m=a+34;if(m<W){x.fillStyle='#ff922b';x.beginPath();x.arc(m,22,17,0,7);x.fill();x.fillStyle='#f76707';x.beginPath();x.arc(m,22,9,0,7);x.fill()}}}
+const ARTS={basket:{r:.9,mx:.7,f:basket},truck:{r:.62,mx:.74,f:truck},milk:{r:.6,mx:.8,f:milk},fest:{r:.92,mx:.78,f:festArt}};
+
+const PHONE=new Path2D('M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z');
+const PIN=new Path2D('M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z');
+function icon(x,p,a,b,s,col){x.save();x.translate(a-s/2,b-s/2);x.scale(s/24,s/24);x.fillStyle=col;x.fill(p);x.restore()}
+function qr(x,a,b,s){if(!window.qrcode)return;const q=qrcode(0,'M');q.addData(waLink());q.make();const n=q.getModuleCount();x.fillStyle='#fff';rr(x,a,b,s,s,s*.06);x.fill();const pad=s*.07,c=(s-pad*2)/n;x.fillStyle='#111';for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(q.isDark(r,k))x.fillRect(a+pad+k*c,b+pad+r*c,Math.ceil(c),Math.ceil(c))}
+function brand(x,W,S,p,top){
+  const f=fit(x,D.farm||'మా ఫార్మ్',FH,400,S.brand,W-S.m*2,1),cy=top+f.s*.62;font(x,400,f.s,FH);x.textAlign='center';x.textBaseline='middle';
+  x.save();if(p){x.shadowColor='rgba(0,0,0,.7)';x.shadowBlur=f.s*.3;x.fillStyle='#ffffff';x.fillText(f.L[0],W/2,cy)}
+  else{x.shadowColor='rgba(120,50,0,.35)';x.shadowBlur=f.s*.2;x.shadowOffsetY=f.s*.06;x.lineJoin='round';x.lineWidth=f.s*.2;x.strokeStyle='#ffffff';x.strokeText(f.L[0],W/2,cy);x.shadowColor='transparent';const g=x.createLinearGradient(0,cy-f.s*.5,0,cy+f.s*.5);g.addColorStop(0,'#f59f00');g.addColorStop(1,'#d9480f');x.fillStyle=g;x.fillText(f.L[0],W/2,cy)}
+  x.restore();
+  const y=top+S.brand*1.24,pf=fit(x,D.product||'నాటు కోడి గుడ్లు',FB,700,S.pill,W-S.m*2-80,1);font(x,700,pf.s,FB);const pw=x.measureText(pf.L[0]).width+pf.s*1.6,phh=pf.s*1.75;
+  x.save();x.shadowColor='rgba(0,0,0,.2)';x.shadowBlur=10;rr(x,W/2-pw/2,y,pw,phh,phh/2);x.fillStyle=C.green;x.fill();x.restore();lines(x,pf.L,pf.s,FB,700,W/2,y+(phh-pf.s*1.3)/2,1.3,'#ffffff',null,0);
+  return y+phh}
+function footer(x,W,H,S,p,withQR){
+  const m=S.m,h=S.foot,a=m,y=H-m-h,w=W-2*m;
+  x.save();x.shadowColor='rgba(0,0,0,.3)';x.shadowBlur=24;x.shadowOffsetY=6;rr(x,a,y,w,h,34);x.fillStyle=p?'rgba(30,72,24,.95)':C.green;x.fill();x.restore();
+  const ir=h*.2,ix=a+h*.36,iy=y+h*.36;x.fillStyle=C.yolk;x.beginPath();x.arc(ix,iy,ir,0,7);x.fill();icon(x,PHONE,ix,iy,ir*1.15,C.green);
+  const tx=a+h*.68;let tw=w-(tx-a)-28;if(withQR&&window.qrcode){const qs=h-36;qr(x,a+w-18-qs,y+18,qs);tw-=qs+18}
+  const n=fit(x,phFmt(),FB,900,Math.round(h*.3),tw,1);lines(x,n.L,n.s,FB,900,tx,y+h*.36-n.s*.62,1.24,'#ffffff',null,0,'left');
+  const l2=fit(x,'కాల్ / వాట్సాప్ చేయండి'+(D.owner?' • '+D.owner:''),FB,700,Math.round(h*.135),tw,1);lines(x,l2.L,l2.s,FB,700,tx,y+h*.64-l2.s*.7,1.4,'#ffd56b',null,0,'left');
+  const l3=fit(x,D.place||' ',FB,400,Math.round(h*.11),tw,1);icon(x,PIN,a+h*.36,y+h*.84,l3.s*1.1,'#cfe8c4');lines(x,l3.L,l3.s,FB,400,tx,y+h*.84-l3.s*.7,1.4,'#e3f1da',null,0,'left');
+  return y}
+function cover(x,img,W,H,z,px,py){const s=Math.max(W/img.width,H/img.height)*(z||1),dw=img.width*s,dh=img.height*s;x.drawImage(img,(W-dw)/2+(px||0)*(dw-W)/2,(H-dh)/2+(py||0)*(dh-H)/2,dw,dh)}
+function shade(x,W,H,topH,bot){let g=x.createLinearGradient(0,0,0,topH);g.addColorStop(0,'rgba(0,0,0,.6)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,W,topH);g=x.createLinearGradient(0,bot,0,H);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(.3,'rgba(0,0,0,.5)');g.addColorStop(1,'rgba(0,0,0,.82)');x.fillStyle=g;x.fillRect(0,bot,W,H-bot)}
+
+function poster(x,W,H,t,v,img,withQR,noFoot){
+  const S=sizes(W,H),p=img?1:0;
+  const els=t.els(v).filter(e=>e&&(e.rows||e.r==='badge'?String(e.t??'x').trim():String(e.t||'').trim()));
+  x.clearRect(0,0,W,H);
+  const bTop=S.m+(t.top||0),bBot=bTop+S.brand*1.24+S.pill*1.75,fTop=noFoot?H-S.m:H-S.m-S.foot;
+  let ch=0;const meas=()=>{ch=0;els.forEach((e,i)=>{e.h=mEl(x,e,S);ch+=e.h+(i?S.gap:0)})};meas();
+  const avail=fTop-S.gap-(bBot+S.gap*1.4),bd=els.find(e=>e.r==='badge');if(bd&&ch>avail){S.badge=Math.max(240,bd.d-(ch-avail));meas()}
+  let y0,art=null;
+  if(p){cover(x,img,W,H);y0=Math.max(bBot+S.gap*2,fTop-S.gap*1.6-ch);shade(x,W,H,bBot+120,Math.max(bBot,y0-260))}
+  else{
+    const top=bBot+S.gap*1.4,A=ARTS[t.art],ah=fTop-S.gap*.6-(top+ch+S.gap),aw=A?Math.min(W*A.mx,ah/A.r):0;let hy;
+    if(A&&aw>=W*.34){art={w:aw,bot:fTop-S.gap*.6,top:fTop-S.gap*.6-aw*A.r};y0=top+Math.max(0,art.top-S.gap-top-ch)*.38;hy=Math.max(art.top+aw*A.r*.42,y0+ch+S.gap+W*.075)}
+    else{y0=top+Math.max(0,fTop-S.gap-top-ch)*.32;hy=Math.max(y0+ch+S.gap*2+W*.075,H*.6)}
+    hy=Math.min(hy,fTop-30);scene(x,W,H,hy);
+    if(y0+ch>hy-W*.07){x.save();rr(x,W/2-S.cw/2-24,y0-20,S.cw+48,ch+40,30);x.fillStyle='rgba(255,248,234,.9)';x.fill();x.restore()}
+  }
+  if(t.top)thoranam(x,W);
+  brand(x,W,S,p,bTop);
+  let y=y0;els.forEach(e=>{dEl(x,e,S,W,y,p);y+=e.h+S.gap});
+  if(art)ARTS[t.art].f(x,W/2,art.bot,art.w,v);
+  if(!noFoot)footer(x,W,H,S,p,withQR);
+}
+
+/* ---------- photos ---------- */
+const photos=[];let pid=0;
+const loadImg=f=>new Promise((ok,no)=>{const u=URL.createObjectURL(f),i=new Image();i.onload=()=>{ok(i);URL.revokeObjectURL(u)};i.onerror=()=>{no();URL.revokeObjectURL(u)};i.src=u});
+const CAPS=['సహజంగా తిరిగే మా నాటు కోళ్లు','ప్రతిరోజూ తాజా గుడ్లు','చేతులతో జాగ్రత్తగా సేకరణ','శుభ్రంగా ట్రేలలో ప్యాకింగ్','ఆంధ్రప్రదేశ్ & తెలంగాణ అంతటా డెలివరీ','మా పొలం నుండి మీ కుటుంబానికి','మంచి ఆహారం – మంచి ఆరోగ్యం','ఈరోజే ఆర్డర్ చేయండి'];
+async function addFiles(list,from){
+  let added=0;
+  for(const f of list){if(photos.length>=12)break;if(!/^image\//.test(f.type))continue;try{const img=await loadImg(f);const k=Math.min(1,1600/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);const t=document.createElement('canvas'),ts=Math.min(1,180/Math.min(c.width,c.height));t.width=Math.round(c.width*ts);t.height=Math.round(c.height*ts);t.getContext('2d').drawImage(c,0,0,t.width,t.height);photos.push({id:++pid,cv:c,thumb:t.toDataURL('image/jpeg',.7),cap:CAPS[photos.length%CAPS.length]});added++}catch(e){}}
+  if(added&&from==='p'){pPhoto=photos[photos.length-added].id;draw()}
+  renderLib();
+}
+
+/* ---------- poster UI ---------- */
+const P=Object.assign({tpl:'fresh',fmt:'story',qr:false,v:{}},LS.get('sf-poster-v1',{}));if(!TPL[P.tpl])P.tpl='fresh';
+const saveP=()=>LS.set('sf-poster-v1',P);
+let pPhoto=null;
+function vals(k){const o={};TPL[k].f.forEach(([id,,d,type])=>{const s=P.v[k]&&P.v[k][id];o[id]=s!=null?s:(type==='fest'?defFest():d)});return o}
+function buildTpls(){$('tpls').innerHTML=Object.entries(TPL).map(([k,t])=>`<button class="tp${k===P.tpl?' on':''}" data-k="${k}" aria-pressed="${k===P.tpl}"><b>${t.n}</b><small>${t.e}</small></button>`).join('')}
+function buildFields(){const k=P.tpl,v=vals(k);
+  $('pfields').innerHTML=TPL[k].f.map(([id,lab,,type,phf])=>{const fid=`f-${k}-${id}`;
+    if(type==='fest')return`<label for="${fid}">${lab}</label><select id="${fid}" data-f="${id}">${Object.entries(FEST).map(([fk,f])=>`<option value="${fk}"${fk===v[id]?' selected':''}>${f.n}</option>`).join('')}</select>`;
+    return`<label for="${fid}">${esc(lab)}</label><input id="${fid}" data-f="${id}" ${type==='number'?'type="number" inputmode="numeric"':'type="text"'} value="${esc(v[id])}" placeholder="${esc(phf?phf(v):'')}">`}).join('')}
+function segs(id,val){document.querySelectorAll(`#${id} button`).forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===String(val)))}
+function renderLib(){$('plib').innerHTML=`<button class="th art${pPhoto==null?' on':''}" data-p="" aria-label="ఫోటో లేకుండా బొమ్మ">బొమ్మ</button>`+photos.map((p,i)=>`<button class="th${p.id===pPhoto?' on':''}" data-p="${p.id}" aria-label="ఫోటో ${i+1}"><img src="${p.thumb}" alt=""></button>`).join('')}
+function warn(){const none=!D.tray&&!D.dozen&&!D.egg&&(P.tpl==='fresh'||P.tpl==='price');$('pwarn').innerHTML=none?`<div class="warn">ధర ఇంకా నింపలేదు, అందుకే పోస్టర్ లో "ధర కోసం కాల్ చేయండి" వస్తుంది. <button data-go="details">ధర నింపండి</button></div>`:''}
+let tmr;const sched=()=>{clearTimeout(tmr);tmr=setTimeout(draw,120)};
+function draw(){const c=$('pc'),W=1080,H=P.fmt==='square'?1080:1920;if(c.height!==H)c.height=H;const ph=photos.find(p=>p.id===pPhoto);poster(c.getContext('2d'),W,H,TPL[P.tpl],vals(P.tpl),ph&&ph.cv,P.qr);$('pimg').hidden=true;c.hidden=false;$('phint').textContent='';warn()}
+$('tpls').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;P.tpl=b.dataset.k;saveP();buildTpls();buildFields();draw()};
+$('pfields').addEventListener('input',e=>{const el=e.target;if(!el.dataset.f)return;(P.v[P.tpl]??={})[el.dataset.f]=el.value;saveP();sched()});
+$('pfields').addEventListener('change',e=>{if(e.target.tagName==='SELECT'){buildFields();draw()}});
+$('pfmt').onclick=e=>{const b=e.target.closest('button');if(!b)return;P.fmt=b.dataset.v;saveP();segs('pfmt',P.fmt);draw()};
+$('plib').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;pPhoto=b.dataset.p?+b.dataset.p:null;renderLib();draw()};
+$('pfile').onchange=e=>{addFiles([...e.target.files],'p');e.target.value=''};
+$('pqr').onchange=e=>{P.qr=e.target.checked;saveP();draw()};
+
+/* ---------- save / share ---------- */
+const inClaude=!!window.claude;let dlp=null;
+const getDL=()=>dlp||(dlp=(inClaude&&window.claude.use?Promise.resolve(window.claude.use('downloads')).catch(()=>null):Promise.resolve(null)));
+if(inClaude)getDL();
+const stamp=()=>{const d=new Date(),z=n=>String(n).padStart(2,'0');return`${d.getFullYear()}${z(d.getMonth()+1)}${z(d.getDate())}-${z(d.getHours())}${z(d.getMinutes())}`};
+const say=(el,t)=>{$(el).textContent=t};
+async function share(blob,name,text,hint,fallback){
+  try{const file=new File([blob],name,{type:blob.type});if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text});say(hint,'');return}}catch(e){if(e&&e.name==='AbortError')return}
+  await save(blob,name,hint,fallback,true)}
+async function save(blob,name,hint,fallback,viaShare){
+  const dl=await getDL();
+  if(dl){try{await dl.save({filename:name,data:blob});say(hint,viaShare?'ఇక్కడ నేరుగా షేర్ కుదరదు, ఫోన్ లో సేవ్ చేశాం. వాట్సాప్ లో గ్యాలరీ / Downloads నుండి పంపండి.':'ఫోన్ లో సేవ్ అయింది ✓ (Downloads)');return}catch(e){if(e&&e.code==='declined'){say(hint,'సేవ్ రద్దు అయింది.');return}if(e&&e.code==='rate_limited'){say(hint,'కొంచెం ఆగి మళ్లీ నొక్కండి.');return}}}
+  if(!inClaude){const a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);say(hint,'ఫోన్ లో సేవ్ అయింది ✓ (Downloads / గ్యాలరీ చూడండి)');return}
+  fallback&&fallback()}
+const toBlob=(c,t,q)=>new Promise(r=>c.toBlob(r,t,q));
+function posterCaption(){const v=vals(P.tpl),els=TPL[P.tpl].els(v).filter(e=>e&&e.t&&String(e.t).trim());const lines=els.map(e=>e.t);if(P.tpl==='price')priceRows().forEach(([a,b])=>lines.push(`${a}: ${b}`));
+  return`*${D.farm} – ${D.product}*\n${lines.join('\n')}\n\n📞 కాల్ / వాట్సాప్: ${phFmt()}\n👉 ${orderLink()}\n\n${TAGS}`}
+function longPress(){const c=$('pc'),i=$('pimg');i.src=c.toDataURL('image/jpeg',.92);i.hidden=false;c.hidden=true;say('phint','ఈ లింక్ లో సేవ్ బటన్ పనిచేయదు. పై చిత్రం మీద వేలు నొక్కి పట్టి "Download image" నొక్కండి.')}
+$('pshare').onclick=async()=>{const b=await toBlob($('pc'),'image/jpeg',.92);share(b,`${P.tpl}-${stamp()}.jpg`,posterCaption(),'phint',longPress)};
+$('psave').onclick=async()=>{const b=await toBlob($('pc'),'image/jpeg',.92);save(b,`${P.tpl}-${stamp()}.jpg`,'phint',longPress)};
+$('pcap').onclick=e=>copy(posterCaption(),e.currentTarget);
+
+/* ---------- copy ---------- */
+async function copy(text,btn){const old=btn.textContent;try{await navigator.clipboard.writeText(text);btn.textContent='కాపీ అయింది ✓';setTimeout(()=>btn.textContent=old,1600)}catch(e){$('mtext').value=text;$('modal').hidden=false;$('mtext').focus();$('mtext').select()}}
+$('mclose').onclick=()=>{$('modal').hidden=true};
+
+/* ---------- messages ---------- */
+function order(){const n=$('o-name').value.trim()||'____',t=+$('o-trays').value||0,dc=+$('o-dc').value||0,pr=+D.tray||0,sub=t*pr;return{n,t:t||'__',dc,pr,sub,total:sub+dc,date:$('o-date').value.trim()||'____'}}
+function msgs(){const o=order(),upi=D.upi?`UPI: ${D.upi}`:'UPI / ఫోన్ పే / గూగుల్ పే: '+phFmt(),pl=priceRows();
+  return[
+  ['రోజూ పెట్టే మెసేజ్','స్టేటస్, గ్రూపులు, broadcast కి',`🥚 *${D.farm} – ${D.product}* 🥚\nఈరోజు తాజా గుడ్లు సిద్ధంగా ఉన్నాయి!\n✅ సహజంగా పెంచిన కోళ్ల గుడ్లు\n✅ ${priceLine()}\n🚚 ఆంధ్రప్రదేశ్ & తెలంగాణ అంతటా డెలివరీ\n📞 ఆర్డర్ కోసం కాల్ / వాట్సాప్: ${phFmt()}\n👉 ${orderLink()}`],
+  ['ధర అడిగితే','కొత్త కస్టమర్ ధర అడిగినప్పుడు',`నమస్తే 🙏 ${D.farm} నుండి ${D.owner}.\nమా ${D.product} ధరలు:\n${pl.length?pl.map(([a,b])=>`• ${a}: ${b}`).join('\n'):'• ధర: ____'}\n${D.dnote}.\n\nమీకు ఎన్ని ట్రేలు కావాలి? మీ పేరు, పూర్తి చిరునామా, పిన్ కోడ్ పంపండి.`],
+  ['ఆర్డర్ నిర్ధారణ','ఆర్డర్ తీసుకున్న వెంటనే',`నమస్తే ${o.n} గారు 🙏\nమీ ఆర్డర్ నిర్ధారించాం ✅\n🥚 ${o.t} ట్రేలు${o.pr?` × ₹${o.pr} = ₹${o.sub}`:''}\n🚚 డెలివరీ ఛార్జీ: ₹${o.dc}\n💰 మొత్తం: ₹${o.pr?o.total:'____'}\n📅 పంపే రోజు: ${o.date}\n💳 చెల్లింపు: ${upi}\nధన్యవాదాలు – ${D.farm}`],
+  ['పంపించాం','గుడ్లు బస్సు / కొరియర్ కి ఇచ్చాక',`నమస్తే ${o.n} గారు, మీ గుడ్లు ఈరోజు పంపించాం 🚚\nబస్సు / కొరియర్ వివరాలు: ________\nగుడ్లు అందగానే ఒక్క మెసేజ్ పెట్టండి 🙏\n– ${D.farm}`],
+  ['డబ్బులు గుర్తు చేయడం','మర్యాదగా',`నమస్తే ${o.n} గారు 🙏 మీ గుడ్లు బాగా అందాయని ఆశిస్తున్నాం.\nమొత్తం ₹${o.pr?o.total:'____'} చెల్లించడానికి: ${upi}\nచెల్లించాక స్క్రీన్ షాట్ పంపండి. ధన్యవాదాలు!`],
+  ['అభిప్రాయం & సిఫారసు','గుడ్లు అందిన 2–3 రోజుల తర్వాత',`నమస్తే ${o.n} గారు 😊 మా ${D.product} ఎలా ఉన్నాయి?\nమీ అభిప్రాయం ఒక్క లైన్ లో చెప్పండి – మాకు చాలా సహాయం.\nనచ్చితే మీ బంధువులు, స్నేహితులకు మా నంబర్ షేర్ చేయండి: ${phFmt()} 🙏\n(మా నంబర్ సేవ్ చేసుకుంటే మా స్టేటస్ లో రోజూ తాజా అప్డేట్లు చూడొచ్చు)`],
+  ['కొత్త గ్రూప్ లో పరిచయం','ముందు గ్రూప్ అడ్మిన్ అనుమతి తీసుకోండి',`నమస్కారం 🙏 మేము ${town()} నుండి ${D.farm}.\nమా పొలంలో ${D.hens||'___'} కి పైగా నాటు కోళ్లను సహజ పద్ధతిలో పెంచుతున్నాం.\nప్రతిరోజూ తాజా ${D.product} ఆంధ్రప్రదేశ్ & తెలంగాణ అంతటా పంపిస్తాం.\n📞 ${phFmt()} (${D.owner})\n👉 ${orderLink()}`],
+  ['పాలు – ముందుగా పేర్లు','డెయిరీ మొదలుపెట్టే ముందు',`🥛 త్వరలో ${D.farm} నుండి స్వచ్ఛమైన గేదె & ఆవు పాలు, పెరుగు, నెయ్యి!\n${town()} చుట్టుపక్కల ఇంటికే అందిస్తాం.\nముందుగా పేరు ఇచ్చిన వారికి మొదటి ప్రాధాన్యత.\nఆసక్తి ఉంటే "పాలు" అని మెసేజ్ పెట్టండి: ${phFmt()}`]]}
+let MS=[];
+function buildMsgs(){MS=msgs();$('msglist').innerHTML=MS.map(([h,w,t],i)=>`<div class="msg"><h3>${esc(h)}</h3><p class="when">${esc(w)}</p><div class="txt">${esc(t)}</div><div class="acts"><button class="b" data-cp="${i}">కాపీ</button><a class="b pri" href="https://wa.me/?text=${encodeURIComponent(t)}" target="_blank" rel="noopener">వాట్సాప్ లో పంపండి</a></div></div>`).join('');$('walink').textContent=orderLink()}
+$('msglist').addEventListener('click',e=>{const b=e.target.closest('[data-cp]');if(b)copy(MS[+b.dataset.cp][2],b)});
+['o-name','o-trays','o-dc','o-date'].forEach(i=>$(i).addEventListener('input',buildMsgs));
+$('wacopy').onclick=e=>copy(orderLink(),e.currentTarget);
+
+/* ---------- ideas ---------- */
+const WEEK=[
+  ['ఆదివారం','ధరల పట్టిక + కస్టమర్ మాట','ధరల పోస్టర్ స్టేటస్ లో పెట్టండి. ఈ వారం కస్టమర్ పంపిన నిజమైన మెచ్చుకోలు మెసేజ్ (వారి అనుమతితో, ఫోన్ నంబర్ కనబడకుండా) షేర్ చేయండి.','price'],
+  ['సోమవారం','ఈరోజు తాజా గుడ్లు','ఉదయం సేకరించిన గుడ్ల ట్రే ఫోటో తీసి "ఈరోజు తాజా గుడ్లు" పోస్టర్ చేయండి. స్టేటస్ + గ్రూపుల్లో.','fresh'],
+  ['మంగళవారం','కోళ్లు పొలంలో తిరిగే వీడియో','కోళ్లు స్వేచ్ఛగా తిరుగుతూ మేస్తున్న 15–20 సెకన్ల వీడియో. Instagram రీల్ + YouTube షార్ట్.','video'],
+  ['బుధవారం','కోళ్లకు ఏం పెడతాం?','గింజలు, ఆకుకూరలు, నీళ్లు పెడుతున్న ఫోటోలు / వీడియో. మీరు నిజంగా వాడేది మాత్రమే చెప్పండి.','video'],
+  ['గురువారం','ప్యాకింగ్ & పంపడం','గుడ్లు ట్రేలలో పెట్టి ప్యాక్ చేసే వీడియో. "ఈరోజు పంపించాం" పోస్టర్ – ఏ ఊరికి పంపారో చెప్పండి.','dispatch'],
+  ['శుక్రవారం','వారాంతం ఆఫర్','శని, ఆదివారాల ఆర్డర్ల కోసం చిన్న ఆఫర్ పోస్టర్. నిజంగా ఇవ్వగలిగే ఆఫర్ మాత్రమే పెట్టండి.','offer'],
+  ['శనివారం','మా కుటుంబం, మా ఫార్మ్','కుటుంబం పని చేసే ఫోటోలు, గేదెలు & ఆవు. "త్వరలో పాలు" పోస్టర్ తో ఆసక్తి ఉన్నవాళ్ల పేర్లు ముందే సేకరించండి.','soon']];
+const SHOOT=['ఫోన్ నిలువుగా పట్టుకుని తీయండి – స్టేటస్, రీల్స్, షార్ట్స్ అన్నీ నిలువు వీడియోలే.','ఉదయం 7–9 లేదా సాయంత్రం 4–6 వెలుతురులో తీయండి. సూర్యుడు మీ వెనుక ఉండాలి, ముందు కాదు.','తీసే ముందు కెమెరా లెన్స్ ని మెత్తటి గుడ్డతో తుడవండి.','ఒక్కో షాట్ 3–5 సెకన్లు. మొత్తం వీడియో 15–30 సెకన్లు చాలు.','మొదటి 2 సెకన్లలోనే గుడ్లు లేదా కోళ్లు కనిపించాలి – లేకపోతే చూసేవాళ్లు ముందుకు జరిపేస్తారు.','చేతులతో గుడ్లు తీయడం, ట్రేలో పెట్టడం దగ్గరగా (క్లోజ్ అప్) చూపించండి.','ట్రేలు, ప్రదేశం శుభ్రంగా ఉండాలి. పగిలిన గుడ్లు, మురికి కనిపించకూడదు.','మాట్లాడితే తెలుగులో సహజంగా: "నమస్తే, మా ఫార్మ్ కి స్వాగతం…"','వీడియోలు 10–15 సెకన్లు తీయండి, ఫోన్ ని రెండు చేతులతో స్థిరంగా పట్టుకోండి. కావాల్సిన భాగాన్ని స్టూడియోలో కత్తిరించొచ్చు.','మీ గొంతు రికార్డ్ చేసేటప్పుడు గాలి, ఫ్యాన్ శబ్దం లేని గదిలో, ఫోన్ ని నోటికి ఒక అడుగు దూరంలో పట్టుకోండి.'];
+const WHERE=['<b>వాట్సాప్ స్టేటస్</b> – రోజూ 1–2. మీ నంబర్ సేవ్ చేసుకున్నవాళ్లకే కనిపిస్తుంది, అందుకే ప్రతి కస్టమర్ ని నంబర్ సేవ్ చేసుకోమని అడగండి.','<b>వాట్సాప్ గ్రూపులు</b> – కాలనీ, అపార్ట్మెంట్, ఊరి గ్రూపుల్లో. ముందు అడ్మిన్ అనుమతి తీసుకోండి; వారానికి 2–3 సార్లకు మించి పెట్టకండి.','<b>Instagram రీల్స్ & YouTube షార్ట్స్</b> – అదే నిలువు వీడియో రెండింటిలో పెట్టండి. Bio లో వాట్సాప్ ఆర్డర్ లింక్ పెట్టండి.','<b>Facebook</b> – జిల్లా, హైదరాబాద్, విజయవాడ buy & sell గ్రూపులు, Marketplace.','<b>Google Maps</b> – "Google Business Profile" ఉచితంగా పెడితే దగ్గర్లో వెతికేవాళ్లకు మీ ఫార్మ్ కనిపిస్తుంది.'];
+const YT=['ఛానెల్ పేరు: ఫార్మ్ పేరు + "నాటు కోడి గుడ్లు". ప్రొఫైల్ ఫోటోగా గుడ్ల ట్రే లేదా మీ లోగో పెట్టండి.','వారానికి ఒక పెద్ద వీడియో (స్టూడియోలో YouTube 16:9, 1–3 నిమిషాలు) + రోజూ ఒక చిన్న షార్ట్ (9:16).','టైటిల్ లో తెలుగు, ఇంగ్లీష్ రెండూ: "నాటు కోడి గుడ్లు ఎలా సేకరిస్తాం | Country eggs farm Andhra Pradesh".','స్టూడియో ఇచ్చే వివరణ కాపీ చేసి పెట్టండి – అందులో ఫోన్ నంబర్, వాట్సాప్ లింక్ ఉంటాయి.','ప్లేలిస్టులు: "మా ఫార్మ్", "కోళ్ల పెంపకం", "పాలు & పెరుగు" (డెయిరీ మొదలయ్యాక).','ప్రతి కామెంట్ కి జవాబు ఇవ్వండి – కొత్త ఛానెల్ కి అదే పెద్ద బలం.'];
+const WAB=['అదే నంబర్ తో ఉచిత "WhatsApp Business" యాప్ కి మారండి.','<b>Catalog</b>: గుడ్ల ట్రే ఫోటో, ధర పెట్టండి – కస్టమర్లు చూసి ఆర్డర్ చేస్తారు.','<b>Quick replies</b>: "/price" అని టైప్ చేస్తే ధరల మెసేజ్ వచ్చేలా సెట్ చేయండి (ఇక్కడి సందేశాలు కాపీ చేసి పెట్టండి).','<b>Labels</b>: కొత్త ఆర్డర్ • డబ్బులు వచ్చాయి • పంపించాం – ఎవరికి ఏం పెండింగ్ ఉందో తెలుస్తుంది.','<b>Away message</b>: రాత్రి వచ్చే మెసేజ్ లకు "ఉదయం జవాబు ఇస్తాం" అని ఆటో జవాబు.','<b>Broadcast list</b>: ఒకేసారి చాలా మంది కస్టమర్లకు పంపొచ్చు (మీ నంబర్ సేవ్ చేసుకున్నవాళ్లకే వెళ్తుంది).'];
+function buildIdeas(){const wd=new Date().getDay(),[d,t,h,go]=WEEK[wd];
+  $('today').innerHTML=`<p style="margin:0;font-weight:700;opacity:.9">ఈరోజు (${d})</p><h3>${t}</h3><p>${h}</p><button class="b" data-go="${go==='video'?'video':'poster:'+go}">${go==='video'?'వీడియో తయారు చేయండి':'ఈ పోస్టర్ తయారు చేయండి'}</button>`;
+  $('week').innerHTML=WEEK.map(([d,t,h],i)=>`<div class="day${i===wd?' now':''}"><b>${d}</b><div><p style="font-weight:700">${t}</p><p class="small" style="margin:2px 0 0">${h}</p></div></div>`).join('');
+  $('shoot').innerHTML=SHOOT.map(s=>`<li>${s}</li>`).join('');$('where').innerHTML=WHERE.map(s=>`<li>${s}</li>`).join('');$('wab').innerHTML=WAB.map(s=>`<li>${s}</li>`).join('');$('ytips').innerHTML=YT.map(s=>`<li>${esc(s)}</li>`).join('');$('tags').textContent=TAGS}
+$('tagcopy').onclick=e=>copy(TAGS,e.currentTarget);
+
+/* ---------- details ---------- */
+function buildD(){$('dform').innerHTML=DF.map(([k,l,t])=>`<div><label for="d-${k}">${l}</label><input id="d-${k}" data-d="${k}" type="${t==='number'?'number':t==='tel'?'tel':'text'}"${t==='number'||t==='tel'?' inputmode="numeric"':''} value="${esc(D[k])}"></div>`).join('')}
+function dChanged(){LS.set('sf-details-v1',D);$('appname').textContent=D.farm||'మా ఫార్మ్';sched();buildMsgs();window.Studio&&Studio.refresh()}
+$('dform').addEventListener('input',e=>{const k=e.target.dataset.d;if(!k)return;D[k]=e.target.value;dChanged()});
+$('dreset').onclick=()=>{Object.assign(D,DEF);buildD();dChanged()};
+
+/* ---------- navigation ---------- */
+const VIEWS=['poster','video','messages','ideas','details'];
+function show(v){if(!VIEWS.includes(v))v='poster';VIEWS.forEach(n=>{$(n).hidden=n!==v;document.querySelector(`[data-nav="${n}"]`).setAttribute('aria-current',n===v?'page':'false')});if(v==='messages')buildMsgs();if(v==='video'&&window.Studio)Studio.shown();window.scrollTo(0,0)}
+function go(t){const [v,k]=t.split(':');if(k&&TPL[k]){P.tpl=k;saveP();buildTpls();buildFields();draw()}if(location.hash==='#'+v)show(v);else location.hash=v}
+document.querySelector('nav.bot').onclick=e=>{const b=e.target.closest('[data-nav]');if(b)go(b.dataset.nav)};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+
+/* ---------- start ---------- */
+$('appname').textContent=D.farm;
+buildTpls();buildFields();buildD();buildIdeas();renderLib();segs('pfmt',P.fmt);$('pqr').checked=!!P.qr;
+if(!window.qrcode)$('qrrow').hidden=true;
+show(location.hash.slice(1));draw();
+const fl=['400 40px Ramabhadra','400 40px "Noto Sans Telugu"','700 40px "Noto Sans Telugu"','900 40px "Noto Sans Telugu"'].map(f=>document.fonts.load(f,'సూర్య 123').catch(()=>{}));
+const redraw=()=>{draw();window.Studio&&Studio.refresh()};Promise.all(fl).then(redraw);document.fonts.ready.then(redraw);
+window.SF={D,DEF,LS,esc,ph,phFmt,waLink,town,priceLine,poster,fit,lines,font,rr,FH,FB,C,TPL,FEST,defFest,share,save,copy,stamp,inClaude};
+}
+</script>
+<script src="music.js"></script>
+<script src="tts/tts.js"></script>
+<script src="studio.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

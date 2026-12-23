@@ -1,0 +1,31 @@
+# సూర్య ఫార్మ్స్ ప్రకటనల యాప్ (Surya Farms ad app)
+
+Posters, WhatsApp messages and a video studio with Telugu voice-over and background music. Everything runs on the phone; photos and videos are never uploaded anywhere.
+
+## Put it online for free (GitHub Pages)
+
+1. Sign in at github.com → **New repository** → name it `surya-farms` → **Public** → **Create repository**.
+2. Click **uploading an existing file**, drag in everything from this zip (keep the `tts` folder as a folder) → **Commit changes**.
+3. **Settings → Pages** → Source: *Deploy from a branch*, Branch: `main`, folder `/ (root)` → **Save**.
+4. After a minute or two the app is at `https://<your-github-name>.github.io/surya-farms/`.
+5. On the farm phone, open that link in **Chrome** → ⋮ menu → **Add to Home screen**. It now opens like an app.
+
+The first time a Telugu voice is used, the phone downloads the voice files once (about 32 MB). After that the voice works without internet.
+
+On this hosted version the green **వాట్సాప్ / షేర్** button sends posters and videos straight to WhatsApp, and the studio can record your own voice with the microphone.
+
+## Files
+
+- `index.html` – the app (posters, messages, ideas, details)
+- `studio.js` – video studio
+- `music.js` – background music, generated in the app
+- `tts/` – Telugu voice engine and voice model (the two `.wasm`-named data files are the voice model and the pronunciation data, named that way so every host serves them as plain binary files)
+
+## Credits and licences
+
+- **Telugu voice:** Piper voice `te_IN-google-medium` (INT8 build from github.com/animeshahilya/sherpa-onnx-respin-syspin, release int8-v7), trained on Google's crowdsourced Telugu speech data (OpenSLR 66). Licence: **CC BY-SA 4.0**. Piper (github.com/rhasspy/piper): MIT.
+- **Pronunciation:** piper-phonemize with eSpeak NG, **GPL-3.0** (WebAssembly build from npm `@diffusionstudio/piper-wasm` 1.0.0, data trimmed to Telugu and English). Source code: github.com/rhasspy/piper-phonemize and github.com/espeak-ng/espeak-ng.
+- **ONNX Runtime Web** 1.20.1: MIT.
+- **QR codes:** qrcode-generator 1.4.4 (MIT), loaded from jsDelivr.
+- **Fonts:** Noto Sans Telugu and Ramabhadra (SIL Open Font License), loaded from Google Fonts.
+- **Music:** synthesised inside the app; no recorded music is included.
