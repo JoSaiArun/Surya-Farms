@@ -504,7 +504,7 @@ function sceneHTML(sc, i, n) {
   return `<div class="sc${i === focus ? ' cur' : ''}" data-id="${sc.id}">
     <div class="schead"><b>సీన్ ${i + 1}</b><span>${KIND[sc.kind]}</span><div class="scb">${m && m.type === 'vid' ? `<button class="ib" data-split aria-label="ఈ వీడియోని రెండుగా కత్తిరించు" title="రెండుగా కత్తిరించు">✂</button>` : ''}<button class="ib" data-dup aria-label="ఈ సీన్ నకలు" title="నకలు">⧉</button><button class="ib" data-mv="-1" aria-label="పైకి"${i ? '' : ' disabled'}>▲</button><button class="ib" data-mv="1" aria-label="కిందకు"${i < n - 1 ? '' : ' disabled'}>▼</button><button class="ib" data-del aria-label="తీసేయి">✕</button></div></div>
     ${sc.hint ? `<p class="shot">ఏం తీయాలి: ${esc(sc.hint)}</p>` : ''}
-    <div class="scm">${slot}<div class="scf">
+    <div class="scm"><div>${slot}${m && m.type === 'img' && window.PhotoStudio ? `<button class="b sm" data-psedit style="margin-top:6px;width:100%;padding:0 6px">✨ మార్చు (AI)</button>` : ''}</div><div class="scf">
       <label for="cap-${sc.id}">తెర మీద మాట</label><input id="cap-${sc.id}" data-k="cap" value="${esc(capOf(sc))}" placeholder="చిన్న మాట (ఖాళీగా వదలొచ్చు)">
       <label for="say-${sc.id}">గొంతు మాట (వాయిస్ ఓవర్)</label><textarea id="say-${sc.id}" data-k="say" rows="3" placeholder="ఈ సీన్ లో ఏం చెప్పాలి?">${esc(sayOf(sc))}</textarea>
       <div class="vrow">${tts ? `<button class="b sm" data-hear>▶ వినండి</button>` : ''}${own ? `<button class="b sm rec" data-rec>● నా గొంతు</button>${sc.own ? `<button class="b sm" data-hearown>▶ ${sc.own.duration.toFixed(1)} సె</button><button class="b sm" data-delown aria-label="రికార్డింగ్ తీసేయి">✕</button>` : ''}` : ''}<small class="vnote" data-vnote></small></div>
@@ -581,6 +581,7 @@ $('scenes').addEventListener('click', async e => {
   if (b.hasAttribute('data-del')) { scenes.splice(i, 1); focus = Math.max(0, i - 1); saveScenes(); renderScenes(); return; }
   if (b.hasAttribute('data-dup')) { scenes.splice(i + 1, 0, cloneScene(sc)); focus = i + 1; saveScenes(); renderScenes(); say('shint', `సీన్ ${i + 1} నకలు చేశాం ✓`); return; }
   if (b.hasAttribute('data-split')) { splitScene(sc, i); return; }
+  if (b.hasAttribute('data-psedit') && sc.media && window.PhotoStudio) { PhotoStudio.open(sc.media.cv, { title: 'సీన్ ఫోటో మార్చు', onDone: c => { const m = sc.media; m.cv = c; m.w = c.width; m.h = c.height; m.thumb = grab(c, c.width, c.height, 200).toDataURL('image/jpeg', .7); cardCache.clear(); saveScenes(); renderScenes(); idle(); say('shint', 'ఫోటో మార్చాం ✓'); } }); return; }
   if (b.hasAttribute('data-rec')) { openTele(sc); return; }
   if (b.hasAttribute('data-hearown')) { if (sc.own) play(sc.own, true); return; }
   if (b.hasAttribute('data-delown')) { sc.own = null; renderScenes(); return; }

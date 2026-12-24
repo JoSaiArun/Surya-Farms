@@ -105,6 +105,17 @@ nav.bot svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;
 .themes button i{display:block;width:100%;height:28px;border-radius:8px}
 .themes button[aria-pressed=true]{border-color:var(--sun)}
 .emos{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:6px}
+.nats{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px;margin:6px 0}.nats button{aspect-ratio:1;border-radius:12px;border:2px solid var(--line);background:#fbf6ec center/84% no-repeat;cursor:pointer;padding:0}
+.owns{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}.owns .ow{position:relative;width:72px;height:72px;border-radius:12px;border:2px solid var(--line);background:repeating-conic-gradient(#eee 0 25%,#fff 0 50%) 0 0/14px 14px;padding:0;cursor:pointer}.owns .ow img{width:100%;height:100%;object-fit:contain}
+.owns .ow i{position:absolute;top:-8px;right:-8px;width:26px;height:26px;border-radius:50%;background:#c2410c;color:#fff;font-style:normal;font-weight:900;font-size:14px;display:grid;place-items:center;border:2px solid #fff}.owns .ow i.arm{background:#111}
+.owns .add{width:72px;height:72px;border-radius:12px;border:2px dashed var(--sun);background:var(--bg);color:var(--sun2);font-weight:800;font-size:12px;cursor:pointer;line-height:1.3}
+.sub3{font-weight:800;margin:12px 0 4px;color:var(--sun2)}
+.sheet{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center}
+.sheetin{background:var(--bg);width:100%;max-width:640px;border-radius:22px 22px 0 0;padding:14px 14px calc(18px + env(safe-area-inset-bottom));max-height:88vh;overflow:auto;box-shadow:0 -10px 30px rgba(0,0,0,.25)}
+.shhead{display:flex;gap:12px;align-items:center;margin-bottom:10px}.shhead img{width:64px;height:64px;border-radius:12px;object-fit:cover;flex:none}.shhead div{flex:1}.shhead b{display:block;font-size:18px}.shhead small{color:var(--mute)}
+.shgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.shgrid button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:start;border:2px solid var(--line);background:var(--card);border-radius:16px;padding:12px;cursor:pointer;min-height:96px;color:var(--ink)}
+.shgrid button i{font-style:normal;font-size:26px}.shgrid button b{font-size:15px;line-height:1.35}.shgrid button small{font-size:12px;color:var(--mute);line-height:1.35}.shgrid button.ai{border-color:var(--sun);background:light-dark(#fff0dc,#3a2713)}.shgrid button.del{min-height:56px;flex-direction:row;align-items:center;gap:8px}
+.frames{display:flex;gap:8px;overflow-x:auto;padding:6px 0}.frames button{flex:none;min-height:44px;border-radius:12px;border:2px solid var(--line);background:var(--bg);padding:0 12px;font-weight:700;cursor:pointer;color:var(--ink)}.frames button[aria-pressed=true]{border-color:var(--sun);background:light-dark(#fff0dc,#3a2713)}
 .emos button{font-size:28px;min-height:48px;border-radius:12px;border:2px solid var(--line);background:var(--bg);cursor:pointer;padding:0;font-family:"Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif}
 .words{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .words button{border:0;border-radius:999px;padding:8px 14px;font-weight:900;min-height:40px;cursor:pointer;color:#fff;background:#c2410c}
@@ -155,7 +166,9 @@ nav.bot svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;
 <section id="home" class="view wrap">
   <div class="hello"><h2 id="hhello">శుభోదయం!</h2><p id="hdate"></p></div>
   <div class="card hnew" id="hnew" hidden><h3>కొత్తగా వచ్చినవి ✨</h3>
-    <ul><li><b>పోస్టర్:</b> ఏ మాటనైనా నొక్కి జరపండి, పెద్దది చేయండి, తిప్పండి, రంగు మార్చండి. 11 తెలుగు ఫాంట్లు. తప్పు అయితే "వెనక్కి".</li>
+    <ul><li><b>✨ ఫోటో స్టూడియో (AI):</b> ఫోటోలో వద్దనుకున్నది వేలితో రుద్ది తీసేయండి, నేపథ్యం మార్చండి (పొలం, తోట, మసక…), ఆటో మెరుగు, ఫిల్టర్లు, కత్తిరించు.</li>
+    <li><b>⭐ నా స్టిక్కర్:</b> మీ కోడి / గుడ్ల ఫోటో నుండి AI కత్తిరించి స్టిక్కర్ చేస్తుంది. 20 ప్రకృతి బొమ్మలు (బంతి, మామిడి ఆకులు, కోడిపిల్ల…), ఫోటో ఫ్రేమ్‌లు (ఆకుల దండ, పోలరాయిడ్).</li>
+    <li><b>పోస్టర్:</b> ఏ మాటనైనా నొక్కి జరపండి, పెద్దది చేయండి, తిప్పండి, రంగు మార్చండి. 11 తెలుగు ఫాంట్లు. తప్పు అయితే "వెనక్కి".</li>
     <li><b>వీడియో:</b> కింద టైమ్‌లైన్ – నొక్కి ఏ సెకను అయినా చూడండి, ▶ తో అక్కడి నుంచే ప్లే. సీన్ ని నొక్కి పట్టి జరిపితే వరుస మారుతుంది.</li>
     <li><b>వీడియో పనిముట్లు:</b> ✂ రెండుగా కత్తిరించు, ⧉ నకలు, స్లో మోషన్ / 2x వేగం, ప్రతి సీన్ కి వేరే రంగు, మాటలకు యానిమేషన్.</li>
     <li><b>వేగం:</b> యాప్ ఇప్పుడు త్వరగా తెరుచుకుంటుంది, గొంతు తయారయ్యేటప్పుడు ఆగిపోదు, ఇంటర్నెట్ లేకపోయినా పనిచేస్తుంది.</li></ul>
@@ -165,6 +178,11 @@ nav.bot svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;
   <div class="tiles" id="htiles"></div>
   <div class="card"><h3>మా బహుమతులు</h3><p class="small" id="htot" style="margin:2px 0 0"></p><div class="bdgs" id="hbadges"></div></div>
 </section>
+<div class="sheet" id="psh" hidden role="dialog" aria-label="ఫోటో ఎలా పెట్టాలి"><div class="sheetin"><div class="shhead"><img id="pshimg" alt=""><div><b>ఈ ఫోటో ఎలా పెట్టాలి?</b><small>తర్వాత కూడా మార్చుకోవచ్చు</small></div><button class="b sm" id="pshx" aria-label="మూసేయి">✕</button></div>
+  <div class="shgrid"><button data-ph="bg"><i>🖼️</i><b>పోస్టర్ నేపథ్యంగా</b><small>ఫోటో మొత్తం వెనక, మాటలు పైన</small></button><button data-ph="frame"><i>🟠</i><b>ఫ్రేమ్ లో – ఎక్కడైనా</b><small>గుండ్రం, పోలరాయిడ్, ఆకుల దండ… వేలితో జరపొచ్చు</small></button>
+  <button data-ph="studio" class="ai"><i>✨</i><b>ముందు మెరుగు / మార్చు (AI)</b><small>వస్తువులు తీసేయి, నేపథ్యం మార్చు, బొమ్మలు జోడించు</small></button><button data-ph="sticker" class="ai"><i>⭐</i><b>స్టిక్కర్ గా (AI)</b><small>కోడి / గుడ్లు మాత్రమే కత్తిరించి పోస్టర్ మీద</small></button>
+  <button data-ph="collage"><i>🧩</i><b>కొలాజ్ లో</b><small>2–4 ఫోటోలు కలిపి ఒక పోస్టర్</small></button><button data-ph="del" class="del"><i>🗑️</i><b>ఈ ఫోటో తీసేయి</b></button></div></div></div>
+<input type="file" id="pfile2" accept="image/*" hidden>
 <section id="poster" class="view wrap" hidden>
   <h2>పోస్టర్ తయారు చేయండి</h2>
   <div class="steps"><span><i>1</i>పోస్టర్ ఎంచుకోండి</span><span><i>2</i>ఫోటో, మాటలు మార్చండి</span><span><i>3</i>వాట్సాప్ కి షేర్</span></div>
@@ -196,7 +214,7 @@ nav.bot svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;
         <div class="lib" id="plib"></div>
         <p class="small" id="pcolnote" hidden style="margin:0 0 8px">కొలాజ్: 1 నుండి 4 ఫోటోలు నొక్కి ఎంచుకోండి – నంబర్ వరుసలో పోస్టర్ లో వస్తాయి.</p>
         <span class="b add">+ ఫోటోలు జోడించండి<input type="file" id="pfile" accept="image/*" multiple aria-label="ఫోటోలు జోడించండి"></span>
-        <p class="small">గుడ్ల ట్రే, కోళ్లు, ఫార్మ్ ఫోటోలు ఎంచుకోండి. ఫోటోలు ఈ ఫోన్ లోనే ఉంటాయి, ఎక్కడికీ అప్లోడ్ కావు.</p>
+        <p class="small">ఫోటో నొక్కితే ఎలా పెట్టాలో అడుగుతుంది: నేపథ్యంగా, ఫ్రేమ్ లో (ఎక్కడైనా జరపొచ్చు), కొలాజ్, లేదా ముందు ✨ AI తో మార్చి. ఫోటోలు ఈ ఫోన్ లోనే ఉంటాయి, ఎక్కడికీ అప్లోడ్ కావు – తర్వాత కూడా ఇక్కడే ఉంటాయి.</p>
       </div>
       <div class="card">
         <h3>సైజు & రంగులు</h3>
@@ -209,7 +227,9 @@ nav.bot svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;
       <div class="card">
         <h3>స్టిక్కర్లు</h3>
         <p class="small" style="margin:4px 0 8px">నొక్కితే పోస్టర్ మీద వస్తుంది. వేలితో జరపండి, రెండు వేళ్లతో పెద్దది / చిన్నది చేయండి.</p>
-        <div class="emos" id="pemos"></div>
+        <p class="sub3">ప్రకృతి బొమ్మలు</p><div class="nats" id="pnats"></div>
+        <p class="sub3">నా స్టిక్కర్లు <small style="font-weight:400;color:var(--mute)">(మీ ఫోటో నుండి AI కత్తిరించినవి)</small></p><div class="owns" id="powns"></div>
+        <p class="sub3">ఎమోజీలు</p><div class="emos" id="pemos"></div>
         <div class="words" id="pwords"></div>
         <button class="b" id="ptextst" style="margin-top:10px;width:100%">+ మీ సొంత మాట (స్టిక్కర్)</button>
       </div>
@@ -838,15 +858,43 @@ function poster(x,W,H,t,v,img,withQR,noFoot){
 }
 
 /* ---------- photos ---------- */
-const photos=[];let pid=0;
+const photos=[],owns=[];let pid=0,libP=null;
+const thumbOf=c=>{const t=document.createElement('canvas'),ts=Math.min(1,180/Math.min(c.width,c.height));t.width=Math.round(c.width*ts);t.height=Math.round(c.height*ts);t.getContext('2d').drawImage(c,0,0,t.width,t.height);return t.toDataURL(/png/.test(c._type||'')?'image/png':'image/jpeg',.75)};
+function loadLib(){if(libP||!window.PhotoStore)return libP;libP=(async()=>{const all=(await PhotoStore.all()).sort((a,b)=>a.t-b.t);for(const r of all){try{const cv=await PhotoStore.canvas(r.blob,1600);if(r.kind==='cut'){cv._type='png';owns.push({id:r.id,cv,thumb:thumbOf(cv)})}else photos.push({id:r.id,cv,thumb:thumbOf(cv),cap:CAPS[photos.length%CAPS.length]})}catch(e){}}
+  renderLib();renderOwns();if(pPhoto||P.tpl==='collage'||Object.values(P.st||{}).some(a=>Array.isArray(a)&&a.some(q=>q.k==='p')))draw()})();return libP}
+const photoById=id=>photos.find(p=>p.id===id)||owns.find(p=>p.id===id);
 const loadImg=f=>new Promise((ok,no)=>{const u=URL.createObjectURL(f),i=new Image();i.onload=()=>{ok(i);URL.revokeObjectURL(u)};i.onerror=()=>{no();URL.revokeObjectURL(u)};i.src=u});
 const CAPS=['సహజంగా తిరిగే మా నాటు కోళ్లు','ప్రతిరోజూ తాజా గుడ్లు','చేతులతో జాగ్రత్తగా సేకరణ','శుభ్రంగా ట్రేలలో ప్యాకింగ్','ఆంధ్రప్రదేశ్ & తెలంగాణ అంతటా డెలివరీ','మా పొలం నుండి మీ కుటుంబానికి','మంచి ఆహారం – మంచి ఆరోగ్యం','ఈరోజే ఆర్డర్ చేయండి'];
+async function addCanvas(c){let id=Date.now()*1000+(++pid);try{if(window.PhotoStore)id=await PhotoStore.add(c,'photo')}catch(e){}photos.push({id,cv:c,thumb:thumbOf(c),cap:CAPS[photos.length%CAPS.length]});while(photos.length>24){const o=photos.shift();try{PhotoStore.del(o.id)}catch(e){}}return id}
 async function addFiles(list,from){
-  let added=0;
-  for(const f of list){if(photos.length>=12)break;if(!/^image\//.test(f.type))continue;try{const img=await loadImg(f);const k=Math.min(1,1600/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);const t=document.createElement('canvas'),ts=Math.min(1,180/Math.min(c.width,c.height));t.width=Math.round(c.width*ts);t.height=Math.round(c.height*ts);t.getContext('2d').drawImage(c,0,0,t.width,t.height);photos.push({id:++pid,cv:c,thumb:t.toDataURL('image/jpeg',.7),cap:CAPS[photos.length%CAPS.length]});added++}catch(e){}}
-  if(added&&from==='p'){if(P.tpl==='collage'){P.col=(P.col||[]).filter(i=>photos.some(p=>p.id===i));photos.slice(-added).forEach(p=>{if(P.col.length<4)P.col.push(p.id)})}else pPhoto=photos[photos.length-added].id;draw()}
+  await loadLib();let added=0,first=null;
+  for(const f of list){if(!/^image\//.test(f.type))continue;try{const img=await loadImg(f);const k=Math.min(1,1600/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);const id=await addCanvas(c);if(first==null)first=id;added++}catch(e){}}
   renderLib();
+  if(added&&from==='p'){if(P.tpl==='collage'){P.col=(P.col||[]).filter(i=>photos.some(p=>p.id===i));photos.slice(-added).forEach(p=>{if(P.col.length<4)P.col.push(p.id)});saveP();renderLib();draw()}
+    else if(added===1)openSheet(first);else{$('phint').textContent=`${added} ఫోటోలు జోడించాం ✓ ఏ ఫోటో అయినా నొక్కి ఎలా పెట్టాలో ఎంచుకోండి.`;$('plib').scrollIntoView({behavior:'smooth',block:'center'})}}
+  return first;
 }
+/* ---------- "how should this photo go on the poster?" ---------- */
+let shId=null;
+function openSheet(id){const ph=photoById(id);if(!ph)return;shId=id;$('pshimg').src=ph.thumb;$('psh').hidden=false}
+const closeSheet=()=>{$('psh').hidden=true};
+const trimCv=c=>{const s=document.createElement('canvas');s.width=Math.min(256,c.width);s.height=Math.min(256,c.height);const x=s.getContext('2d',{willReadFrequently:true});x.drawImage(c,0,0,s.width,s.height);const d=x.getImageData(0,0,s.width,s.height).data;let x0=s.width,y0=s.height,x1=-1,y1=-1;for(let y=0;y<s.height;y++)for(let i=0;i<s.width;i++)if(d[(y*s.width+i)*4+3]>24){if(i<x0)x0=i;if(i>x1)x1=i;if(y<y0)y0=y;if(y>y1)y1=y}if(x1<0)return c;const kx=c.width/s.width,ky=c.height/s.height,a=Math.max(0,(x0-1)*kx),b=Math.max(0,(y0-1)*ky),w=Math.min(c.width-a,(x1-x0+3)*kx),h=Math.min(c.height-b,(y1-y0+3)*ky);const o=document.createElement('canvas');o.width=Math.round(w);o.height=Math.round(h);o.getContext('2d').drawImage(c,a,b,w,h,0,0,o.width,o.height);o._type='png';return o};
+async function saveOwn(c){const t=trimCv(c),k=Math.min(1,900/Math.max(t.width,t.height)),o=document.createElement('canvas');o.width=Math.round(t.width*k);o.height=Math.round(t.height*k);o.getContext('2d').drawImage(t,0,0,o.width,o.height);o._type='png';let id=Date.now()*1000+(++pid);try{id=await PhotoStore.add(o,'cut')}catch(e){}owns.push({id,cv:o,thumb:thumbOf(o)});renderOwns();return id}
+function studioFor(id,mode){const ph=photoById(id);if(!ph||!window.PhotoStudio)return;
+  if(mode==='sticker')PhotoStudio.open(ph.cv,{tool:'bg',autoCut:true,sticker:true,title:'నా స్టిక్కర్ తయారీ',onDone:async c=>{const sid=await saveOwn(c);if(!$('poster').hidden||1){go('poster');addSticker('p',sid);$('phint').textContent='స్టిక్కర్ పోస్టర్ మీద పెట్టాం ⭐ వేలితో జరపండి.'}}});
+  else PhotoStudio.open(ph.cv,{title:'ఫోటో మార్చు',onDone:async c=>{ph.cv=c;ph.thumb=thumbOf(c);try{await PhotoStore.replace(id,c)}catch(e){}renderLib();draw();openSheet(id)}})}
+$('pshx').onclick=closeSheet;$('psh').addEventListener('click',e=>{if(e.target===$('psh'))closeSheet()});
+$('psh').querySelector('.shgrid').onclick=async e=>{const b=e.target.closest('[data-ph]');if(!b||shId==null)return;const id=shId,a=b.dataset.ph;closeSheet();
+  if(a==='bg'){if(P.tpl==='collage'){P.tpl='fresh';buildTpls();buildFields()}setPhoto(id);renderLib();draw();$('pc').scrollIntoView({behavior:'smooth',block:'center'})}
+  if(a==='frame'){addSticker('p',id);$('pc').scrollIntoView({behavior:'smooth',block:'center'})}
+  if(a==='collage'){P.tpl='collage';P.col=(P.col||[]).filter(i=>photos.some(p=>p.id===i));if(!P.col.includes(id)&&P.col.length<4)P.col.push(id);saveP();buildTpls();buildFields();renderLib();draw();$('pc').scrollIntoView({behavior:'smooth',block:'center'})}
+  if(a==='studio')studioFor(id);
+  if(a==='sticker')studioFor(id,'sticker');
+  if(a==='del'){const i=photos.findIndex(p=>p.id===id);if(i>=0)photos.splice(i,1);try{PhotoStore.del(id)}catch(e){}if(pPhoto===id)setPhoto(null);P.col=(P.col||[]).filter(q=>q!==id);saveP();renderLib();draw()}};
+$('pfile2').onchange=async e=>{const f=e.target.files[0],mode=e.target.dataset.mode;e.target.value='';if(!f)return;await loadLib();const img=await loadImg(f);const k=Math.min(1,1600/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+  if(mode==='sticker'){PhotoStudio.open(c,{tool:'bg',autoCut:true,sticker:true,title:'నా స్టిక్కర్ తయారీ',onDone:async r=>{const sid=await saveOwn(r);go('poster');addSticker('p',sid)}})}
+  else{PhotoStudio.open(c,{title:'ఫోటో స్టూడియో',onDone:async r=>{const id=await addCanvas(r);renderLib();go('poster');openSheet(id)}})}};
+const pickFor=mode=>{if(!window.PhotoStudio)return;const i=$('pfile2');i.dataset.mode=mode;i.click()};
 
 /* ---------- poster UI ---------- */
 const P=Object.assign({tpl:'fresh',fmt:'story',qr:false,v:{},theme:'sunrise',st:{}},LS.get('sf-poster-v1',{}));if(!P.st)P.st={};if(!THEMES[P.theme])P.theme='sunrise';if(!TPL[P.tpl])P.tpl='fresh';
@@ -855,7 +903,7 @@ const saveP=()=>{LS.set('sf-poster-v1',P);hRec()};
 function snapP(){return JSON.stringify({tpl:P.tpl,fmt:P.fmt,theme:P.theme,qr:!!P.qr,v:P.v[P.tpl]||{},st:(P.st[P.tpl]||[]).map(({_b,...q})=>q),ad:(P.ad||{})[P.tpl]||{},col:P.col||[]})}
 function hBtns(){const u=document.getElementById('pundo'),r=document.getElementById('predo');if(u)u.disabled=!HIST.length;if(r)r.disabled=!FUT.length}
 function hRec(){if(hLock)return;clearTimeout(hT);hT=setTimeout(()=>{const s=snapP();if(s===hLast)return;if(hLast){HIST.push(hLast);if(HIST.length>40)HIST.shift();FUT.length=0}hLast=s;hBtns()},300)}
-let pPhoto=null;
+let pPhoto=P.photo||null;const setPhoto=id=>{pPhoto=id;P.photo=id;saveP()};
 function vals(k){const o={};TPL[k].f.forEach(([id,,d,type])=>{const s=P.v[k]&&P.v[k][id];o[id]=s!=null?s:(type==='fest'?defFest():d)});return o}
 function buildTpls(){$('tpls').innerHTML=Object.entries(TPL).map(([k,t])=>`<button class="tp${k===P.tpl?' on':''}" data-k="${k}" aria-pressed="${k===P.tpl}"><b>${t.n}</b><small>${t.e}</small></button>`).join('')}
 function buildFields(){const k=P.tpl,v=vals(k);
@@ -897,13 +945,23 @@ function drawStickers(x,W,H,list,sel){
     const cx=s.x*W,cy=s.y*H,u=W/1080*s.s;let w,h;x.save();x.translate(cx,cy);x.rotate(s.r||0);
     if(s.k==='e'){const z=150*u;x.font=`${z}px ${EF}`;x.textAlign='center';x.textBaseline='middle';x.fillText(s.v,0,z*.06);w=h=z*1.2}
     else if(s.k==='w'){const z=46*u,[bg,fg]=WB[s.c%WB.length];font(x,900,z,FB);w=x.measureText(s.v).width+z*1.5;h=z*1.95;x.shadowColor='rgba(0,0,0,.3)';x.shadowBlur=14;rr(x,-w/2,-h/2,w,h,h/2);x.fillStyle=bg;x.fill();x.shadowColor='transparent';x.lineWidth=5*u;x.strokeStyle=bg==='#ffffff'?fg:'#ffffff';x.stroke();x.fillStyle=fg;x.textAlign='center';x.textBaseline='middle';x.fillText(s.v,0,z*.04)}
+    else if(s.k==='n'){const z=330*u,im=window.NatureArt&&NatureArt.get(s.v);if(im){if(s.fl)x.scale(-1,1);x.drawImage(im,-z/2,-z/2,z,z)}w=h=z*.92}
+    else if(s.k==='p'){const ph=photoById(s.v),fr=s.fr||'round';if(!ph){w=h=200*u}else{const im=ph.cv,ar=im.width/im.height;
+      const cover=(bw,bh)=>{const k=Math.max(bw/im.width,bh/im.height);x.drawImage(im,-im.width*k/2,-im.height*k/2,im.width*k,im.height*k)};
+      x.shadowColor='rgba(0,0,0,.32)';x.shadowBlur=26*u;x.shadowOffsetY=10*u;
+      if(fr==='none'){const m=420*u,bw=ar>=1?m:m*ar,bh=ar>=1?m/ar:m;x.drawImage(im,-bw/2,-bh/2,bw,bh);w=bw;h=bh}
+      else if(fr==='round'||fr==='leaf'||fr==='flower'){const R=200*u;if(fr!=='round'&&window.NatureArt){x.save();x.shadowColor='rgba(0,0,0,.25)';NatureArt.wreath(x,R*1.08,fr==='flower');x.restore()}
+        x.beginPath();x.arc(0,0,R+12*u,0,7);x.fillStyle='#fffdf6';x.fill();x.shadowColor='transparent';x.save();x.beginPath();x.arc(0,0,R,0,7);x.clip();cover(R*2,R*2);x.restore();w=h=(R+(fr==='round'?14*u:R*.5))*2}
+      else if(fr==='polaroid'){const bw=440*u,bh=530*u,p=22*u;x.fillStyle='#fffdf8';x.fillRect(-bw/2,-bh/2,bw,bh);x.shadowColor='transparent';x.save();x.beginPath();x.rect(-bw/2+p,-bh/2+p,bw-p*2,bh-p*2-70*u);x.clip();x.translate(0,-35*u);cover(bw-p*2,bh-p*2-70*u);x.restore();w=bw;h=bh}
+      else{const bw=430*u,bh=bw/Math.max(.6,Math.min(1.6,ar)),r=26*u;rr(x,-bw/2-12*u,-bh/2-12*u,bw+24*u,bh+24*u,r+8*u);x.fillStyle='#fffdf6';x.fill();x.shadowColor='transparent';x.save();rr(x,-bw/2,-bh/2,bw,bh,r);x.clip();cover(bw,bh);x.restore();w=bw+24*u;h=bh+24*u}
+      x.shadowColor='transparent'}}
     else{const z=84*u,L=String(s.v||' ').split('\n'),fam=s.f?famCss(s.f):FH,fw=s.f?fontW(s.f):400;font(x,fw,z,fam);w=Math.max(...L.map(l=>x.measureText(l).width))+z*.5;h=L.length*z*1.25;lines(x,L,z,fam,fw,0,-h/2,1.25,SCOL[s.c%SCOL.length],s.c===0?'#2b1d0f':'#ffffff',0)}
     const R=Math.max(w,h)/2;s._b=[cx-w/2,cy-h/2,cx+w/2,cy+h/2,R];
     if(sel===s.id){x.setLineDash([14,9]);x.lineWidth=5;x.strokeStyle='#ffc23a';x.strokeRect(-w/2-12,-h/2-12,w+24,h+24);x.setLineDash([]);x.strokeStyle='#2b1d0f';x.lineWidth=2;x.strokeRect(-w/2-14,-h/2-14,w+28,h+28)}
     x.restore();
   }
 }
-function addSticker(k,v,c){const s={id:++sidN,k,v,x:.5+(Math.random()-.5)*.3,y:.42+(Math.random()-.5)*.25,s:1,c:c||0,r:0};stk().push(s);const was=tSel;tSel=null;selId=k==='t'?s.id:null;saveSt();if(was)draw();else compose();renderSel();if(k!=='t')$('phint').textContent='స్టిక్కర్ పెట్టాం ✓ పోస్టర్ మీద దాన్ని నొక్కి జరపండి, రెండు వేళ్లతో పెద్దది చేయండి.';if(k==='t')setTimeout(()=>{const i=$('seltext');i&&(i.focus(),i.select())},60)}
+function addSticker(k,v,c){const s={id:++sidN,k,v,x:.5+(Math.random()-.5)*.3,y:.42+(Math.random()-.5)*.25,s:1,c:c||0,r:0};if(k==='p'){s.fr=owns.some(o=>o.id===v)?'none':'round';s.x=.5;s.y=.45}stk().push(s);const was=tSel;tSel=null;selId=k==='t'||k==='p'?s.id:null;saveSt();if(was)draw();else compose();renderSel();if(k!=='t')$('phint').textContent='స్టిక్కర్ పెట్టాం ✓ పోస్టర్ మీద దాన్ని నొక్కి జరపండి, రెండు వేళ్లతో పెద్దది చేయండి.';if(k==='t')setTimeout(()=>{const i=$('seltext');i&&(i.focus(),i.select())},60)}
 const fontRow=(cur,attr)=>`<div class="fontrow scroll">${FONTS.map(([f,w,n])=>`<button ${attr}="${esc(f)}" aria-pressed="${f===cur}" style="font-family:${esc(famCss(f))};font-weight:${w}">${n}</button>`).join('')}</div>`;
 function renderSel(){const s=stk().find(q=>q.id===selId),b=$('selbar');
   if(!s&&tSel){const a=adj()[tSel]||{};b.hidden=false;
@@ -913,10 +971,12 @@ function renderSel(){const s=stk().find(q=>q.id===selId),b=$('selbar');
     <div class="acts"><button class="b" data-ta="small">− చిన్న</button><button class="b" data-ta="big">+ పెద్ద</button><button class="b" data-ta="rotl" aria-label="ఎడమకు తిప్పు">↺</button><button class="b" data-ta="rotr" aria-label="కుడికి తిప్పు">↻</button><button class="b" data-ta="edit">మాట మార్చు</button><button class="b" data-ta="hide">దాచు</button><button class="b" data-ta="reset">మొదటిలా</button><button class="b pri" data-ta="ok">సరే</button></div>`;return}
   if(!s){b.hidden=true;b.innerHTML='';return}
   b.hidden=false;
-  b.innerHTML=`<b>ఎంచుకున్న స్టిక్కర్</b>${s.k==='t'?`<label for="seltext" style="margin-top:8px">మాట</label><input id="seltext" value="${esc(s.v)}">${fontRow(s.f||'Ramabhadra','data-sf')}`:''}
-  ${s.k!=='e'?`<div class="cols2">${(s.k==='w'?WB.map(w=>w[0]):SCOL).map((c,i)=>`<button data-col="${i}" aria-label="రంగు ${i+1}" aria-pressed="${i===s.c}" style="background:${c}"></button>`).join('')}</div>`:''}
+  const FR=[['round','గుండ్రం'],['leaf','ఆకుల దండ'],['flower','పూల దండ'],['polaroid','పోలరాయిడ్'],['square','చతురస్రం'],['none','అంచు లేకుండా']];
+  b.innerHTML=`<b>${s.k==='p'?'ఎంచుకున్న ఫోటో':'ఎంచుకున్న స్టిక్కర్'}</b>${s.k==='t'?`<label for="seltext" style="margin-top:8px">మాట</label><input id="seltext" value="${esc(s.v)}"><p class="small" style="margin:4px 0 0">ఇంగ్లీష్ లో రాస్తే పక్కన ఉన్న "తె" నొక్కండి – తెలుగు అవుతుంది. 🎤 నొక్కి మాట్లాడినా రాస్తుంది.</p>${fontRow(s.f||'Ramabhadra','data-sf')}`:''}
+  ${s.k==='p'?`<div class="frames">${FR.map(([k,n])=>`<button data-fr="${k}" aria-pressed="${(s.fr||'round')===k}">${n}</button>`).join('')}</div><button class="b sm" data-sa="studio" style="margin:4px 0">✨ ఈ ఫోటో మార్చు (AI)</button>`:''}
+  ${s.k!=='e'&&s.k!=='p'&&s.k!=='n'?`<div class="cols2">${(s.k==='w'?WB.map(w=>w[0]):SCOL).map((c,i)=>`<button data-col="${i}" aria-label="రంగు ${i+1}" aria-pressed="${i===s.c}" style="background:${c}"></button>`).join('')}</div>`:''}
   <div class="acts"><button class="b" data-sa="small" aria-label="చిన్నది">− చిన్న</button><button class="b" data-sa="big" aria-label="పెద్దది">+ పెద్ద</button><button class="b" data-sa="rot" aria-label="తిప్పు">తిప్పు</button><button class="b" data-sa="del">తీసేయి</button><button class="b" data-sa="ok">సరే</button></div>`}
-$('selbar').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+$('selbar').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.closest('.micwrap'))return;
   if(tSel&&selId==null){const A=adj(),a=A[tSel]||(A[tSel]={});
     if(b.dataset.tf!=null){a.font=b.dataset.tf;saveP();const w=needFont(a.font);w?w.then(draw):draw();renderSel();return}
     if(b.dataset.tc!=null){if(b.dataset.tc)a.col=b.dataset.tc;else delete a.col;saveP();draw();renderSel();return}
@@ -927,6 +987,8 @@ $('selbar').addEventListener('click',e=>{const b=e.target.closest('button');if(!
     saveP();if(t==='small'||t==='big'||t==='rotl'||t==='rotr')compose();else draw();renderSel();return}
   const s=stk().find(q=>q.id===selId);if(!s)return;
   if(b.dataset.sf!=null){s.f=b.dataset.sf;saveSt();const w=needFont(s.f);w?w.then(compose):compose();renderSel();return}
+  if(b.dataset.fr){s.fr=b.dataset.fr;saveSt();compose();renderSel();return}
+  if(b.dataset.sa==='studio'){studioFor(s.v);return}
   if(b.dataset.col!=null){s.c=+b.dataset.col;saveSt();compose();renderSel();return}
   const a=b.dataset.sa;if(a==='small')s.s=Math.max(.3,s.s/1.2);if(a==='big')s.s=Math.min(4,s.s*1.2);if(a==='rot')s.r=((s.r||0)+Math.PI/12)%(Math.PI*2);
   if(a==='del'){P.st[P.tpl]=stk().filter(q=>q!==s);selId=null}if(a==='ok')selId=null;saveSt();compose();renderSel()});
@@ -934,6 +996,14 @@ $('selbar').addEventListener('input',e=>{if(e.target.id!=='seltext')return;const
 $('pemos').innerHTML=EMO.map(e=>`<button data-e="${e}" aria-label="స్టిక్కర్ ${e}">${e}</button>`).join('');
 $('pwords').innerHTML=WORDS.map((w,i)=>`<button data-w="${i}" style="background:${WB[i%WB.length][0]};color:${WB[i%WB.length][1]}">${w}</button>`).join('');
 $('pemos').onclick=e=>{const b=e.target.closest('[data-e]');if(b)addSticker('e',b.dataset.e)};
+function renderNats(){if(!window.NatureArt||$('pnats').childElementCount)return;$('pnats').innerHTML=NatureArt.LIST.map(it=>`<button data-n="${it.id}" aria-label="${esc(it.n)}" title="${esc(it.n)}"></button>`).join('');
+  const fill=()=>{const q=[...$('pnats').children];const step=()=>{const b=q.shift();if(!b)return;b.style.backgroundImage=`url(${NatureArt.thumb(b.dataset.n,120)})`;setTimeout(step,16)};step()};
+  if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();fill()}},{rootMargin:'300px'});io.observe($('pnats'))}else fill()}
+$('pnats').onclick=e=>{const b=e.target.closest('[data-n]');if(b)addSticker('n',b.dataset.n)};
+let owArm=0;function renderOwns(){$('powns').innerHTML=owns.map(o=>`<button class="ow" data-ow="${o.id}" aria-label="నా స్టిక్కర్"><img src="${o.thumb}" alt=""><i data-owdel="${o.id}" aria-label="తీసేయి">✕</i></button>`).join('')+`<button class="add" data-owadd>+ ఫోటో నుండి స్టిక్కర్ (AI)</button>`}
+$('powns').onclick=e=>{const d=e.target.closest('[data-owdel]');if(d){const id=+d.dataset.owdel;if(Date.now()-owArm>3000||!d.classList.contains('arm')){owArm=Date.now();d.classList.add('arm');d.textContent='?';$('phint').textContent='తీసేయాలా? మళ్లీ ఆ ✕ నొక్కండి.';return}const i=owns.findIndex(o=>o.id===id);if(i>=0)owns.splice(i,1);try{PhotoStore.del(id)}catch(er){}renderOwns();compose();$('phint').textContent='';return}
+  if(e.target.closest('[data-owadd]')){pickFor('sticker');return}const b=e.target.closest('[data-ow]');if(b)addSticker('p',+b.dataset.ow)};
+window.addEventListener('sf-stickers',async()=>{owns.length=0;const all=await PhotoStore.all();for(const r of all.filter(q=>q.kind==='cut').sort((a,b)=>a.t-b.t)){const cv=await PhotoStore.canvas(r.blob,1600);cv._type='png';owns.push({id:r.id,cv,thumb:thumbOf(cv)})}renderOwns()});
 $('pwords').onclick=e=>{const b=e.target.closest('[data-w]');if(b){const i=+b.dataset.w;addSticker('w',WORDS[i],i%WB.length)}};
 $('ptextst').onclick=()=>addSticker('t','మీ మాట',2);
 {const pts=new Map();let drag=null;const cv=$('pc');
@@ -985,7 +1055,7 @@ $('punhide').onclick=()=>{Object.values(adj()).forEach(a=>a&&delete a.hide);save
 $('pfields').addEventListener('input',e=>{const el=e.target;if(!el.dataset.f)return;(P.v[P.tpl]??={})[el.dataset.f]=el.value;saveP();sched()});
 $('pfields').addEventListener('change',e=>{if(e.target.tagName==='SELECT'){buildFields();draw()}});
 $('pfmt').onclick=e=>{const b=e.target.closest('button');if(!b)return;P.fmt=b.dataset.v;saveP();segs('pfmt',P.fmt);draw()};
-$('plib').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;if(P.tpl==='collage'&&b.dataset.p){const id=+b.dataset.p;P.col=(P.col||[]).filter(i=>photos.some(p=>p.id===i));const k=P.col.indexOf(id);if(k>=0)P.col.splice(k,1);else if(P.col.length<4)P.col.push(id);saveP();renderLib();draw();return}pPhoto=b.dataset.p?+b.dataset.p:null;renderLib();draw()};
+$('plib').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;if(P.tpl==='collage'&&b.dataset.p){const id=+b.dataset.p;P.col=(P.col||[]).filter(i=>photos.some(p=>p.id===i));const k=P.col.indexOf(id);if(k>=0)P.col.splice(k,1);else if(P.col.length<4)P.col.push(id);saveP();renderLib();draw();return}if(b.dataset.p){openSheet(+b.dataset.p);return}setPhoto(null);renderLib();draw()};
 $('pfile').onchange=e=>{addFiles([...e.target.files],'p');e.target.value=''};
 $('pqr').onchange=e=>{P.qr=e.target.checked;saveP();draw()};
 
@@ -1078,7 +1148,7 @@ $('dreset').onclick=()=>{const keep={logo:D.logo,family:D.family};Object.assign(
 
 /* ---------- navigation ---------- */
 const VIEWS=['home','poster','video','orders','messages','ideas','details'];
-function show(v){if(!VIEWS.includes(v))v='home';VIEWS.forEach(n=>{$(n).hidden=n!==v;const nb=document.querySelector(`[data-nav="${n}"]`);nb&&nb.setAttribute('aria-current',n===v?'page':'false')});if(v==='home'&&window.Home)Home.render();if(v==='poster'){buildTpls();buildFields();renderLib();if(pDirty)later(draw)}if(v==='details'&&lDirty)later(renderLogos);if(v==='messages')buildMsgs();if(v==='video'&&window.Studio)Studio.shown();if(v==='orders'&&window.Orders)Orders.refresh();window.scrollTo(0,0)}
+function show(v){if(!VIEWS.includes(v))v='home';VIEWS.forEach(n=>{$(n).hidden=n!==v;const nb=document.querySelector(`[data-nav="${n}"]`);nb&&nb.setAttribute('aria-current',n===v?'page':'false')});if(v==='home'&&window.Home)Home.render();if(v==='poster'){buildTpls();buildFields();renderLib();renderOwns();later(renderNats);later(loadLib);if(pDirty)later(draw)}if(v==='details'&&lDirty)later(renderLogos);if(v==='messages')buildMsgs();if(v==='video'&&window.Studio)Studio.shown();if(v==='orders'&&window.Orders)Orders.refresh();window.scrollTo(0,0)}
 function go(t){if(t==='today'){const tpl=WEEK[new Date().getDay()][3];if(TPL[tpl]){P.tpl=tpl;const ks=Object.keys(THEMES).filter(k=>k!==P.theme);P.theme=ks[Math.floor(Math.random()*ks.length)];const tv=(P.v[tpl]??={}),a=TPL[tpl].alts;if(a)Object.assign(tv,a[Math.floor(Math.random()*a.length)]);if(tpl==='fresh'){try{const e=JSON.parse(localStorage.getItem('sf-eggs-v1')||'{}'),z=n=>String(n).padStart(2,'0'),d=new Date(),k=`${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}`;if(+e[k])tv.stock=String(Math.floor(+e[k]/30))}catch(er){}}saveP();renderThemes()}t='poster'}const [v,k]=t.split(':');if(k&&TPL[k]){P.tpl=k;saveP();buildTpls();buildFields();draw()}if(location.hash==='#'+v)show(v);else location.hash=v}
 document.querySelector('nav.bot').onclick=e=>{const b=e.target.closest('[data-nav]');if(b)go(b.dataset.nav)};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
@@ -1091,7 +1161,7 @@ if(!window.qrcode)$('qrrow').hidden=true;
 show(location.hash.slice(1));draw();
 const fl=['400 40px Ramabhadra','400 40px "Noto Sans Telugu"','700 40px "Noto Sans Telugu"','900 40px "Noto Sans Telugu"'].map(f=>document.fonts.load(f,'సూర్య 123').catch(()=>{}));
 const redraw=()=>{applyLogo();renderLogos();draw();window.Studio&&Studio.refresh()};Promise.all([...fl,document.fonts.ready]).then(redraw);
-window.SF={D,DEF,LS,esc,ph,phFmt,waLink,town,priceLine,poster,fit,lines,font,rr,FH,FB,C,TPL,FEST,defFest,share,save,copy,stamp,inClaude,P,saveP,go,buildFields,buildTpls,draw,THEMES,upcoming,FONTS,famCss,fontW,needFont,_pt:{boxes:()=>boxes,adj:()=>adj(),sel:()=>tSel}};
+window.SF={D,DEF,LS,esc,ph,phFmt,waLink,town,priceLine,poster,fit,lines,font,rr,FH,FB,C,TPL,FEST,defFest,share,save,copy,stamp,inClaude,P,saveP,go,buildFields,buildTpls,draw,THEMES,upcoming,FONTS,famCss,fontW,needFont,ARTS,photoStudio:()=>pickFor('studio'),makeSticker:()=>pickFor('sticker'),sceneWith:(k,x,W,H,hy)=>{const o=TH;TH=THEMES[k]||THEMES.sunrise;try{scene(x,W,H,hy)}finally{TH=o}},_pt:{boxes:()=>boxes,adj:()=>adj(),sel:()=>tSel}};
 }
 </script>
 <script src="music.js"></script>
@@ -1100,6 +1170,9 @@ window.SF={D,DEF,LS,esc,ph,phFmt,waLink,town,priceLine,poster,fit,lines,font,rr,
 <script src="orders.js"></script>
 <script src="shop.js"></script>
 <script src="home.js"></script>
+<script src="nature.js"></script>
+<script src="ai/ai.js"></script>
+<script src="photo.js"></script>
 <script src="telugu.js"></script>
 <script src="voice.js"></script>
 <div id="upd" class="upd" hidden role="status"><span>కొత్త వెర్షన్ వచ్చింది</span><button class="b pri sm" id="updb">ఇప్పుడే అప్డేట్</button></div>

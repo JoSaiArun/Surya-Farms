@@ -33,6 +33,9 @@ WhatsApp itself adds a big preview card under any link. To send plain messages: 
 
 - **Posters (like Canva):** tap any words on the poster to move, resize (pinch, or drag the yellow corner), rotate, recolour or change the font (11 Telugu fonts); stickers and your own text; undo / redo; photo collage.
 - **Videos (like CapCut / InShot):** live preview with a timeline under it – tap or drag to see any moment, ▶ plays from there; long-press a scene in the timeline and drag to reorder; split a video clip (✂), duplicate a scene (⧉), slow motion / 2x speed, a colour look per scene, animated words (pop, slide, typing, fade) in any of the fonts, Telugu voice-over and background music made on the phone.
+- **Photo Studio (on-phone AI):** auto-enhance and filters; brush over something and the AI removes it (fills in the background); the AI separates the hen / eggs / person from the background, then put a new background (farm, garden, banana leaves, blur, colour, another photo) or save it as your own sticker; add nature drawings and words; crop and rotate. Works from posters, Home and video scenes.
+- **Adding photos to posters:** each photo asks how to use it – as the background, in a frame you can move (round, leaf wreath, flower wreath, polaroid, square, no border), in a collage, or edit first. Photos and own stickers stay on the phone for next time.
+- **20 nature stickers** drawn by the app (marigold, mango leaves, hibiscus, paddy, banana leaf, coconut tree, sun, butterfly, sparrow, chick, hen, eggs, nest, basket, grass, cloud, milk pot, truck, rangoli, diya).
 - Orders book, bills with UPI QR, customer shop page, WhatsApp messages, festival reminders, daily to-do list.
 
 ## Files
@@ -41,6 +44,8 @@ WhatsApp itself adds a big preview card under any link. To send plain messages: 
 - `sw.js`, `manifest.json`, `icon-192.png`, `icon-512.png` – offline support and the home-screen icon
 - `fonts.css`, `fonts/` – the Telugu fonts, kept with the app so posters look right without internet (SIL Open Font License, see `fonts/LICENSES.txt`)
 - `qrcode.js` – QR code maker (MIT licence, Kazuhiko Arase)
+- `photo.js` – Photo Studio; `nature.js` – nature stickers
+- `ai/` – on-phone AI: `ai.js`, background-removal model `u2netp.onnx.wasm` (4.6 MB) and object-removal model `migan512.onnx.wasm` (13 MB). They download only the first time someone uses those tools, then work offline.
 - `studio.js` – video studio
 - `voice.js` – mic buttons: speak and it types Telugu (needs internet and Chrome)
 - `telugu.js` – the "తె" button: English names/words to Telugu (sentences use the free MyMemory translator when online)
@@ -59,3 +64,5 @@ WhatsApp itself adds a big preview card under any link. To send plain messages: 
 - **QR codes:** qrcode-generator 1.4.4 (MIT, Kazuhiko Arase), included as `qrcode.js`.
 - **Fonts:** Noto Sans Telugu, Noto Serif Telugu, Ramabhadra, Baloo Tammudu 2, Hind Guntur, Lakki Reddy, Timmana, Ponnala, Sree Krushnadevaraya, Gidugu and Mandali – all SIL Open Font License 1.1, files from Fontsource (Google Fonts). Copyright lines and the licence text are in `fonts/LICENSES.txt`.
 - **Music:** synthesised inside the app; no recorded music is included.
+- **Background removal:** U²-Net, small "u2netp" model (Apache-2.0, Xuebin Qin et al.), ONNX file from the rembg project (MIT).
+- **Object removal:** MI-GAN 512 Places2 (Picsart AI Research, MIT licence), converted from the TorchScript release to ONNX.

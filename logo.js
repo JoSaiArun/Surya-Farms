@@ -201,5 +201,5 @@ window.FarmLogo = (() => {
     x.restore();
   }
   function render(style, o, size) { const c = document.createElement('canvas'); c.width = c.height = size; draw(c.getContext('2d'), size, style, o); return c; }
-  return { STYLES, draw, render };
+  return { STYLES, draw, render, hen, nest, wheat };
 })();
