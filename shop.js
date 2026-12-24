@@ -17,8 +17,7 @@ function html(d) {
 <meta name="description" content="${esc(d.farm)}: సహజంగా పెంచిన కోళ్ల తాజా ${esc(d.product)}. ఆంధ్రప్రదేశ్ & తెలంగాణ అంతటా డెలివరీ. ఇక్కడే ఆర్డర్ చేయండి.">
 <meta property="og:title" content="${esc(d.farm)} – ${esc(d.product)}">
 <meta property="og:description" content="తాజా ${esc(d.product)} – ఇక్కడ నొక్కి వాట్సాప్ లో ఆర్డర్ చేయండి">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;700;900&family=Ramabhadra&display=swap">
+<link rel="stylesheet" href="fonts.css">
 <style>
 :root{--sun:#e8730c;--leaf:#2f6b26;--yolk:#ffc23a;--ink:#2b1d0f;--mute:#6e5a42;--line:#efd9ba;--card:#fff8ec}
 *{box-sizing:border-box;min-width:0}

@@ -10,8 +10,15 @@ const LOOKS = {
   natural: { n: 'సహజం', f: 'contrast(1.03) saturate(1.06)' },
   warm: { n: 'ఉదయం వెలుగు', f: 'sepia(.12) saturate(1.16) brightness(1.04) contrast(1.04)', tint: 'rgba(255,150,40,.08)', vig: .3 },
   bright: { n: 'ప్రకాశం', f: 'brightness(1.06) contrast(1.08) saturate(1.24)' },
-  soft: { n: 'మృదువు', f: 'brightness(1.07) contrast(.93) saturate(1.05)', tint: 'rgba(255,240,220,.07)' }
+  soft: { n: 'మృదువు', f: 'brightness(1.07) contrast(.93) saturate(1.05)', tint: 'rgba(255,240,220,.07)' },
+  vivid: { n: 'రంగుల', f: 'saturate(1.45) contrast(1.1)' },
+  cool: { n: 'చల్లని', f: 'saturate(1.08) hue-rotate(-8deg) brightness(1.03)', tint: 'rgba(120,180,255,.06)' },
+  vintage: { n: 'పాత కాలం', f: 'sepia(.45) contrast(1.05) saturate(.9)', tint: 'rgba(255,200,120,.08)', vig: .35 },
+  bw: { n: 'నలుపు-తెలుపు', f: 'grayscale(1) contrast(1.12)' }
 };
+const TANIM = [['pop', 'ఎగిరి'], ['slide', 'కింద నుంచి'], ['fade', 'మెల్లగా'], ['type', 'టైపింగ్'], ['none', 'నేరుగా']];
+const TPOS = [['bottom', 'కింద'], ['middle', 'మధ్యలో'], ['top', 'పైన']];
+const TCOLS = [['#ffffff', 'తెలుపు'], ['#ffd24a', 'పసుపు'], ['#ffb15c', 'నారింజ'], ['#b8f0a8', 'ఆకుపచ్చ']];
 const TRANS = { fade: 'మెల్లగా', slide: 'జారు', zoom: 'జూమ్', cut: 'నేరుగా' };
 const TEXTS = { auto: 'ఆటో', band: 'పెద్ద మాట', sub: 'ఉపశీర్షికలు', none: 'మాటలు వద్దు' };
 const SPEEDS = { slow: 1.12, normal: 1, fast: 0.9 };
@@ -64,11 +71,27 @@ const PLANS = [
 const KIND = { intro: 'మొదటి కార్డు', outro: 'చివరి కార్డు', fest: 'పండుగ కార్డు', m: 'ఫోటో / వీడియో' };
 
 /* ---------- state ---------- */
-const ST = Object.assign({ plan: 'intro', fmt: 'story', look: 'warm', trans: 'fade', text: 'auto', voice: 'f1', speed: 'normal', music: 'raga', mvol: 0.45, wm: true, orig: true, hd: false, fest: SF.defFest() }, LS.get('sf-studio-v1', {}));
-const save = () => LS.set('sf-studio-v1', ST);
-let scenes = [], uid = 0, ownMusic = null, busy = false, stopFlag = false, focus = 0;
-const saveScenes = () => LS.set('sf-studio-scenes-v2', { plan: ST.plan, s: scenes.map(s => ({ kind: s.kind, hint: s.hint, tc: s.tc, ts: s.ts, cap: s.cap, say: s.say, ec: s.ec, es: s.es, sec: s.sec })) });
-function mk(s) { return { id: ++uid, kind: s.kind || s.k, hint: s.hint || '', tc: s.tc != null ? s.tc : s.cap || '', ts: s.ts != null ? s.ts : s.say || '', cap: s.ec ? s.cap : '', say: s.es ? s.say : '', ec: !!s.ec, es: !!s.es, sec: s.sec || 4, start: 0, end: 0, fit: 'auto', motion: 'auto', vol: 0.6, media: null, own: null }; }
+const ST = Object.assign({ plan: 'intro', fmt: 'story', look: 'warm', trans: 'fade', text: 'auto', voice: 'f1', speed: 'normal', music: 'raga', mvol: 0.45, wm: true, orig: true, hd: false, fest: SF.defFest(), tfont: 'Ramabhadra', tcol: '#ffffff', tanim: 'pop', tpos: 'bottom' }, LS.get('sf-studio-v1', {}));
+let scenes = [], uid = 0, ownMusic = null, busy = false, stopFlag = false, focus = 0, recNow = false;
+let curTL = null, tlDirty = true, playT = 0, sHT = 0, sLast = null, sLock = false, prepT = 0, prepping = false, ready0 = false;
+const SH = [], SFUT = [];
+const save = () => { LS.set('sf-studio-v1', ST); edited(); };
+const persistScenes = () => LS.set('sf-studio-scenes-v2', { plan: ST.plan, s: scenes.map(s => ({ kind: s.kind, hint: s.hint, tc: s.tc, ts: s.ts, cap: s.cap, say: s.say, ec: s.ec, es: s.es, sec: s.sec, spd: s.spd, look: s.look })) });
+const saveScenes = () => { persistScenes(); edited(); };
+function mk(s) { return { id: ++uid, kind: s.kind || s.k, hint: s.hint || '', tc: s.tc != null ? s.tc : s.cap || '', ts: s.ts != null ? s.ts : s.say || '', cap: s.ec ? s.cap : '', say: s.es ? s.say : '', ec: !!s.ec, es: !!s.es, sec: s.sec || 4, start: 0, end: 0, fit: 'auto', motion: 'auto', vol: 0.6, spd: s.spd || 1, look: s.look || '', media: null, own: null }; }
+/* every edit: remember it for undo, refresh the timeline, prepare voices in the background */
+function sSig() { return JSON.stringify(ST) + JSON.stringify(scenes.map(s => [s.id, s.kind, s.cap, s.say, s.ec, s.es, s.tc, s.ts, s.sec, s.start, s.end, s.fit, s.motion, s.vol, s.spd, s.look, s.media ? s.media.thumb.length + s.media.type : 0, !!s.own])); }
+function sSnap() { return { sig: sSig(), st: JSON.stringify(ST), sc: scenes.map(x => Object.assign({}, x)), f: focus }; }
+function edited() {
+  tlDirty = true; clearTimeout(sHT);
+  sHT = setTimeout(() => {
+    if (!ready0) return;
+    if (!sLock) { const n = sSnap(); if (!sLast || n.sig !== sLast.sig) { if (sLast) { SH.push(sLast); if (SH.length > 40) SH.shift(); SFUT.length = 0; } sLast = n; sBtns(); } }
+    if (vis()) { renderStrip(); prepVoices(); }
+  }, 350);
+}
+function sBtns() { const u = $('sundo'), r = $('sredo'); if (u) u.disabled = !SH.length; if (r) r.disabled = !SFUT.length; }
+function sRestore(n) { sLock = true; Object.assign(ST, JSON.parse(n.st)); LS.set('sf-studio-v1', ST); scenes = n.sc.map(x => Object.assign({}, x)); focus = Math.min(n.f, scenes.length - 1); persistScenes(); tlDirty = true; renderPlans(); renderControls(); renderScenes(); sLast = n; sLock = false; sBtns(); renderStrip(); }
 function usePlan(id, keep) {
   const p = PLANS.find(x => x.id === id) || PLANS[0], old = keep ? scenes.filter(s => s.media && s.kind === 'm').map(s => s) : [];
   ST.plan = p.id; ST.music = p.music; ST.look = p.look; save();
@@ -124,20 +147,41 @@ function play(buf, toVoice) { const ac = audio(); stopSound(); const s = ac.crea
 const vcache = new Map();
 let ttsShown = false;
 function ttsProgress(p) { const el = $('svprog'); el.hidden = p >= 1; el.value = p; say('svnote', p >= 1 ? 'గొంతు సిద్ధం ✓' : `గొంతు ఫైల్స్ డౌన్లోడ్ అవుతున్నాయి… ${Math.round(p * 100)}% (మొదటిసారి మాత్రమే, సుమారు 32 MB)`); }
+const vflight = new Map();
+function vkey(sc) { const text = fill(sayOf(sc), true).trim(); if (!text) return null; const v = voiceOf(ST.voice) || VOICES[0]; return { key: v.sid + '|' + ST.speed + '|' + text, text, sid: v.sid }; }
+function cachedVoice(sc) { if (ST.voice === 'none') return null; if (ST.voice === 'own') return sc.own || null; const k = vkey(sc); return k && vcache.get(k.key) || null; }
 async function voiceBuf(sc) {
   if (ST.voice === 'none') return null;
   if (ST.voice === 'own') return sc.own || null;
-  const text = fill(sayOf(sc), true).trim(); if (!text) return null;
-  const v = voiceOf(ST.voice) || VOICES[0], key = v.sid + '|' + ST.speed + '|' + text;
-  if (!vcache.has(key)) {
+  const k = vkey(sc); if (!k) return null;
+  if (vcache.has(k.key)) return vcache.get(k.key);
+  if (!vflight.has(k.key)) vflight.set(k.key, (async () => {
     if (!window.TeluguTTS) throw new Error('voice engine missing');
     if (!TeluguTTS.isReady()) { ttsShown = true; await TeluguTTS.init('tts/', ttsProgress); }
-    const { rate, pcm } = await TeluguTTS.speak(text, v.sid, SPEEDS[ST.speed] || 1);
+    const { rate, pcm } = await TeluguTTS.speak(k.text, k.sid, SPEEDS[ST.speed] || 1);
     if (!pcm.length) return null;
-    const b = new AudioBuffer({ length: pcm.length, sampleRate: rate, numberOfChannels: 1 }); b.copyToChannel(pcm, 0); vcache.set(key, b);
-  }
-  return vcache.get(key);
+    const b = new AudioBuffer({ length: pcm.length, sampleRate: rate, numberOfChannels: 1 }); b.copyToChannel(pcm, 0); vcache.set(k.key, b);
+    return b;
+  })().finally(() => vflight.delete(k.key)));
+  return vflight.get(k.key);
 }
+/* make every scene's voice in the background (only once the voice files are on the phone) */
+function prepVoices() { clearTimeout(prepT); prepT = setTimeout(doPrep, 900); }
+async function doPrep() {
+  if (busy || prepping || !vis() || ST.voice === 'own' || ST.voice === 'none' || !window.TeluguTTS) return;
+  if (!TeluguTTS.isReady() && !(await TeluguTTS.isCached())) return;
+  prepping = true; let made = 0;
+  try {
+    for (const sc of scenes) {
+      if (busy || !vis()) break;
+      const k = vkey(sc); if (!k || vcache.has(k.key)) { markVoice(sc); continue; }
+      markVoice(sc, 'గొంతు తయారవుతోంది…');
+      await voiceBuf(sc); made++; markVoice(sc);
+    }
+  } catch (e) {} finally { prepping = false; }
+  if (made) { tlDirty = true; renderStrip(); idleInfo(); renderControls(); }
+}
+function markVoice(sc, txt) { const n = document.querySelector(`[data-id="${sc.id}"] [data-vnote]`); if (!n) return; const b = cachedVoice(sc); n.textContent = txt || (b && ST.voice !== 'own' ? `గొంతు సిద్ధం ✓ ${b.duration.toFixed(1)} సె` : ''); }
 function cleanRec(buf) { // trim silence, normalise
   const d = buf.getChannelData(0), sr = buf.sampleRate, th = 0.02; let a = 0, b = d.length - 1;
   while (a < d.length && Math.abs(d[a]) < th) a++; while (b > a && Math.abs(d[b]) < th) b--;
@@ -188,7 +232,7 @@ function motion(sc, idx, k) {
 }
 function fitMode(sc, sw, sh, W, H) { if (sc.fit !== 'auto') return sc.fit; const a = sw / sh, f = W / H; return Math.max(a / f, f / a) > 1.3 ? 'fit' : 'fill'; }
 function drawMedia(x, sc, src, sw, sh, W, H, mp) {
-  const L = LOOKS[ST.look] || LOOKS.natural;
+  const L = LOOKS[sc.look || ST.look] || LOOKS.natural;
   x.save(); x.filter = L.f;
   if (fitMode(sc, sw, sh, W, H) === 'fill') { const s = Math.max(W / sw, H / sh) * mp.z, dw = sw * s, dh = sh * s; x.drawImage(src, (W - dw) / 2 + mp.px * (dw - W) / 2, (H - dh) / 2, dw, dh); }
   else { backdrop(x, src, sw, sh, W, H); const s = Math.min(W / sw, H / sh) * (0.97 + (mp.z - 1) * 0.4), dw = sw * s, dh = sh * s; x.fillStyle = 'rgba(0,0,0,.18)'; x.fillRect((W - dw) / 2 - 6, (H - dh) / 2 - 6, dw + 12, dh + 12); x.drawImage(src, (W - dw) / 2, (H - dh) / 2, dw, dh); }
@@ -197,19 +241,36 @@ function drawMedia(x, sc, src, sw, sh, W, H, mp) {
   if (L.vig) { const g = x.createRadialGradient(W / 2, H / 2, Math.min(W, H) * .35, W / 2, H / 2, Math.max(W, H) * .75); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, `rgba(0,0,0,${L.vig})`); x.fillStyle = g; x.fillRect(0, 0, W, H); }
 }
 function shadeBand(x, W, H, top, h, up) { const g = x.createLinearGradient(0, top, 0, top + h); g.addColorStop(up ? 1 : 0, 'rgba(0,0,0,0)'); g.addColorStop(up ? 0 : 1, 'rgba(0,0,0,.62)'); x.fillStyle = g; x.fillRect(0, top, W, h); }
+const easeBack = k => { k = Math.min(1, Math.max(0, k)); const c = 1.70158; return 1 + (c + 1) * Math.pow(k - 1, 3) + c * Math.pow(k - 1, 2); };
+const gseg = typeof Intl !== 'undefined' && Intl.Segmenter ? new Intl.Segmenter('te', { granularity: 'grapheme' }) : null;
+const graphemes = t => gseg ? Array.from(gseg.segment(t), q => q.segment) : Array.from(t);
+function capText(x, W, H, L0, size, by, u) { // big caption with the chosen font, colour and animation
+  const fam = SF.famCss(ST.tfont || 'Ramabhadra'), fw = SF.fontW(ST.tfont || 'Ramabhadra'), A = ST.tanim || 'pop', lh = 1.24, bh = L0.length * size * lh;
+  const k = Math.min(1, Math.max(0, u - 0.15) / (A === 'type' ? 1.3 : 0.5));
+  let a = 1, z = 1, dy = 0, L = L0;
+  if (A === 'fade') a = ease(k); else if (A === 'pop') { a = Math.min(1, k * 2.5); z = 0.55 + 0.45 * easeBack(k); } else if (A === 'slide') { a = ease(k); dy = (1 - ease(k)) * 80; }
+  else if (A === 'type') { const g = graphemes(L0.join('\n')), n = Math.ceil(g.length * k); L = g.slice(0, n).join('').split('\n'); a = n ? 1 : 0; }
+  if (a <= 0) return bh;
+  const cy = by + bh / 2; x.save(); x.globalAlpha *= a; x.translate(W / 2, cy + dy); x.scale(z, z); x.translate(-W / 2, -cy);
+  SF.lines(x, L, size, fam, fw, W / 2, by, lh, ST.tcol || '#ffffff', null, 1); x.restore();
+  return bh;
+}
 function overlay(x, W, H, seg, u) {
   const sc = seg.sc, wide = W > H, story = H > W * 1.4, cap = fill(capOf(sc), false).trim();
   const style = ST.text === 'auto' ? (seg.voice && ST.voice !== 'none' ? 'both' : 'band') : ST.text;
-  const fade = Math.min(1, u / 0.45), e = ease(fade);
+  const fam = SF.famCss(ST.tfont || 'Ramabhadra'), fw = SF.fontW(ST.tfont || 'Ramabhadra');
   if (style === 'band' && cap) {
-    shadeBand(x, W, H, H * (story ? .55 : .45), H * (story ? .45 : .55), false);
-    const f = SF.fit(x, cap, SF.FH, 400, story ? 92 : wide ? 78 : 80, W - (wide ? 400 : 120), 2), bh = f.L.length * f.s * 1.24, by = H - (story ? 300 : wide ? 150 : 170) - bh + (1 - e) * 50;
-    x.save(); x.globalAlpha *= e; SF.lines(x, f.L, f.s, SF.FH, 400, W / 2, by, 1.24, '#ffffff', null, 1); x.fillStyle = '#ffc23a'; SF.rr(x, W / 2 - 70, by + bh + 16, 140, 12, 6); x.fill(); x.restore();
+    const pos = ST.tpos || 'bottom';
+    const f = SF.fit(x, cap, fam, fw, story ? 92 : wide ? 78 : 80, W - (wide ? 400 : 120), 2), bh = f.L.length * f.s * 1.24;
+    const by = pos === 'top' ? (ST.wm ? (story ? 150 : 110) : 70) : pos === 'middle' ? H / 2 - bh / 2 : H - (story ? 300 : wide ? 150 : 170) - bh;
+    if (pos === 'top') shadeBand(x, W, H, 0, by + bh + 160, true); else if (pos === 'middle') { x.save(); x.globalAlpha *= Math.min(1, u / 0.4) * 0.6; SF.rr(x, 40, by - 40, W - 80, bh + 80, 40); x.fillStyle = 'rgba(0,0,0,.55)'; x.fill(); x.restore(); } else shadeBand(x, W, H, H * (story ? .55 : .45), H * (story ? .45 : .55), false);
+    capText(x, W, H, f.L, f.s, by, u);
+    const e = ease(Math.min(1, u / 0.6)); x.save(); x.globalAlpha *= e; x.fillStyle = '#ffc23a'; SF.rr(x, W / 2 - 70 * e, by + bh + 16, 140 * e, 12, 6); x.fill(); x.restore();
   }
   if (style === 'both' && cap) {
     shadeBand(x, W, H, 0, H * .26, true);
-    const f = SF.fit(x, cap, SF.FH, 400, story ? 70 : 60, W - (wide ? 600 : 140), 2);
-    x.save(); x.globalAlpha *= e; SF.lines(x, f.L, f.s, SF.FH, 400, W / 2, (ST.wm ? (story ? 120 : 100) : 50) + (1 - e) * -20, 1.24, '#ffffff', null, 1); x.restore();
+    const f = SF.fit(x, cap, fam, fw, story ? 70 : 60, W - (wide ? 600 : 140), 2);
+    capText(x, W, H, f.L, f.s, ST.wm ? (story ? 120 : 100) : 50, u);
   }
   if ((style === 'sub' || style === 'both') && seg.voice && seg.chunks) {
     const vt = u - seg.vStart; let c = null; for (const ch of seg.chunks) if (vt >= ch.a && vt < ch.b + 0.25) c = ch;
@@ -238,7 +299,7 @@ function cardCanvas(sc, W, H) {
 function drawSeg(x, W, H, seg, u) {
   const sc = seg.sc;
   if (sc.kind !== 'm') {
-    const c = seg.card || (seg.card = cardCanvas(sc, W, H)), z = 1 + 0.035 * Math.min(1, u / Math.max(1, seg.d));
+    const c = seg.card || (seg.card = cardFor(sc, W, H)), z = 1 + 0.035 * Math.min(1, u / Math.max(1, seg.d));
     if (W > H) { backdrop(x, c, c.width, c.height, W, H); const s = H / c.height * 0.98; x.drawImage(c, (W - c.width * s) / 2, (H - c.height * s) / 2, c.width * s, c.height * s); }
     else x.drawImage(c, -(z - 1) * W / 2, -(z - 1) * H / 2, W * z, H * z);
     return;
@@ -249,7 +310,7 @@ function drawSeg(x, W, H, seg, u) {
   else { const live = m.el.readyState >= 2 && !m.el.seeking, src = live ? m.el : m.still; drawMedia(x, sc, src, live ? m.w : m.still.width, live ? m.h : m.still.height, W, H, { z: 1, px: 0 }); }
   overlay(x, W, H, seg, u);
 }
-function frame(x, W, H, TL, t) {
+function frame(x, W, H, TL, t, still) {
   let i = TL.segs.findIndex(s => t < s.t + s.d); if (i < 0) i = TL.segs.length - 1;
   const s = TL.segs[i], u = t - s.t, TR = ST.trans === 'cut' ? 0 : 0.5;
   x.save(); x.fillStyle = '#000'; x.fillRect(0, 0, W, H);
@@ -260,7 +321,7 @@ function frame(x, W, H, TL, t) {
     else { drawSeg(x, W, H, p, p.d); x.save(); x.globalAlpha = k; drawSeg(x, W, H, s, u); x.restore(); }
   } else drawSeg(x, W, H, s, u);
   if (ST.wm && s.sc.kind === 'm') watermark(x, W, H);
-  if (t < 0.35) { x.fillStyle = `rgba(0,0,0,${1 - t / 0.35})`; x.fillRect(0, 0, W, H); }
+  if (!still && t < 0.35) { x.fillStyle = `rgba(0,0,0,${1 - t / 0.35})`; x.fillRect(0, 0, W, H); }
   x.restore();
 }
 
@@ -277,9 +338,10 @@ async function timeline(withVoice, onVoice) {
   const list = scenes.filter(s => s.kind !== 'm' || s.media);
   for (const sc of list) {
     let voice = null;
-    if (withVoice) { onVoice && onVoice(++n, list.length); voice = await voiceBuf(sc); }
-    const vEst = !withVoice && ST.voice !== 'none' && sayOf(sc) ? (ST.voice === 'own' ? (sc.own ? sc.own.duration : 0) : fill(sayOf(sc), true).length / 12) : 0;
-    const baseD = sc.kind !== 'm' ? 3.2 : sc.media.type === 'vid' ? Math.max(0.6, sc.end - sc.start) : sc.sec;
+    if (withVoice === true) { if (stopFlag) throw new Error('stopped'); onVoice && onVoice(++n, list.length); voice = await voiceBuf(sc); }
+    else if (withVoice === 'cached') voice = cachedVoice(sc);
+    const vEst = !voice && withVoice !== true && ST.voice !== 'none' && sayOf(sc) ? (ST.voice === 'own' ? (sc.own ? sc.own.duration : 0) : fill(sayOf(sc), true).length / 12) : 0;
+    const baseD = sc.kind !== 'm' ? 3.2 : sc.media.type === 'vid' ? Math.max(0.6, (sc.end - sc.start) / (sc.spd || 1)) : sc.sec;
     const vd = voice ? voice.duration : vEst, vStart = sc.kind === 'm' ? 0.35 : 0.5, d = Math.max(baseD, vd ? vStart + vd + 0.45 : 0);
     const seg = { sc, t, d, voice, vStart, idx: k++ };
     if (voice) seg.chunks = chunks(fill(sayOf(sc), false), voice.duration);
@@ -292,34 +354,37 @@ async function timeline(withVoice, onVoice) {
 const MIMES = ['video/mp4;codecs=avc1.42E01F,mp4a.40.2', 'video/mp4;codecs=avc1,mp4a.40.2', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm'];
 let vblob = null, vname = '', lastTL = null;
 const say = (id, t) => { $(id).textContent = t; };
-function setBusy(b, rec) { busy = b; $('smake').hidden = b; $('sprev').hidden = b; $('sstop').hidden = !b; $('sprog').hidden = !b; document.querySelectorAll('#video .lockable').forEach(e => e.classList.toggle('locked', b)); }
-async function run(record) {
+function setBusy(b, rec) { busy = b; recNow = !!(b && rec); $('smake').hidden = b; $('sstop').hidden = !(b && rec); $('sprog').hidden = !b; const p = $('splay'); p.textContent = b && !rec ? '❚❚' : '▶'; p.setAttribute('aria-label', b && !rec ? 'ఆపు' : 'ప్లే'); p.disabled = !!(b && rec); $('video').classList.toggle('playing', b); document.querySelectorAll('#video .lockable').forEach(e => e.classList.toggle('locked', b)); }
+async function run(record, from) {
   if (busy) return;
   if (!scenes.some(s => s.kind === 'm' ? s.media : true)) { say('shint', 'ముందుగా సీన్లకు ఫోటోలు / వీడియోలు జోడించండి.'); return; }
   const empty = scenes.filter(s => s.kind === 'm' && !s.media).length;
   const ac = audio(); try { await ac.resume(); } catch (e) {}
   stopSound(); stopFlag = false; setBusy(true, record); if (record) $('sres').hidden = true;
-  $('scv').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  if (record) $('scv').scrollIntoView({ behavior: 'smooth', block: 'center' });
   let wake = null; try { wake = await navigator.wakeLock.request('screen'); } catch (e) {}
   try {
+    { const w = SF.needFont(ST.tfont || 'Ramabhadra'); if (w) await w; }
     say('shint', 'గొంతులు సిద్ధం అవుతున్నాయి…'); $('sprog').value = 0;
     const TL = await timeline(true, (i, n) => { say('shint', `గొంతులు సిద్ధం అవుతున్నాయి… ${i}/${n}`); $('sprog').value = i / n * 0.3; });
     if (stopFlag) throw new Error('stopped');
-    lastTL = TL;
+    lastTL = TL; curTL = TL; tlDirty = false; renderStrip();
+    const F = record ? 0 : (from > 0.05 && from < TL.total - 0.3 ? from : 0), at = tt => T0x + tt - F; let T0x = 0, lastT = F;
     say('shint', 'సంగీతం సిద్ధం అవుతోంది…'); await new Promise(r => setTimeout(r, 30));
     let mbuf = null;
     if (ST.music === 'own' && ownMusic) mbuf = ownMusic;
-    else if (ST.music !== 'none' && ST.music !== 'own') mbuf = FarmMusic.toAudioBuffer(ac, FarmMusic.make(ST.music, TL.total + 1.5, 7 + scenes.length));
+    else if (ST.music !== 'none' && ST.music !== 'own') mbuf = FarmMusic.toAudioBuffer(ac, await FarmMusic.makeAsync(ST.music, Math.ceil(TL.total + 1.5), 7 + scenes.length));
     const [CW, CH] = dims(), [W, H] = baseWH(), c = $('scv'), x = c.getContext('2d'); c.width = CW; c.height = CH; x.setTransform(CW / W, 0, 0, CH / H, 0, 0);
-    TL.segs.forEach(s => { if (s.sc.kind !== 'm') s.card = cardCanvas(s.sc, W, H); });
+    TL.segs.forEach(s => { if (s.sc.kind !== 'm') s.card = cardFor(s.sc, W, H); });
     // sources
-    const T0 = ac.currentTime + 0.3, nodes = [];
-    if (mbuf) { const src = ac.createBufferSource(), g = ac.createGain(); src.buffer = mbuf; src.loop = ST.music === 'own'; src.connect(g); g.connect(G.master); const base = ST.mvol, low = ST.mvol * 0.28; g.gain.setValueAtTime(base, T0);
-      TL.segs.forEach(s => { if (s.voice) { g.gain.setTargetAtTime(low, T0 + s.t + s.vStart - 0.3, 0.1); g.gain.setTargetAtTime(base, T0 + s.t + s.vStart + s.voice.duration + 0.15, 0.3); } });
-      g.gain.setTargetAtTime(0, T0 + TL.total - 1, 0.4); src.start(T0); nodes.push(src); }
-    TL.segs.forEach(s => { if (s.voice) { const v = ac.createBufferSource(); v.buffer = s.voice; v.connect(G.voiceIn); v.start(T0 + s.t + s.vStart); nodes.push(v); } });
+    const T0 = ac.currentTime + 0.3, nodes = []; T0x = T0;
+    if (mbuf) { const src = ac.createBufferSource(), g = ac.createGain(); src.buffer = mbuf; src.loop = ST.music === 'own'; src.connect(g); g.connect(G.master); const base = ST.mvol, low = ST.mvol * 0.28;
+      const talking = TL.segs.some(s => s.voice && F >= s.t + s.vStart - 0.3 && F < s.t + s.vStart + s.voice.duration + 0.15); g.gain.setValueAtTime(talking ? low : base, T0);
+      TL.segs.forEach(s => { if (s.voice) { const a = at(s.t + s.vStart - 0.3), b = at(s.t + s.vStart + s.voice.duration + 0.15); if (a > T0) g.gain.setTargetAtTime(low, a, 0.1); if (b > T0) g.gain.setTargetAtTime(base, b, 0.3); } });
+      g.gain.setTargetAtTime(0, Math.max(T0, at(TL.total - 1)), 0.4); src.start(T0, ST.music === 'own' ? F % mbuf.duration : Math.min(F, Math.max(0, mbuf.duration - 0.05))); nodes.push(src); }
+    TL.segs.forEach(s => { if (!s.voice) return; const st = s.t + s.vStart - F; if (st < 0 && -st >= s.voice.duration) return; const v = ac.createBufferSource(); v.buffer = s.voice; v.connect(G.voiceIn); if (st >= 0) v.start(T0 + st); else v.start(T0, -st); nodes.push(v); });
     const vids = TL.segs.filter(s => s.sc.kind === 'm' && s.sc.media.type === 'vid');
-    vids.forEach(s => { const el = s.sc.media.el; if (!el._g) { try { el._s = ac.createMediaElementSource(el); el._g = ac.createGain(); el._s.connect(el._g); el._g.connect(G.master); } catch (e) {} } if (el._g) { el._g.gain.value = ST.orig ? s.sc.vol : 0; el.muted = false; } else el.muted = true; el.pause(); s.prep = s.go = s.done = false; });
+    vids.forEach(s => { const el = s.sc.media.el; if (!el._g) { try { el._s = ac.createMediaElementSource(el); el._g = ac.createGain(); el._s.connect(el._g); el._g.connect(G.master); } catch (e) {} } if (el._g) { el._g.gain.value = ST.orig ? s.sc.vol : 0; el.muted = false; } else el.muted = true; el.pause(); el.playbackRate = s.sc.spd || 1; s.prep = s.go = s.done = false; });
     // recorder
     let rec = null, chunksArr = [], done = null, mime = '';
     if (record) {
@@ -331,21 +396,22 @@ async function run(record) {
       done = new Promise(r => rec.onstop = r); rec._vs = vs;
     }
     G.mon.gain.value = 1;
-    frame(x, W, H, TL, 0);
+    frame(x, W, H, TL, F);
     if (rec) rec.start(1000);
     say('shint', record ? 'వీడియో రికార్డ్ అవుతోంది… ఈ పేజీ లోనే ఉండండి.' : 'ప్రివ్యూ నడుస్తోంది…');
     await new Promise(res => {
       const loop = () => {
-        const t = Math.max(0, ac.currentTime - T0);
+        const t = F + Math.max(0, ac.currentTime - T0); lastT = t;
         vids.forEach(s => { const sc = s.sc, el = sc.media.el, st = s.t, en = s.t + s.d;
           if (!s.prep && t >= st - 1.2 && t < st) { s.prep = true; el.pause(); el.currentTime = sc.start; }
           if (t >= st && t < en + 0.6) {
-            if (!s.go) { s.go = true; if (Math.abs(el.currentTime - sc.start - (t - st)) > 0.3) el.currentTime = sc.start + (t - st); el.play().catch(() => { el.muted = true; el.play().catch(() => {}); }); }
-            else if (el.currentTime >= sc.end - 0.04) { if (s.d > sc.end - sc.start + 0.15) el.currentTime = sc.start; else el.pause(); }
+            const spd = sc.spd || 1, want = sc.start + (t - st) * spd;
+            if (!s.go) { s.go = true; el.playbackRate = spd; if (Math.abs(el.currentTime - want) > 0.3) el.currentTime = Math.min(want, sc.end - 0.05); el.play().catch(() => { el.muted = true; el.play().catch(() => {}); }); }
+            else if (el.currentTime >= sc.end - 0.04) { if (s.d > (sc.end - sc.start) / spd + 0.15) el.currentTime = sc.start; else el.pause(); }
           }
           if (!s.done && t >= en + 0.6) { s.done = true; el.pause(); } });
         frame(x, W, H, TL, Math.min(t, TL.total - 0.001));
-        $('sprog').value = 0.3 + 0.7 * Math.min(1, t / TL.total);
+        $('sprog').value = 0.3 + 0.7 * Math.min(1, t / TL.total); playT = Math.min(t, TL.total); setPH();
         say('sinfo', `${fmtT(t)} / ${fmtT(TL.total)}`);
         if (t >= TL.total + 0.15 || stopFlag) { res(); return; }
         requestAnimationFrame(loop);
@@ -354,6 +420,7 @@ async function run(record) {
     });
     nodes.forEach(n => { try { n.stop(); } catch (e) {} });
     vids.forEach(s => s.sc.media.el.pause());
+    playT = !record && stopFlag && lastT < TL.total - 0.2 ? lastT : 0; setPH();
     if (rec) {
       rec.stop(); await done; rec._vs.getTracks().forEach(t => t.stop());
       if (stopFlag) { say('shint', 'రికార్డింగ్ ఆపేశారు.'); }
@@ -366,7 +433,7 @@ async function run(record) {
   } catch (e) {
     const m = String(e && e.message || e);
     say('shint', m === 'stopped' ? 'ఆపేశారు.' : m === 'norec' ? 'ఈ బ్రౌజర్ లో వీడియో తయారీ కుదరదు. ఫోన్ లో Chrome లో తెరవండి.' : /download|load|voice/.test(m) ? 'గొంతు లోడ్ కాలేదు. ఇంటర్నెట్ చూసి మళ్లీ ప్రయత్నించండి, లేదా "గొంతు వద్దు" ఎంచుకోండి.' : 'ఏదో సమస్య వచ్చింది: ' + m);
-  } finally { setBusy(false); try { wake && wake.release(); } catch (e) {} idleInfo(); }
+  } finally { setBusy(false); try { wake && wake.release(); } catch (e) {} tlDirty = true; idleInfo(); renderStrip(); prepVoices(); }
 }
 function buildYT() {
   const p = PLANS.find(x => x.id === ST.plan) || PLANS[0], caps = scenes.map(s => fill(capOf(s), false).trim()).filter(Boolean);
@@ -409,6 +476,9 @@ function renderControls() {
   chips('slook', Object.entries(LOOKS).map(([k, v]) => [k, v.n]), ST.look);
   chips('strans', Object.entries(TRANS), ST.trans);
   chips('stext', Object.entries(TEXTS), ST.text);
+  $('stfont').innerHTML = SF.FONTS.map(([f, w, n]) => `<button data-v="${esc(f)}" aria-pressed="${f === ST.tfont}" style="font-family:${esc(SF.famCss(f))};font-weight:${w}">${n}</button>`).join('');
+  $('stcol').innerHTML = TCOLS.map(([c, n]) => `<button data-v="${c}" aria-pressed="${c === ST.tcol}"><i class="sw" style="background:${c}"></i>${n}</button>`).join('');
+  chips('stanim', TANIM, ST.tanim); chips('stpos', TPOS, ST.tpos);
   chips('sfest', Object.entries(SF.FEST).map(([k, f]) => [k, f.n]), ST.fest);
   $('sfestrow').hidden = !scenes.some(s => s.kind === 'fest' || /\{greet\}/.test(s.tc + s.ts));
   $('smvol').value = ST.mvol; $('swm').checked = ST.wm; $('sorig').checked = ST.orig; $('shd').checked = ST.hd;
@@ -418,20 +488,21 @@ function renderControls() {
 function sceneHTML(sc, i, n) {
   const m = sc.media, own = ST.voice === 'own', tts = ST.voice !== 'own' && ST.voice !== 'none';
   const slot = sc.kind === 'm'
-    ? `<label class="slot${m ? '' : ' empty'}">${m ? `<img src="${m.thumb}" alt="">${m.type === 'vid' ? `<span class="tag">వీడియో ${(sc.end - sc.start).toFixed(1)} సె</span>` : ''}` : '<span>+ ఫోటో / వీడియో</span>'}<input type="file" accept="image/*,video/*" data-media="${sc.id}" aria-label="సీన్ ${i + 1} ఫోటో లేదా వీడియో"></label>`
+    ? `<label class="slot${m ? '' : ' empty'}">${m ? `<img src="${m.thumb}" alt="">${m.type === 'vid' ? `<span class="tag">వీడియో ${((sc.end - sc.start) / (sc.spd || 1)).toFixed(1)} సె${(sc.spd || 1) !== 1 ? ' · ' + sc.spd + 'x' : ''}</span>` : ''}` : '<span>+ ఫోటో / వీడియో</span>'}<input type="file" accept="image/*,video/*" data-media="${sc.id}" aria-label="సీన్ ${i + 1} ఫోటో లేదా వీడియో"></label>`
     : `<div class="slot card-slot"><span>${KIND[sc.kind]}</span><small>${sc.kind === 'outro' ? 'ఫోన్ నంబర్ తో' : sc.kind === 'fest' ? esc(greet()) : 'ఫార్మ్ పేరు తో'}</small></div>`;
   const opts = sc.kind !== 'm' || !m ? '' : m.type === 'img'
     ? `<details class="adv"><summary>సర్దుబాటు</summary><div class="advg">
         <label>ఎన్ని సెకన్లు?<select data-k="sec">${[2, 3, 4, 5, 6, 8, 10].map(s => `<option${s == sc.sec ? ' selected' : ''}>${s}</option>`).join('')}</select></label>
         <label>కదలిక<select data-k="motion">${[['auto', 'ఆటో'], ['in', 'దగ్గరకు'], ['out', 'దూరంగా'], ['left', 'ఎడమకు'], ['right', 'కుడికి'], ['none', 'కదలిక వద్దు']].map(([k, l]) => `<option value="${k}"${k === sc.motion ? ' selected' : ''}>${l}</option>`).join('')}</select></label>
-        <label>ఫ్రేమ్ లో ఎలా?<select data-k="fit">${[['auto', 'ఆటో'], ['fill', 'నింపు (కత్తిరించు)'], ['fit', 'పూర్తిగా చూపించు']].map(([k, l]) => `<option value="${k}"${k === sc.fit ? ' selected' : ''}>${l}</option>`).join('')}</select></label></div></details>`
+        <label>ఫ్రేమ్ లో ఎలా?<select data-k="fit">${[['auto', 'ఆటో'], ['fill', 'నింపు (కత్తిరించు)'], ['fit', 'పూర్తిగా చూపించు']].map(([k, l]) => `<option value="${k}"${k === sc.fit ? ' selected' : ''}>${l}</option>`).join('')}</select></label>${lookSel(sc)}</div></details>`
     : `<details class="adv" open><summary>వీడియో కత్తిరించు / సర్దుబాటు</summary><div class="advg">
         <label>మొదలు: <b data-o="start">${sc.start.toFixed(1)}</b> సె<input type="range" data-k="start" min="0" max="${m.dur.toFixed(1)}" step="0.1" value="${sc.start}"></label>
         <label>ముగింపు: <b data-o="end">${sc.end.toFixed(1)}</b> సె<input type="range" data-k="end" min="0.5" max="${m.dur.toFixed(1)}" step="0.1" value="${sc.end}"></label>
         <label>ఫ్రేమ్ లో ఎలా?<select data-k="fit">${[['auto', 'ఆటో'], ['fill', 'నింపు (కత్తిరించు)'], ['fit', 'పూర్తిగా చూపించు']].map(([k, l]) => `<option value="${k}"${k === sc.fit ? ' selected' : ''}>${l}</option>`).join('')}</select></label>
+        <label>వేగం<select data-k="spd">${[[0.5, '0.5x నెమ్మది (స్లో మోషన్)'], [0.75, '0.75x'], [1, '1x మామూలు'], [1.5, '1.5x'], [2, '2x వేగం']].map(([v, l]) => `<option value="${v}"${v == (sc.spd || 1) ? ' selected' : ''}>${l}</option>`).join('')}</select></label>${lookSel(sc)}
         <label>వీడియో అసలు శబ్దం<input type="range" data-k="vol" min="0" max="1" step="0.05" value="${sc.vol}"></label></div></details>`;
-  return `<div class="sc" data-id="${sc.id}">
-    <div class="schead"><b>సీన్ ${i + 1}</b><span>${KIND[sc.kind]}</span><div class="scb"><button class="ib" data-mv="-1" aria-label="పైకి"${i ? '' : ' disabled'}>▲</button><button class="ib" data-mv="1" aria-label="కిందకు"${i < n - 1 ? '' : ' disabled'}>▼</button><button class="ib" data-del aria-label="తీసేయి">✕</button></div></div>
+  return `<div class="sc${i === focus ? ' cur' : ''}" data-id="${sc.id}">
+    <div class="schead"><b>సీన్ ${i + 1}</b><span>${KIND[sc.kind]}</span><div class="scb">${m && m.type === 'vid' ? `<button class="ib" data-split aria-label="ఈ వీడియోని రెండుగా కత్తిరించు" title="రెండుగా కత్తిరించు">✂</button>` : ''}<button class="ib" data-dup aria-label="ఈ సీన్ నకలు" title="నకలు">⧉</button><button class="ib" data-mv="-1" aria-label="పైకి"${i ? '' : ' disabled'}>▲</button><button class="ib" data-mv="1" aria-label="కిందకు"${i < n - 1 ? '' : ' disabled'}>▼</button><button class="ib" data-del aria-label="తీసేయి">✕</button></div></div>
     ${sc.hint ? `<p class="shot">ఏం తీయాలి: ${esc(sc.hint)}</p>` : ''}
     <div class="scm">${slot}<div class="scf">
       <label for="cap-${sc.id}">తెర మీద మాట</label><input id="cap-${sc.id}" data-k="cap" value="${esc(capOf(sc))}" placeholder="చిన్న మాట (ఖాళీగా వదలొచ్చు)">
@@ -439,22 +510,39 @@ function sceneHTML(sc, i, n) {
       <div class="vrow">${tts ? `<button class="b sm" data-hear>▶ వినండి</button>` : ''}${own ? `<button class="b sm rec" data-rec>● నా గొంతు</button>${sc.own ? `<button class="b sm" data-hearown>▶ ${sc.own.duration.toFixed(1)} సె</button><button class="b sm" data-delown aria-label="రికార్డింగ్ తీసేయి">✕</button>` : ''}` : ''}<small class="vnote" data-vnote></small></div>
     </div></div>${opts}</div>`;
 }
+const lookSel = sc => `<label>ఈ సీన్ రంగు<select data-k="look"><option value="">అన్నిటికీ ఒకటే</option>${Object.entries(LOOKS).map(([k, v]) => `<option value="${k}"${k === sc.look ? ' selected' : ''}>${v.n}</option>`).join('')}</select></label>`;
 const thumbCache = new Map(); let tt = 0;
-function cardThumbs() { const [W, H] = baseWH(); scenes.forEach(sc => { if (sc.kind === 'm') return; const el = document.querySelector(`[data-id="${sc.id}"] .card-slot`); if (!el) return; const key = [sc.kind, capOf(sc), ST.fmt, ST.fest, D.farm, D.phone, D.place, D.product].join('|'); let u = thumbCache.get(key); if (!u) { const c = cardCanvas(sc, W, H); u = grab(c, c.width, c.height, 220).toDataURL('image/jpeg', .75); thumbCache.set(key, u); } el.innerHTML = `<img src="${u}" alt="${esc(KIND[sc.kind])}">`; }); }
-function renderScenes() { $('scenes').innerHTML = scenes.map((s, i) => sceneHTML(s, i, scenes.length)).join(''); idleInfo(); clearTimeout(tt); tt = setTimeout(cardThumbs, 60); }
+const cardKey = sc => [sc.kind, capOf(sc), ST.fmt, ST.fest, D.farm, D.phone, D.place, D.product, D.logo ? D.logo.length : 0, sc.media ? sc.media.thumb.length : 0].join('|');
+const cardCache = new Map();
+function cardFor(sc, W, H) { const k = cardKey(sc) + W + 'x' + H; let c = cardCache.get(k); if (!c) { c = cardCanvas(sc, W, H); cardCache.set(k, c); if (cardCache.size > 10) cardCache.delete(cardCache.keys().next().value); } return c; }
+function cardThumb(sc) { const key = cardKey(sc); let u = thumbCache.get(key); if (!u) { const [W, H] = baseWH(), c = cardFor(sc, W, H); u = grab(c, c.width, c.height, 220).toDataURL('image/jpeg', .75); thumbCache.set(key, u); } return u; }
+function cardThumbs() { scenes.forEach(sc => { if (sc.kind === 'm') return; const el = document.querySelector(`[data-id="${sc.id}"] .card-slot`); if (!el) return; el.innerHTML = `<img src="${cardThumb(sc)}" alt="${esc(KIND[sc.kind])}">`; }); }
+let sDirty = false; const vis = () => !$('video').hidden;
+function renderScenes() { if (!vis()) { sDirty = true; return; } sDirty = false; $('scenes').innerHTML = scenes.map((s, i) => sceneHTML(s, i, scenes.length)).join(''); idleInfo(); clearTimeout(tt); tt = setTimeout(cardThumbs, 60); }
 const byId = id => scenes.find(s => s.id === +id);
 let it = 0; const idle = () => { clearTimeout(it); it = setTimeout(drawIdle, 150); };
-async function drawIdle() {
-  if (busy) return;
-  const [CW, CH] = dims(), [W, H] = baseWH(), c = $('scv'), x = c.getContext('2d'); c.width = CW; c.height = CH; x.setTransform(CW / W, 0, 0, CH / H, 0, 0);
-  const TL = await timeline(false); if (!TL.segs.length) { x.fillStyle = '#f4e6cf'; x.fillRect(0, 0, W, H); SF.font(x, 700, 44, SF.FB); x.fillStyle = '#6e5a42'; x.textAlign = 'center'; x.fillText('ఫోటోలు / వీడియోలు జోడించండి', W / 2, H / 2); return; }
-  const fi = Math.min(focus, TL.segs.length - 1), s = TL.segs[Math.max(0, fi)];
-  s.chunks = sayOf(s.sc) ? chunks(fill(sayOf(s.sc), false), Math.max(1, s.d - 1)) : null; s.voice = s.chunks ? { duration: s.d } : null;
-  frame(x, W, H, TL, s.t + Math.min(s.d * 0.55, 1.6));
+async function getTL() { if (!curTL || tlDirty) { tlDirty = false; curTL = await timeline('cached'); } return curTL; }
+async function drawIdle() { return drawAt(playT); }
+let drawing = false, drawAgain = null;
+async function drawAt(t) {
+  if (busy || !vis()) return;
+  if (drawing) { drawAgain = t; return; } drawing = true;
+  try {
+    const [CW, CH] = dims(), [W, H] = baseWH(), c = $('scv'), x = c.getContext('2d'); if (c.width !== CW || c.height !== CH) { c.width = CW; c.height = CH; } x.setTransform(CW / W, 0, 0, CH / H, 0, 0);
+    const TL = await getTL();
+    if (!TL.segs.length) { x.fillStyle = '#f4e6cf'; x.fillRect(0, 0, W, H); SF.font(x, 700, 44, SF.FB); x.fillStyle = '#6e5a42'; x.textAlign = 'center'; x.fillText('ఫోటోలు / వీడియోలు జోడించండి', W / 2, H / 2); return; }
+    t = Math.max(0, Math.min(t, TL.total - 0.01)); playT = t; setPH();
+    let i = TL.segs.findIndex(s => t < s.t + s.d); if (i < 0) i = TL.segs.length - 1;
+    const s = TL.segs[i];
+    for (const q of [s, TL.segs[i - 1]]) if (q && !q.voice && sayOf(q.sc) && ST.voice !== 'none') { q.chunks = chunks(fill(sayOf(q.sc), false), Math.max(1, q.d - 1)); q.voice = { duration: Math.max(1, q.d - 1) }; q.fake = true; }
+    const m = s.sc.media; if (s.sc.kind === 'm' && m && m.type === 'vid') { const want = Math.min(s.sc.start + (t - s.t) * (s.sc.spd || 1), s.sc.end - 0.05); if (Math.abs(m.el.currentTime - want) > 0.06 || m.el.readyState < 2) await seek(m.el, want); }
+    frame(x, W, H, TL, t, true);
+    markCur(scenes.indexOf(s.sc));
+  } finally { drawing = false; if (drawAgain != null) { const n = drawAgain; drawAgain = null; drawAt(n); } }
 }
 async function idleInfo() {
-  if (busy) return;
-  const TL = await timeline(false), m = scenes.filter(s => s.kind === 'm'), f = m.filter(s => s.media).length;
+  if (busy || !vis()) return;
+  const TL = await getTL(), m = scenes.filter(s => s.kind === 'm'), f = m.filter(s => s.media).length;
   say('sinfo', `సుమారు ${fmtT(TL.total)} నిమిషాలు · ${scenes.length} సీన్లు · ${f}/${m.length} ఫోటో/వీడియోలు జోడించారు`);
   idle();
 }
@@ -475,21 +563,24 @@ $('scenes').addEventListener('input', e => {
   const el = e.target, card = el.closest('[data-id]'); if (!card) return; const sc = byId(card.dataset.id), k = el.dataset.k; if (!sc || !k) return;
   focus = scenes.indexOf(sc);
   if (k === 'cap' || k === 'say') { sc[k] = el.value; sc[k === 'cap' ? 'ec' : 'es'] = true; saveScenes(); idleInfo(); return; }
-  if (k === 'start' || k === 'end') { let v = +el.value; if (k === 'start') v = Math.min(v, sc.end - 0.5); else v = Math.max(v, sc.start + 0.5); sc[k] = v; el.value = v; card.querySelector(`[data-o="${k}"]`).textContent = v.toFixed(1); const tg = card.querySelector('.slot .tag'); if (tg) tg.textContent = `వీడియో ${(sc.end - sc.start).toFixed(1)} సె`; idleInfo(); return; }
-  if (k === 'vol') { sc.vol = +el.value; return; }
+  if (k === 'start' || k === 'end') { let v = +el.value; if (k === 'start') v = Math.min(v, sc.end - 0.5); else v = Math.max(v, sc.start + 0.5); sc[k] = v; el.value = v; card.querySelector(`[data-o="${k}"]`).textContent = v.toFixed(1); const tg = card.querySelector('.slot .tag'); if (tg) tg.textContent = `వీడియో ${((sc.end - sc.start) / (sc.spd || 1)).toFixed(1)} సె`; saveScenes(); idleInfo(); return; }
+  if (k === 'vol') { sc.vol = +el.value; saveScenes(); return; }
 });
 $('scenes').addEventListener('change', async e => {
   const el = e.target, card = el.closest('[data-id]'); if (!card) return; const sc = byId(card.dataset.id); if (!sc) return; focus = scenes.indexOf(sc);
   if (el.dataset.media) { const f = el.files[0]; if (!f) return; say('shint', 'ఫైల్ తెరుస్తున్నాం…'); try { attach(sc, await loadMedia(f)); say('shint', ''); } catch (er) { say('shint', 'ఈ ఫైల్ తెరవలేకపోయాం. ఫోన్ కెమెరాతో తీసిన ఫోటో / వీడియో ఎంచుకోండి.'); } renderScenes(); return; }
   const k = el.dataset.k;
   if (k === 'sec') { sc.sec = +el.value; saveScenes(); idleInfo(); }
-  if (k === 'motion' || k === 'fit') { sc[k] = el.value; idle(); }
+  if (k === 'motion' || k === 'fit' || k === 'look') { sc[k] = el.value; saveScenes(); idle(); }
+  if (k === 'spd') { sc.spd = +el.value; saveScenes(); renderScenes(); }
   if (k === 'start') updStill(sc);
 });
 $('scenes').addEventListener('click', async e => {
   const b = e.target.closest('button'); if (!b) return; const card = b.closest('[data-id]'); const sc = card && byId(card.dataset.id); if (!sc) return; const i = scenes.indexOf(sc); focus = i;
   if (b.dataset.mv) { const j = i + +b.dataset.mv; if (j < 0 || j >= scenes.length) return; [scenes[i], scenes[j]] = [scenes[j], scenes[i]]; focus = j; saveScenes(); renderScenes(); return; }
   if (b.hasAttribute('data-del')) { scenes.splice(i, 1); focus = Math.max(0, i - 1); saveScenes(); renderScenes(); return; }
+  if (b.hasAttribute('data-dup')) { scenes.splice(i + 1, 0, cloneScene(sc)); focus = i + 1; saveScenes(); renderScenes(); say('shint', `సీన్ ${i + 1} నకలు చేశాం ✓`); return; }
+  if (b.hasAttribute('data-split')) { splitScene(sc, i); return; }
   if (b.hasAttribute('data-rec')) { openTele(sc); return; }
   if (b.hasAttribute('data-hearown')) { if (sc.own) play(sc.own, true); return; }
   if (b.hasAttribute('data-delown')) { sc.own = null; renderScenes(); return; }
@@ -500,17 +591,18 @@ $('scenes').addEventListener('click', async e => {
     b.disabled = false; idleInfo();
   }
 });
-$('scenes').addEventListener('focusin', e => { const card = e.target.closest('[data-id]'); if (card) { const i = scenes.indexOf(byId(card.dataset.id)); if (i !== focus) { focus = i; idle(); } } });
+$('scenes').addEventListener('focusin', e => { const card = e.target.closest('[data-id]'); if (card) { const i = scenes.indexOf(byId(card.dataset.id)); if (i !== focus) { focus = i; jumpTo(i); } } });
 $('sfiles').onchange = e => { addMany([...e.target.files]); e.target.value = ''; };
 $('saddm').onclick = () => { const oi = scenes.findIndex(x => x.kind === 'outro'); scenes.splice(oi < 0 ? scenes.length : oi, 0, mk({ k: 'm', cap: '', say: '' })); saveScenes(); renderScenes(); };
 $('saddc').onclick = () => { scenes.push(mk({ k: 'outro', cap: 'ఇప్పుడే ఆర్డర్ చేయండి', say: 'ఆర్డర్ కోసం ఇప్పుడే కాల్ లేదా వాట్సాప్ చేయండి. {phone}.' })); saveScenes(); renderScenes(); };
 $('sreset').onclick = () => { scenes.forEach(s => { s.ec = s.es = false; s.cap = s.say = ''; }); saveScenes(); renderScenes(); };
 const pick = (id, key, after) => { $(id).onclick = e => { const b = e.target.closest('[data-v]'); if (!b || busy) return; ST[key] = b.dataset.v; save(); renderControls(); (after || idle)(); }; };
 pick('svoice', 'voice', () => { renderScenes(); }); pick('sspeed', 'speed'); pick('sfmt', 'fmt'); pick('slook', 'look'); pick('strans', 'trans'); pick('stext', 'text'); pick('sfest', 'fest', () => renderScenes());
+pick('stfont', 'tfont', () => { const w = SF.needFont(ST.tfont); w ? w.then(() => previewAnim()) : previewAnim(); }); pick('stcol', 'tcol'); pick('stanim', 'tanim', () => previewAnim()); pick('stpos', 'tpos');
 $('svmore').onchange = e => { if (!e.target.value) return; ST.voice = e.target.value; save(); renderControls(); renderScenes(); };
 $('smusic').onclick = async e => {
   const pl = e.target.closest('[data-play]'), pk = e.target.closest('.mpick');
-  if (pl) { const ac = audio(); await ac.resume(); if (playing && playing._id === pl.dataset.play) { stopSound(); pl.textContent = '▶'; return; } document.querySelectorAll('#smusic [data-play]').forEach(b => b.textContent = '▶'); pl.textContent = '■'; const s = play(FarmMusic.toAudioBuffer(ac, FarmMusic.make(pl.dataset.play, 20, 5))); s._id = pl.dataset.play; s.onended = () => { if (pl.isConnected) pl.textContent = '▶'; }; return; }
+  if (pl) { const ac = audio(); await ac.resume(); if (playing && playing._id === pl.dataset.play) { stopSound(); pl.textContent = '▶'; return; } document.querySelectorAll('#smusic [data-play]').forEach(b => b.textContent = '▶'); pl.textContent = '…'; const d = await FarmMusic.makeAsync(pl.dataset.play, 20, 5); if (pl.textContent !== '…') return; pl.textContent = '■'; const s = play(FarmMusic.toAudioBuffer(ac, d)); s._id = pl.dataset.play; s.onended = () => { if (pl.isConnected) pl.textContent = '▶'; }; return; }
   if (pk) { if (pk.dataset.v === 'own' && !ownMusic) { $('smfile').click(); return; } ST.music = pk.dataset.v; save(); renderControls(); }
 };
 $('smfile').onchange = async e => { const f = e.target.files[0]; if (!f) return; try { ownMusic = await audio().decodeAudioData(await f.arrayBuffer()); ST.music = 'own'; save(); renderControls(); } catch (er) { say('shint', 'ఈ పాట ఫైల్ తెరవలేకపోయాం. MP3 ఫైల్ ఎంచుకోండి.'); } e.target.value = ''; };
@@ -518,7 +610,7 @@ $('smvol').oninput = e => { ST.mvol = +e.target.value; save(); };
 $('swm').onchange = e => { ST.wm = e.target.checked; save(); idle(); };
 $('sorig').onchange = e => { ST.orig = e.target.checked; save(); };
 $('shd').onchange = e => { ST.hd = e.target.checked; save(); idle(); };
-$('sprev').onclick = () => run(false);
+$('sprev').onclick = () => run(false, 0);
 $('smake').onclick = () => run(true);
 $('sstop').onclick = () => { stopFlag = true; };
 const vFallback = () => say('shint', 'ఈ లింక్ లో సేవ్ బటన్ పనిచేయదు. వీడియో మీద ⋮ నొక్కి "Download" ఎంచుకోండి.');
@@ -527,7 +619,61 @@ $('ssave').onclick = () => { if (vblob) SF.save(vblob, vname, 'shint', vFallback
 $('ytcopy1').onclick = e => SF.copy($('yttitle').value, e.currentTarget);
 $('ytcopy2').onclick = e => SF.copy($('ytdesc').value, e.currentTarget);
 
-renderPlans(); renderControls(); renderScenes();
+/* ---------- player: timeline strip, scrub, play from anywhere, reorder ---------- */
+function setPH() { const tot = curTL && curTL.total || 0, k = tot ? Math.min(1, playT / tot) : 0; const ph = $('sph'); if (ph) ph.style.left = (k * 100).toFixed(2) + '%'; const st = $('stime'); if (st) st.textContent = `${fmtT(playT)} / ${fmtT(tot)}`; }
+function markCur(i) { if (i < 0) return; focus = i; document.querySelectorAll('#scenes .sc').forEach(el => el.classList.toggle('cur', el.dataset.id == (scenes[i] && scenes[i].id))); document.querySelectorAll('#stl .tb').forEach(el => el.classList.toggle('cur', +el.dataset.i === i)); }
+async function renderStrip() {
+  if (!vis()) return; const TL = await getTL(), el = $('stl');
+  el.innerHTML = TL.segs.map(s => { const i = scenes.indexOf(s.sc), th = s.sc.kind === 'm' ? s.sc.media.thumb : cardThumb(s.sc); return `<div class="tb${i === focus ? ' cur' : ''}" data-i="${i}" style="flex:${Math.max(0.8, s.d).toFixed(2)} 1 0;background-image:url('${th}')"><b>${i + 1}</b><small>${s.d.toFixed(1)}s${s.voice && !s.fake ? ' 🎙' : ''}${s.sc.spd && s.sc.spd !== 1 && s.sc.kind === 'm' && s.sc.media.type === 'vid' ? ' ' + s.sc.spd + 'x' : ''}</small></div>`; }).join('') || '<p class="small" style="margin:auto">ఫోటోలు / వీడియోలు జోడిస్తే ఇక్కడ టైమ్‌లైన్ వస్తుంది</p>';
+  if (playT > TL.total) playT = 0; setPH();
+}
+let scrubReq = 0, scrubT = 0;
+function scrubTo(t) { playT = Math.max(0, t); setPH(); scrubT = playT; if (!scrubReq) scrubReq = requestAnimationFrame(() => { scrubReq = 0; drawAt(scrubT); }); }
+async function jumpTo(i) { const TL = await getTL(), s = TL.segs.find(q => q.sc === scenes[i]); if (s) scrubTo(s.t + Math.min(s.d * 0.55, 1.6)); }
+function previewAnim() { const TL = curTL; if (!TL || !TL.segs.length) return idle(); let i = TL.segs.findIndex(s => playT < s.t + s.d); if (i < 0) i = 0; const s = TL.segs[i], keep = playT, t0 = s.t + 0.05, t1 = performance.now(); const step = () => { const t = t0 + (performance.now() - t1) / 1000; if (busy) return; if (t > t0 + 1.8) { drawAt(keep); return; } drawAt(t); requestAnimationFrame(step); }; step(); }
+function cloneVid(m) { const el = m.el.cloneNode(); el.muted = true; el.playsInline = true; el.preload = 'auto'; el.setAttribute('playsinline', ''); hold.append(el); return Object.assign({}, m, { el }); }
+function cloneScene(sc) { const c = Object.assign({}, sc, { id: ++uid }); if (sc.media && sc.media.type === 'vid') c.media = cloneVid(sc.media); return c; }
+async function splitScene(sc, i) {
+  if (sc.end - sc.start < 1.2) { say('shint', 'ఈ వీడియో ముక్క చాలా చిన్నది – ఇంకా కత్తిరించలేం.'); return; }
+  const TL = await getTL(), seg = TL.segs.find(s => s.sc === sc), spd = sc.spd || 1; let cut = (sc.start + sc.end) / 2;
+  if (seg && playT > seg.t + 0.3 && playT < seg.t + seg.d - 0.3) cut = sc.start + (playT - seg.t) * spd;
+  cut = Math.min(sc.end - 0.5, Math.max(sc.start + 0.5, cut));
+  const b = cloneScene(sc); b.start = cut; sc.end = cut; Object.assign(b, { cap: '', say: '', ec: true, es: true, own: null });
+  scenes.splice(i + 1, 0, b); saveScenes(); renderScenes(); say('shint', `వీడియోని ${cut.toFixed(1)} సె దగ్గర రెండు సీన్లుగా కత్తిరించాం ✓ రెండో దానికి మాటలు కావాలంటే రాయండి.`);
+  const el = b.media.el; if (el.readyState < 1) await new Promise(r => el.addEventListener('loadedmetadata', r, { once: true })); updStill(b);
+}
+{ const w = $('stlw'); let down = null, lp = 0, lift = null;
+  const tAt = e => { const r = $('stl').getBoundingClientRect(); return Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * (curTL ? curTL.total : 0); };
+  w.addEventListener('pointerdown', e => {
+    if (busy) { if (!recNow) stopFlag = true; return; }
+    if (!curTL || !curTL.segs.length) return;
+    down = { x: e.clientX, id: e.pointerId, moved: false, blk: e.target.closest('.tb') };
+    try { w.setPointerCapture(e.pointerId); } catch (er) {}
+    lp = setTimeout(() => { if (down && !down.moved && down.blk) { lift = down.blk; lift.classList.add('lift'); down.from = +lift.dataset.i; down.to = down.from; try { navigator.vibrate && navigator.vibrate(25); } catch (er) {} say('shint', 'ఇప్పుడు అటూ ఇటూ జరిపి వదలండి – సీన్ వరుస మారుతుంది.'); } }, 420);
+    scrubTo(tAt(e));
+  });
+  w.addEventListener('pointermove', e => {
+    if (!down || e.pointerId !== down.id) return;
+    if (Math.abs(e.clientX - down.x) > 7) down.moved = true;
+    if (lift) { lift.style.transform = `translateX(${e.clientX - down.x}px) scale(1.08)`; const over = [...$('stl').children].find(b => { const q = b.getBoundingClientRect(); return b !== lift && e.clientX >= q.left && e.clientX < q.right; }); document.querySelectorAll('#stl .tb').forEach(b => b.classList.toggle('drop', b === over)); if (over) down.to = +over.dataset.i; return; }
+    if (down.moved) { clearTimeout(lp); scrubTo(tAt(e)); }
+  });
+  const up = e => {
+    clearTimeout(lp); if (!down) return;
+    if (lift) { lift.classList.remove('lift'); lift.style.transform = ''; lift = null; const { from, to } = down; down = null; if (to !== from) { const [m] = scenes.splice(from, 1); scenes.splice(to, 0, m); focus = to; saveScenes(); renderScenes(); say('shint', 'సీన్ వరుస మార్చాం ✓'); } else { renderStrip(); say('shint', ''); } return; }
+    if (!down.moved && down.blk) { const i = +down.blk.dataset.i; markCur(i); const card = document.querySelector(`#scenes [data-id="${scenes[i].id}"]`); card && card.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    down = null;
+  };
+  w.addEventListener('pointerup', up); w.addEventListener('pointercancel', () => { clearTimeout(lp); if (lift) { lift.classList.remove('lift'); lift.style.transform = ''; lift = null; renderStrip(); } down = null; });
+}
+$('splay').onclick = () => { if (busy) { if (!recNow) stopFlag = true; return; } run(false, playT); };
+$('sundo').onclick = () => { if (busy) return; clearTimeout(sHT); const cur = sSnap(); if (sLast && cur.sig !== sLast.sig) { SH.push(sLast); sLast = cur; } if (!SH.length) return; SFUT.push(sLast); sRestore(SH.pop()); };
+$('sredo').onclick = () => { if (busy || !SFUT.length) return; SH.push(sLast); sRestore(SFUT.pop()); };
+$('sresx').onclick = () => { $('sres').hidden = true; };
+$('video').addEventListener('focusin', e => { if (e.target.matches('textarea,input:not([type]),input[type=text]')) $('video').classList.add('typing'); });
+$('video').addEventListener('focusout', () => setTimeout(() => { const a = document.activeElement; if (!a || !$('video').contains(a) || !a.matches('textarea,input:not([type]),input[type=text]')) $('video').classList.remove('typing'); }, 50));
+
+renderPlans(); renderControls(); renderScenes(); ready0 = true; sLast = sSnap(); sBtns();
 { const p = PLANS.find(x => x.id === ST.plan); if (p) say('plandesc', `"${p.n}" ప్లాన్: ప్రతి సీన్ లో "ఏం తీయాలి" చూసి ఫోటో / వీడియో జోడించండి.`); }
-window.Studio = { fest: k => { ST.fest = k; save(); usePlan('fest', true); renderPlans(); renderControls(); renderScenes(); }, shown: () => { idleInfo(); cardThumbs(); }, refresh: () => { renderControls(); renderScenes(); }, _test: { scenes: () => scenes, ST, addMany, run, timeline } };
+window.Studio = { fest: k => { ST.fest = k; save(); usePlan('fest', true); renderPlans(); renderControls(); renderScenes(); }, shown: () => requestAnimationFrame(() => setTimeout(() => { if (sDirty) { renderControls(); renderScenes(); } else { idleInfo(); cardThumbs(); } renderStrip(); prepVoices(); }, 0)), refresh: () => { renderControls(); renderScenes(); }, _test: { scenes: () => scenes, ST, addMany, run, timeline, getTL, play: () => playT, scrubTo, drawAt, vcache } };
 })();

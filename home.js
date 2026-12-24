@@ -62,7 +62,7 @@ function render() {
   $('hjobsn').textContent = left ? `${left} పనులు మిగిలాయి` : 'ఈరోజు పనులన్నీ పూర్తి ✓ శభాష్!';
   $('hjobs').innerHTML = J.map(j => `<div class="job${j.done ? ' ok' : ''}"><span class="ji">${svg(j.ic)}</span><div><b>${esc(j.t)}</b><small>${esc(j.s || '')}</small></div>${j.done ? '<span class="tick" aria-label="పూర్తి">✓</span>' : `<button class="b sm pri" data-h="${esc(j.go)}">చేయండి</button>${j.auto === undefined ? `<button class="tickb" data-done="${esc(j.k)}" aria-label="పూర్తయింది">✓</button>` : ''}`}</div>`).join('');
   const A = get('sf-act-v1', {}), s = streak(A);
-  $('hstreak').innerHTML = `<div class="fire"><b>${s}</b><span>${s ? 'రోజులు వరుసగా' : 'ఈరోజే మొదలుపెట్టండి'}</span></div><div class="dots">${[6, 5, 4, 3, 2, 1, 0].map(i => { const dd = new Date(); dd.setDate(dd.getDate() - i); const a = A[iso(dd)] || {}; const on = a.p || a.v; return `<span class="${on ? 'on' : ''}${i === 0 ? ' now' : ''}"><i>${on ? '✓' : ''}</i>${SDAY[dd.getDay()]}</span>`; }).join('')}</div>`;
+  $('hstreak').innerHTML = `<div class="fire"><b>${s}</b><span>${s === 1 ? 'రోజు – రేపు కూడా పెట్టండి!' : s ? 'రోజులు వరుసగా' : 'ఈరోజే మొదలుపెట్టండి'}</span></div><div class="dots">${[6, 5, 4, 3, 2, 1, 0].map(i => { const dd = new Date(); dd.setDate(dd.getDate() - i); const a = A[iso(dd)] || {}; const on = a.p || a.v; return `<span class="${on ? 'on' : ''}${i === 0 ? ' now' : ''}"><i>${on ? '✓' : ''}</i>${SDAY[dd.getDay()]}</span>`; }).join('')}</div>`;
   $('hbadges').innerHTML = BADGES.map(([k, n, f]) => { const ok = f(A); return `<span class="bdg${ok ? ' ok' : ''}"><svg viewBox="0 0 24 24" aria-hidden="true">${IC.fest}</svg>${n}</span>`; }).join('');
   $('htot').textContent = `మొత్తం: ${tot(A, 'p')} పోస్టర్లు · ${tot(A, 'v')} వీడియోలు · ${tot(A, 'o')} ఆర్డర్లు`;
 }
@@ -85,5 +85,6 @@ $('home').addEventListener('click', e => {
   const b = e.target.closest('[data-h]'); if (b) act(b.dataset.h);
 });
 render();
+{ const n = $('hnew'); if (n) { let seen = false; try { seen = localStorage.getItem('sf-new-v3') === '1'; } catch (e) {} n.hidden = seen; $('hnewok').onclick = () => { n.hidden = true; try { localStorage.setItem('sf-new-v3', '1'); } catch (e) {} }; } }
 window.Home = { render, track };
 })();

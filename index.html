@@ -6,14 +6,16 @@
 <title>సూర్య ఫార్మ్&zwnj;స్ ప్రకటనల యాప్</title>
 <meta name="claude:search" content="A Telugu phone app for a small country-egg farm that makes WhatsApp status posters, Instagram posts, and reels or YouTube videos from the farm's own photos and videos, with Telugu male and female voice-over and built-in background music. It also has ready-to-send Telugu WhatsApp order messages, a weekly posting plan and shooting tips. Warm sunrise orange and leaf green with drawn egg baskets, like a simple status-maker or poster-maker app.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23e8730c'/%3E%3Cpath d='M32 10c9 0 16 14 16 26a16 16 0 0 1-32 0c0-12 7-26 16-26z' fill='%23fbe3c4'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;700;900&family=Ramabhadra&display=swap">
+<link rel="stylesheet" href="fonts.css">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#2f6b26">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fffdf8,#15120d);--card:light-dark(#fff3e0,#231d14);--ink:light-dark(#2b1d0f,#f6eee0);--mute:light-dark(#6e5a42,#bba98f);--line:light-dark(#efd9ba,#3d3324);--sun:#e8730c;--sun2:light-dark(#b4500a,#ffa552);--leaf:light-dark(#2f6b26,#8ccc7a);--yolk:#ffc23a;--hf:"Ramabhadra","Noto Sans Telugu",sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
+html{scroll-padding-bottom:96px}
+.upd{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:60;display:flex;align-items:center;justify-content:space-between;gap:10px;background:#2f6b26;color:#fff;border-radius:16px;padding:10px 12px 10px 16px;font-weight:800;box-shadow:0 8px 24px rgba(0,0,0,.25)}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans Telugu",system-ui,sans-serif;overflow-x:clip;padding-bottom:88px}
 button,input,select,textarea{font:inherit;color:inherit}
 h2,h3{font-family:var(--hf);font-weight:400;line-height:1.2;margin:0}
@@ -107,6 +109,13 @@ nav.bot svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;
 .words{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .words button{border:0;border-radius:999px;padding:8px 14px;font-weight:900;min-height:40px;cursor:pointer;color:#fff;background:#c2410c}
 .selbar{background:light-dark(#fff7d6,#3a3112);border-radius:14px;padding:10px;margin-top:10px}
+@media(max-width:899px){.selbar:not([hidden]){position:fixed;left:8px;right:8px;bottom:calc(74px + env(safe-area-inset-bottom));z-index:40;max-height:38vh;overflow:auto;margin:0;padding:8px 10px;border:2px solid var(--yolk);box-shadow:0 -8px 28px rgba(0,0,0,.28);overscroll-behavior:contain;transition:opacity .15s}
+  .selbar:not([hidden]) p.small{font-size:12px;margin:0 0 2px!important}.selbar:not([hidden]) .cols2{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:8px;padding-bottom:4px}.selbar:not([hidden]) .cols2 button{flex:none}
+  .selbar:not([hidden]) .acts{flex-wrap:nowrap;overflow-x:auto;gap:6px}.selbar:not([hidden]) .acts .b{flex:none;min-width:58px;padding:0 10px;min-height:44px}
+  body.pdrag .selbar{opacity:.12;pointer-events:none}}
+.fontrow{display:flex;gap:8px;overflow-x:auto;padding:6px 0 8px}.fontrow button{flex:none;min-height:44px;padding:4px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-size:20px;cursor:pointer}.fontrow button[aria-pressed=true]{border-color:var(--sun);background:light-dark(#fff0dc,#3a2713)}
+.b.ico{display:inline-flex;align-items:center;gap:6px}.b.ico svg{width:20px;height:20px}
+.hist{display:flex;gap:8px;align-items:center;margin-bottom:8px;flex-wrap:wrap}.hist .small{flex:1 1 160px;line-height:1.35}.hist button:disabled{opacity:.4}
 .selbar .acts{margin-top:8px}.selbar .acts .b{flex:1 1 60px;min-height:44px}
 .selbar .cols2{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
 .selbar .cols2 button{width:40px;height:40px;border-radius:50%;border:3px solid var(--line);cursor:pointer}
@@ -139,11 +148,18 @@ nav.bot svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;
 .tile{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-height:120px;border-radius:18px;border:2px solid var(--line);background:var(--bg);padding:14px;cursor:pointer;text-align:start}
 .tile svg{width:38px;height:38px;color:var(--sun2)}.tile b{font-size:18px;line-height:1.3}.tile small{color:var(--mute);font-size:13px}
 .tile:first-child{background:var(--leaf);border-color:var(--leaf);color:light-dark(#fff,#10200c)}.tile:first-child svg,.tile:first-child small{color:inherit;opacity:.95}
+.hnew{border:2px solid var(--yolk)}.hnew ul{margin:6px 0 10px;padding-inline-start:20px;line-height:1.6}.hnew li{margin:4px 0}
 .bdgs{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.bdg{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700;background:var(--bg);border:2px solid var(--line);color:var(--mute)}
 .bdg svg{width:18px;height:18px}.bdg.ok{background:#ffc23a;border-color:#ffc23a;color:#3a2208}
 </style>
 <section id="home" class="view wrap">
   <div class="hello"><h2 id="hhello">శుభోదయం!</h2><p id="hdate"></p></div>
+  <div class="card hnew" id="hnew" hidden><h3>కొత్తగా వచ్చినవి ✨</h3>
+    <ul><li><b>పోస్టర్:</b> ఏ మాటనైనా నొక్కి జరపండి, పెద్దది చేయండి, తిప్పండి, రంగు మార్చండి. 11 తెలుగు ఫాంట్లు. తప్పు అయితే "వెనక్కి".</li>
+    <li><b>వీడియో:</b> కింద టైమ్‌లైన్ – నొక్కి ఏ సెకను అయినా చూడండి, ▶ తో అక్కడి నుంచే ప్లే. సీన్ ని నొక్కి పట్టి జరిపితే వరుస మారుతుంది.</li>
+    <li><b>వీడియో పనిముట్లు:</b> ✂ రెండుగా కత్తిరించు, ⧉ నకలు, స్లో మోషన్ / 2x వేగం, ప్రతి సీన్ కి వేరే రంగు, మాటలకు యానిమేషన్.</li>
+    <li><b>వేగం:</b> యాప్ ఇప్పుడు త్వరగా తెరుచుకుంటుంది, గొంతు తయారయ్యేటప్పుడు ఆగిపోదు, ఇంటర్నెట్ లేకపోయినా పనిచేస్తుంది.</li></ul>
+    <button class="b pri sm" id="hnewok">సరే, చూశాను</button></div>
   <div class="streak" id="hstreak"></div>
   <div class="card jobs"><h3>ఈరోజు చేయాల్సినవి</h3><p class="small" id="hjobsn" style="margin:2px 0 4px"></p><div id="hjobs"></div></div>
   <div class="tiles" id="htiles"></div>
@@ -157,7 +173,9 @@ nav.bot svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;
   <div id="pwarn"></div>
   <div class="pgrid">
     <div class="pv">
+      <div class="hist"><button class="b sm ico" id="pundo" disabled><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg> వెనక్కి</button><button class="b sm ico" id="predo" disabled>ముందుకు <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg></button><span class="small">పోస్టర్ మీద ఏ మాటనైనా నొక్కి జరపండి, పెంచండి, రంగు / ఫాంట్ మార్చండి</span></div>
       <div class="stage"><canvas id="pc" width="1080" height="1920" aria-label="పోస్టర్ ప్రివ్యూ"></canvas><img id="pimg" alt="తయారైన పోస్టర్" hidden></div>
+      <button class="b sm" id="punhide" hidden style="margin-top:8px">దాచిన మాటలు మళ్లీ చూపించు</button>
       <div class="acts">
         <button class="b pri" id="pshare">వాట్సాప్ / షేర్</button>
         <button class="b" id="psave">ఫోన్ లో సేవ్</button>
@@ -202,6 +220,30 @@ nav.bot svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;
 
 <style>
 .sgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.player{display:flex;align-items:center;gap:10px;margin-top:10px}
+.pbtn{flex:none;width:52px;height:52px;border-radius:50%;border:0;background:var(--sun);color:#fff;font-size:22px;font-weight:900;cursor:pointer;box-shadow:0 4px 12px rgba(232,115,12,.35)}.pbtn:disabled{opacity:.45}
+.tlw{position:relative;flex:1;height:60px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.tl{display:flex;gap:3px;height:100%;border-radius:10px;overflow:hidden;background:light-dark(#efe2cc,#1d1810)}
+.tb{position:relative;min-width:22px;background:#3a2a18 center/cover no-repeat;border-radius:6px;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.tb b{position:absolute;left:4px;top:3px;font-size:12px;color:#fff;background:rgba(0,0,0,.55);border-radius:6px;padding:0 5px;line-height:18px}
+.tb small{position:absolute;left:3px;right:3px;bottom:2px;font-size:10px;color:#fff;text-shadow:0 1px 2px #000;white-space:nowrap;overflow:hidden}
+.tb.cur{box-shadow:inset 0 0 0 3px var(--yolk)}.tb.lift{z-index:3;box-shadow:0 8px 20px rgba(0,0,0,.4),inset 0 0 0 3px #fff;opacity:.92}.tb.drop{box-shadow:inset 4px 0 0 #fff}
+.ph{position:absolute;top:-5px;bottom:-5px;left:0;width:3px;margin-left:-1px;background:#fff;border-radius:2px;box-shadow:0 0 0 1px #2b1d0f,0 0 6px rgba(0,0,0,.4);pointer-events:none}
+.ph::before{content:"";position:absolute;top:-6px;left:-5px;width:13px;height:13px;border-radius:50%;background:var(--sun);border:2px solid #fff}
+.ptime{flex:none;font-size:13px;font-weight:700;color:var(--mute);min-width:74px;text-align:end}
+.pacts{margin-top:8px;flex-wrap:nowrap}.pacts .b{flex:1 1 auto}.pacts #sundo,.pacts #sredo{flex:0 0 50px;min-width:0;padding:0;display:grid;place-items:center}.pacts #sundo:disabled,.pacts #sredo:disabled{opacity:.35}
+.schead{flex-wrap:wrap}.scb{flex-wrap:wrap;justify-content:flex-end}
+.sc.cur{border-color:var(--sun);box-shadow:0 0 0 2px light-dark(#ffd9a8,#5a3a12)}
+.chipz .sw{display:inline-block;width:16px;height:16px;border-radius:50%;margin-inline-end:6px;vertical-align:-3px;border:1px solid rgba(0,0,0,.25)}
+@media(max-width:899px){
+  .sgrid>.pv{order:-1;position:sticky;top:0;z-index:6;background:var(--bg);margin:0 -16px;padding:6px 16px 6px;box-shadow:0 6px 12px -10px rgba(0,0,0,.4)}
+  .sgrid>.pv .stage{padding:0;background:none}.sgrid>.pv .stage canvas{max-height:27vh}.sgrid>.pv #sinfo{display:none}
+  html:has(#video:not([hidden]):not(.typing)){scroll-padding-top:calc(27vh + 190px)}
+  .sgrid>.pv>.small{display:none}
+  #video.typing .sgrid>.pv{position:static;box-shadow:none}
+  #sres:not([hidden]){position:fixed;inset:0;z-index:80;margin:0!important;border-radius:0;overflow:auto;padding:16px 16px 120px}
+}
+@media(min-width:900px){#sresx{display:none}}
 @media(min-width:900px){.sgrid{grid-template-columns:minmax(0,6fr) minmax(0,5fr);align-items:start}.sgrid .pv{position:sticky;top:12px}}
 .step h3{display:flex;align-items:center;gap:10px;font-size:22px;margin-bottom:10px}
 .step h3 i{font:700 15px/1 "Noto Sans Telugu",sans-serif;font-style:normal;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--sun);color:#fff;flex:none}
@@ -278,6 +320,10 @@ nav.bot svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;
         <p class="sub2">రంగు</p><div class="chipz" id="slook"></div>
         <p class="sub2">సీన్ మారేటప్పుడు</p><div class="chipz" id="strans"></div>
         <p class="sub2">తెర మీద మాటలు</p><div class="chipz" id="stext"></div>
+        <p class="sub2">మాటల ఫాంట్</p><div class="fontrow scroll" id="stfont"></div>
+        <p class="sub2">మాటల రంగు</p><div class="chipz" id="stcol"></div>
+        <p class="sub2">మాటలు ఎలా రావాలి? (యానిమేషన్)</p><div class="chipz" id="stanim"></div>
+        <p class="sub2">పెద్ద మాట ఎక్కడ?</p><div class="chipz" id="stpos"></div>
         <label class="chk"><input type="checkbox" id="swm"> పైన ఫార్మ్ పేరు + ఫోన్ నంబర్</label>
         <label class="chk"><input type="checkbox" id="sorig"> వీడియోల అసలు శబ్దం (కోళ్ల అరుపులు వంటివి)</label>
         <label class="chk"><input type="checkbox" id="shd"> HD 1080p (బాగుంటుంది, కానీ ఫైల్ పెద్దది, నెమ్మది)</label>
@@ -285,11 +331,12 @@ nav.bot svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;
     </div>
     <div class="pv">
       <div class="stage"><canvas id="scv" width="720" height="1280" aria-label="వీడియో ప్రివ్యూ"></canvas></div>
+      <div class="player"><button class="pbtn" id="splay" aria-label="ప్లే">▶</button><div class="tlw" id="stlw" aria-label="టైమ్‌లైన్: నొక్కి / లాగి చూడండి, సీన్ ని నొక్కి పట్టి జరిపితే వరుస మారుతుంది"><div class="tl" id="stl"></div><div class="ph" id="sph"></div></div><span class="ptime" id="stime">0:00 / 0:00</span></div>
+      <div class="acts pacts"><button class="b sm" id="sundo" disabled aria-label="వెనక్కి"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button><button class="b sm" id="sredo" disabled aria-label="ముందుకు"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg></button><button class="b" id="sprev" hidden>▶ ప్రివ్యూ</button><button class="b pri" id="smake">వీడియో తయారు చేయండి</button><button class="b" id="sstop" hidden>■ ఆపు</button></div>
       <p class="sinfo" id="sinfo"></p>
-      <div class="acts"><button class="b" id="sprev">▶ ప్రివ్యూ</button><button class="b pri" id="smake">వీడియో తయారు చేయండి</button><button class="b" id="sstop" hidden>■ ఆపు</button></div>
       <progress id="sprog" max="1" value="0" hidden></progress>
       <p class="hint" id="shint" role="status"></p>
-      <div class="card" id="sres" hidden style="margin-top:14px"><h3>మీ వీడియో సిద్ధం</h3>
+      <div class="card" id="sres" hidden style="margin-top:14px"><div style="display:flex;align-items:center;gap:8px"><h3 style="flex:1">మీ వీడియో సిద్ధం</h3><button class="b sm" id="sresx">✕ మూసేయి</button></div>
         <div class="stage" style="margin-top:10px"><video id="sout" controls playsinline></video></div>
         <div class="acts"><button class="b pri" id="sshare">వాట్సాప్ / షేర్</button><button class="b" id="ssave">ఫోన్ లో సేవ్</button></div>
         <div class="yt"><p class="sub2">YouTube / Instagram కోసం</p>
@@ -500,7 +547,7 @@ nav.bot svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;
   <div><div class="acts"><button class="b" id="telerec">● రికార్డ్</button><button class="b" id="telestop" hidden>■ ఆపు</button><button class="b" id="teleclose">రద్దు</button></div>
   <div id="telemic"><label for="telefile" style="color:#d8c9b0">లేదా ఫోన్ రికార్డర్ లో రికార్డ్ చేసిన ఆడియో ఫైల్ ఎంచుకోండి</label><input type="file" id="telefile" accept="audio/*"></div></div>
 </div>
-<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script src="qrcode.js"></script>
 <script src="logo.js"></script>
 <script>
 {
@@ -588,6 +635,11 @@ const TPL={
 
 /* ---------- drawing ---------- */
 const FH='"Ramabhadra","Noto Sans Telugu",sans-serif',FB='"Noto Sans Telugu",sans-serif';
+const FONTS=[['Ramabhadra',400,'రామభద్ర'],['Noto Sans Telugu',900,'నోటో'],['Baloo Tammudu 2',800,'బాలూ'],['Hind Guntur',700,'హింద్'],['Noto Serif Telugu',900,'సెరిఫ్'],['Lakki Reddy',400,'లక్కిరెడ్డి'],['Timmana',400,'తిమ్మన'],['Ponnala',400,'పొన్నాల'],['Sree Krushnadevaraya',400,'రాయల'],['Gidugu',400,'గిడుగు'],['Mandali',400,'మండలి']];
+const famCss=f=>`"${f}","Noto Sans Telugu",sans-serif`,fontW=f=>(FONTS.find(a=>a[0]===f)||[0,400])[1];
+const needFont=f=>{const q=`${fontW(f)} 40px "${f}"`;try{return document.fonts.check(q,'తెలుగు')?null:document.fonts.load(q,'తెలుగు')}catch(e){return null}};
+const TCOL=['#ffffff','#fff3c4','#ffc23a','#e8730c','#c2410c','#d6336c','#2f6b26','#1c5d99','#4a2a0c','#111111'];
+const lum=c=>{const n=parseInt(String(c).slice(1),16);return(0.299*(n>>16)+0.587*(n>>8&255)+0.114*(n&255))/255};
 const C={orange:'#e8730c',deep:'#c2410c',green:'#2f6b26',yolk:'#ffc23a',brown:'#4a2a0c'};
 const TONES=['#e9c79c','#dcb284','#f0d5ae','#d9a877','#e4bd90'];
 const THEMES={
@@ -619,19 +671,19 @@ function rr(x,a,b,w,h,r){x.beginPath();x.roundRect(a,b,w,h,r)}
 
 function mEl(x,e,S){
   const st=ST[e.r];
-  if(st){const f=fit(x,e.t,st.fam,st.w,S[e.r],S.cw,st.ml);e.L=f.L;e.s=f.s;return f.L.length*f.s*st.lh}
-  if(e.r==='chip'||e.r==='chip2'||e.r==='tag'){const f=fit(x,e.t,FB,900,S[e.r],S.cw-S[e.r]*1.4,2);e.L=f.L;e.s=f.s;return f.L.length*f.s*1.32+f.s*.85}
+  if(st){const f=fit(x,e.t,e.fam||st.fam,e.fw||st.w,S[e.r],S.cw,st.ml);e.L=f.L;e.s=f.s;return f.L.length*f.s*st.lh}
+  if(e.r==='chip'||e.r==='chip2'||e.r==='tag'){const f=fit(x,e.t,e.fam||FB,e.fw||900,S[e.r],S.cw-S[e.r]*1.4,2);e.L=f.L;e.s=f.s;return f.L.length*f.s*1.32+f.s*.85}
   if(e.r==='badge'){e.d=Math.min(S.badge,S.cw);return e.d}
   if(e.r==='rows')return e.rows.length*S.row*2+S.row*.8;
   return 0}
 function dEl(x,e,S,W,y,p){
   const cx=W/2,st=ST[e.r];
-  if(st){lines(x,e.L,e.s,st.fam,st.w,cx,y,st.lh,p?st.c[1]:TH[e.r],p?null:(e.r==='h1'?(TH.h1k||'#ffffff'):null),p);return}
+  if(st){const col=e.col||(p?st.c[1]:TH[e.r]),k=p?null:e.col?(e.r==='h1'?(lum(e.col)>.6?'#2b1d0f':'#ffffff'):null):(e.r==='h1'?(TH.h1k||'#ffffff'):null);lines(x,e.L,e.s,e.fam||st.fam,e.fw||st.w,cx,y,st.lh,col,k,p);return}
   if(e.r==='chip'||e.r==='chip2'||e.r==='tag'){
-    font(x,900,e.s,FB);const tw=Math.max(...e.L.map(l=>x.measureText(l).width)),pw=tw+e.s*1.4;
-    const bg={chip:TH.chip,chip2:TH.chip2,tag:TH.tag}[e.r],fg={chip:TH.chipt,chip2:TH.chip2t,tag:'#ffffff'}[e.r];
+    font(x,e.fw||900,e.s,e.fam||FB);const tw=Math.max(...e.L.map(l=>x.measureText(l).width)),pw=tw+e.s*1.4;
+    const bg=e.col||{chip:TH.chip,chip2:TH.chip2,tag:TH.tag}[e.r],fg=e.col?(lum(e.col)>.6?'#2b1d0f':'#ffffff'):{chip:TH.chipt,chip2:TH.chip2t,tag:'#ffffff'}[e.r];
     x.save();x.shadowColor='rgba(0,0,0,.25)';x.shadowBlur=18;x.shadowOffsetY=4;rr(x,cx-pw/2,y,pw,e.h,Math.min(e.h/2,e.s*.9));x.fillStyle=bg;x.fill();x.restore();
-    lines(x,e.L,e.s,FB,900,cx,y+e.s*.425,1.32,fg,null,0);return}
+    lines(x,e.L,e.s,e.fam||FB,e.fw||900,cx,y+e.s*.425,1.32,fg,null,0);return}
   if(e.r==='badge'){const r=e.d/2,cy=y+r;burst(x,cx,cy,r);const f=fit(x,e.t,FB,900,Math.round(e.d*.12),e.d*.62,3);const h=f.L.length*f.s*1.3;lines(x,f.L,f.s,FB,900,cx,cy-h/2,1.3,'#ffffff',null,0);return}
   if(e.r==='rows'){const w=S.cw,a=cx-w/2,rh=S.row*2;x.save();x.shadowColor='rgba(0,0,0,.2)';x.shadowBlur=20;rr(x,a,y,w,e.h,28);x.fillStyle='rgba(255,252,245,.95)';x.fill();x.restore();
     e.rows.forEach(([l,v],i)=>{const yy=y+S.row*.4+i*rh+rh/2;x.textBaseline='middle';font(x,700,S.row,FB);x.textAlign='left';x.fillStyle=C.brown;x.fillText(l,a+34,yy);font(x,900,Math.round(S.row*1.2),FB);x.textAlign='right';x.fillStyle=C.deep;x.fillText(v,a+w-34,yy);
@@ -754,28 +806,35 @@ function footer(x,W,H,S,p,withQR){
 function cover(x,img,W,H,z,px,py){const s=Math.max(W/img.width,H/img.height)*(z||1),dw=img.width*s,dh=img.height*s;x.drawImage(img,(W-dw)/2+(px||0)*(dw-W)/2,(H-dh)/2+(py||0)*(dh-H)/2,dw,dh)}
 function shade(x,W,H,topH,bot){let g=x.createLinearGradient(0,0,0,topH);g.addColorStop(0,'rgba(0,0,0,.6)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,W,topH);g=x.createLinearGradient(0,bot,0,H);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(.3,'rgba(0,0,0,.5)');g.addColorStop(1,'rgba(0,0,0,.82)');x.fillStyle=g;x.fillRect(0,bot,W,H-bot)}
 
+let PO={};
+function boxW(x,e,S){const st=ST[e.r];if(st){font(x,e.fw||st.w,e.s,e.fam||st.fam);return Math.max(...e.L.map(l=>x.measureText(l).width))+e.s*.3}
+  if(e.r==='chip'||e.r==='chip2'||e.r==='tag'){font(x,e.fw||900,e.s,e.fam||FB);return Math.max(...e.L.map(l=>x.measureText(l).width))+e.s*1.4}
+  return e.r==='badge'?e.d:S.cw}
 function poster(x,W,H,t,v,img,withQR,noFoot){
   TH=THEMES[P.theme]||THEMES.sunrise;
-  const S=sizes(W,H),p=img?1:0;
-  const els=t.els(v).filter(e=>e&&(e.rows||e.r==='badge'?String(e.t??'x').trim():String(e.t||'').trim()));
+  const S=sizes(W,H),p=img?1:0,AD=PO.adj||{},O=PO.only;
+  const raw=t.els(v).filter(e=>e&&(e.rows||e.r==='badge'?String(e.t??'x').trim():String(e.t||'').trim())),cnt={};
+  raw.forEach(e=>{cnt[e.r]=(cnt[e.r]||0)+1;e.k=e.r+(cnt[e.r]>1?cnt[e.r]:'');const a=AD[e.k];if(a){if(a.font){e.fam=famCss(a.font);e.fw=fontW(a.font)}if(a.col)e.col=a.col}});
+  const els=raw.filter(e=>!(AD[e.k]&&AD[e.k].hide));
   x.clearRect(0,0,W,H);
   const bTop=S.m+(t.top||0),bBot=bTop+S.brand*1.24+S.pill*1.75,fTop=noFoot?H-S.m:H-S.m-S.foot;
   let ch=0;const meas=()=>{ch=0;els.forEach((e,i)=>{e.h=mEl(x,e,S);ch+=e.h+(i?S.gap:0)})};meas();
   const avail=fTop-S.gap-(bBot+S.gap*1.4),bd=els.find(e=>e.r==='badge');if(bd&&ch>avail){S.badge=Math.max(240,bd.d-(ch-avail));meas()}
   let y0,art=null;
-  if(p){cover(x,img,W,H);y0=Math.max(bBot+S.gap*2,fTop-S.gap*1.6-ch);shade(x,W,H,bBot+120,Math.max(bBot,y0-260))}
+  if(p){if(!O)cover(x,img,W,H);y0=Math.max(bBot+S.gap*2,fTop-S.gap*1.6-ch);if(!O)shade(x,W,H,bBot+120,Math.max(bBot,y0-260))}
   else{
     const top=bBot+S.gap*1.4,A=ARTS[t.art],ah=fTop-S.gap*.6-(top+ch+S.gap),aw=A?Math.min(W*A.mx,ah/A.r):0;let hy;
     if(A&&aw>=W*.34){art={w:aw,bot:fTop-S.gap*.6,top:fTop-S.gap*.6-aw*A.r};y0=top+Math.max(0,art.top-S.gap-top-ch)*.38;hy=Math.max(art.top+aw*A.r*.42,y0+ch+S.gap+W*.075)}
     else{y0=top+Math.max(0,fTop-S.gap-top-ch)*.32;hy=Math.max(y0+ch+S.gap*2+W*.075,H*.6)}
-    hy=Math.min(hy,fTop-30);scene(x,W,H,hy);
-    if(y0+ch>hy-W*.07){x.save();rr(x,W/2-S.cw/2-24,y0-20,S.cw+48,ch+40,30);x.fillStyle=TH.panel;x.fill();x.restore()}
+    hy=Math.min(hy,fTop-30);if(!O)scene(x,W,H,hy);
+    if(!O&&y0+ch>hy-W*.07){x.save();rr(x,W/2-S.cw/2-24,y0-20,S.cw+48,ch+40,30);x.fillStyle=TH.panel;x.fill();x.restore()}
   }
-  if(t.top)thoranam(x,W);
-  brand(x,W,S,p,bTop);
-  let y=y0;els.forEach(e=>{dEl(x,e,S,W,y,p);y+=e.h+S.gap});
-  if(art)ARTS[t.art].f(x,W/2,art.bot,art.w,v);
-  if(!noFoot)footer(x,W,H,S,p,withQR);
+  if(!O){if(t.top)thoranam(x,W);brand(x,W,S,p,bTop)}
+  let y=y0;const B=els.map(e=>{const b={k:e.k,r:e.r,t:e.t,cx:W/2,cy:y+e.h/2,w:boxW(x,e,S),h:e.h,y,e};y+=e.h+S.gap;return b});
+  const mv=b=>{const a=AD[b.k];return!!(a&&(a.dx||a.dy))};
+  [...B.filter(b=>!mv(b)),...B.filter(mv)].forEach(b=>{const e=b.e,a=AD[e.k]||{};if(PO.rec)PO.rec.push(b);
+    if(PO.skip!==e.k&&(!O||O===e.k)){x.save();if(!O&&(a.dx||a.dy||(a.s&&a.s!==1)||a.r)){x.translate(b.cx+(a.dx||0),b.cy+(a.dy||0));x.rotate(a.r||0);x.scale(a.s||1,a.s||1);x.translate(-b.cx,-b.cy)}dEl(x,e,S,W,b.y,p);x.restore()}});
+  if(!O){if(art)ARTS[t.art].f(x,W/2,art.bot,art.w,v);if(!noFoot)footer(x,W,H,S,p,withQR)}
 }
 
 /* ---------- photos ---------- */
@@ -791,7 +850,11 @@ async function addFiles(list,from){
 
 /* ---------- poster UI ---------- */
 const P=Object.assign({tpl:'fresh',fmt:'story',qr:false,v:{},theme:'sunrise',st:{}},LS.get('sf-poster-v1',{}));if(!P.st)P.st={};if(!THEMES[P.theme])P.theme='sunrise';if(!TPL[P.tpl])P.tpl='fresh';
-const saveP=()=>LS.set('sf-poster-v1',P);
+const HIST=[],FUT=[];let hT=0,hLock=false,hLast='';
+const saveP=()=>{LS.set('sf-poster-v1',P);hRec()};
+function snapP(){return JSON.stringify({tpl:P.tpl,fmt:P.fmt,theme:P.theme,qr:!!P.qr,v:P.v[P.tpl]||{},st:(P.st[P.tpl]||[]).map(({_b,...q})=>q),ad:(P.ad||{})[P.tpl]||{},col:P.col||[]})}
+function hBtns(){const u=document.getElementById('pundo'),r=document.getElementById('predo');if(u)u.disabled=!HIST.length;if(r)r.disabled=!FUT.length}
+function hRec(){if(hLock)return;clearTimeout(hT);hT=setTimeout(()=>{const s=snapP();if(s===hLast)return;if(hLast){HIST.push(hLast);if(HIST.length>40)HIST.shift();FUT.length=0}hLast=s;hBtns()},300)}
 let pPhoto=null;
 function vals(k){const o={};TPL[k].f.forEach(([id,,d,type])=>{const s=P.v[k]&&P.v[k][id];o[id]=s!=null?s:(type==='fest'?defFest():d)});return o}
 function buildTpls(){$('tpls').innerHTML=Object.entries(TPL).map(([k,t])=>`<button class="tp${k===P.tpl?' on':''}" data-k="${k}" aria-pressed="${k===P.tpl}"><b>${t.n}</b><small>${t.e}</small></button>`).join('')}
@@ -804,8 +867,21 @@ function renderLib(){const col=P.tpl==='collage',C=(P.col||[]);$('plib').innerHT
 function warn(){const none=!D.tray&&!D.dozen&&!D.egg&&(P.tpl==='fresh'||P.tpl==='price');$('pwarn').innerHTML=none?`<div class="warn">ధర ఇంకా నింపలేదు, అందుకే పోస్టర్ లో "ధర కోసం కాల్ చేయండి" వస్తుంది. <button data-go="details">ధర నింపండి</button></div>`:''}
 let tmr;const sched=()=>{clearTimeout(tmr);tmr=setTimeout(draw,120)};
 const baseCv=document.createElement('canvas');
-function draw(){const W=1080,H=P.fmt==='square'?1080:1920;baseCv.width=W;baseCv.height=H;const ph=P.tpl==='collage'?null:photos.find(p=>p.id===pPhoto);poster(baseCv.getContext('2d'),W,H,TPL[P.tpl],vals(P.tpl),ph&&ph.cv,P.qr);compose();$('pimg').hidden=true;$('pc').hidden=false;$('phint').textContent='';warn()}
-function compose(){const c=$('pc');if(c.width!==baseCv.width||c.height!==baseCv.height){c.width=baseCv.width;c.height=baseCv.height}const x=c.getContext('2d');x.drawImage(baseCv,0,0);drawStickers(x,c.width,c.height,stk(),selId);c.style.touchAction=stk().length?'none':'pan-y'}
+let pDirty=true;const later=f=>requestAnimationFrame(()=>setTimeout(f,0));
+const liftCv=document.createElement('canvas');let tSel=null,boxes=[],fWait=0;
+const adj=()=>{P.ad=P.ad||{};return P.ad[P.tpl]||(P.ad[P.tpl]={})};
+function draw(){if($('poster').hidden){pDirty=true;return}pDirty=false;const W=1080,H=P.fmt==='square'?1080:1920;baseCv.width=W;baseCv.height=H;const ph=P.tpl==='collage'?null:photos.find(p=>p.id===pPhoto);
+  const AD=adj(),fl=Object.values(AD).map(a=>a&&a.font&&needFont(a.font)).filter(Boolean);if(fl.length&&!fWait){fWait=1;Promise.all(fl).then(()=>{fWait=0;draw()})}
+  const args=[W,H,TPL[P.tpl],vals(P.tpl),ph&&ph.cv,P.qr];
+  try{PO={adj:AD,rec:[],skip:tSel};poster(baseCv.getContext('2d'),...args);boxes=PO.rec;
+    if(tSel&&!boxes.some(b=>b.k===tSel)){tSel=null;PO={adj:AD};poster(baseCv.getContext('2d'),...args);renderSel()}
+    if(tSel){liftCv.width=W;liftCv.height=H;PO={adj:AD,only:tSel};poster(liftCv.getContext('2d'),...args)}}finally{PO={}}
+  compose();$('punhide').hidden=!Object.values(AD).some(a=>a&&a.hide);$('pimg').hidden=true;$('pc').hidden=false;$('phint').textContent='';warn()}
+function compose(){const c=$('pc');if(c.width!==baseCv.width||c.height!==baseCv.height){c.width=baseCv.width;c.height=baseCv.height}const x=c.getContext('2d');x.drawImage(baseCv,0,0);
+  const b=tSel&&boxes.find(q=>q.k===tSel);if(b){const a=adj()[tSel]||{},s=a.s||1;x.save();x.translate(b.cx+(a.dx||0),b.cy+(a.dy||0));x.rotate(a.r||0);x.save();x.scale(s,s);x.translate(-b.cx,-b.cy);x.drawImage(liftCv,0,0);x.restore();
+    const w=b.w*s+28,h=b.h*s+28;x.setLineDash([14,9]);x.lineWidth=5;x.strokeStyle='#ffc23a';x.strokeRect(-w/2,-h/2,w,h);x.setLineDash([]);x.lineWidth=2;x.strokeStyle='#2b1d0f';x.strokeRect(-w/2-2,-h/2-2,w+4,h+4);
+    x.beginPath();x.arc(w/2,h/2,30,0,7);x.fillStyle='#ffc23a';x.fill();x.lineWidth=4;x.stroke();x.strokeStyle='#2b1d0f';x.lineWidth=5;x.beginPath();x.moveTo(w/2-11,h/2+11);x.lineTo(w/2+11,h/2-11);x.moveTo(w/2+11,h/2-11);x.lineTo(w/2+1,h/2-11);x.moveTo(w/2+11,h/2-11);x.lineTo(w/2+11,h/2-1);x.stroke();x.restore()}
+  drawStickers(x,c.width,c.height,stk(),selId);c.style.touchAction=(selId!=null||tSel)?'none':'pan-y'}
 /* stickers */
 const EMO=['🥚','🐔','🐓','🐣','🌾','🌿','☀️','🌻','🌸','❤️','⭐','✨','🎉','🙏','👍','💯','✅','🚚','🥛','🐄','🏡','🎁','🪔','🔥'];
 const WORDS=['తాజా!','100% సహజం','కొత్త!','ఆఫర్','ఇంటికే డెలివరీ','నాటు కోడి','ఈరోజే!','పరిమితం'];
@@ -821,19 +897,36 @@ function drawStickers(x,W,H,list,sel){
     const cx=s.x*W,cy=s.y*H,u=W/1080*s.s;let w,h;x.save();x.translate(cx,cy);x.rotate(s.r||0);
     if(s.k==='e'){const z=150*u;x.font=`${z}px ${EF}`;x.textAlign='center';x.textBaseline='middle';x.fillText(s.v,0,z*.06);w=h=z*1.2}
     else if(s.k==='w'){const z=46*u,[bg,fg]=WB[s.c%WB.length];font(x,900,z,FB);w=x.measureText(s.v).width+z*1.5;h=z*1.95;x.shadowColor='rgba(0,0,0,.3)';x.shadowBlur=14;rr(x,-w/2,-h/2,w,h,h/2);x.fillStyle=bg;x.fill();x.shadowColor='transparent';x.lineWidth=5*u;x.strokeStyle=bg==='#ffffff'?fg:'#ffffff';x.stroke();x.fillStyle=fg;x.textAlign='center';x.textBaseline='middle';x.fillText(s.v,0,z*.04)}
-    else{const z=84*u,L=String(s.v||' ').split('\n');font(x,400,z,FH);w=Math.max(...L.map(l=>x.measureText(l).width))+z*.5;h=L.length*z*1.25;lines(x,L,z,FH,400,0,-h/2,1.25,SCOL[s.c%SCOL.length],s.c===0?'#2b1d0f':'#ffffff',0)}
+    else{const z=84*u,L=String(s.v||' ').split('\n'),fam=s.f?famCss(s.f):FH,fw=s.f?fontW(s.f):400;font(x,fw,z,fam);w=Math.max(...L.map(l=>x.measureText(l).width))+z*.5;h=L.length*z*1.25;lines(x,L,z,fam,fw,0,-h/2,1.25,SCOL[s.c%SCOL.length],s.c===0?'#2b1d0f':'#ffffff',0)}
     const R=Math.max(w,h)/2;s._b=[cx-w/2,cy-h/2,cx+w/2,cy+h/2,R];
     if(sel===s.id){x.setLineDash([14,9]);x.lineWidth=5;x.strokeStyle='#ffc23a';x.strokeRect(-w/2-12,-h/2-12,w+24,h+24);x.setLineDash([]);x.strokeStyle='#2b1d0f';x.lineWidth=2;x.strokeRect(-w/2-14,-h/2-14,w+28,h+28)}
     x.restore();
   }
 }
-function addSticker(k,v,c){const s={id:++sidN,k,v,x:.5+(Math.random()-.5)*.3,y:.42+(Math.random()-.5)*.25,s:1,c:c||0,r:0};stk().push(s);selId=s.id;saveSt();compose();renderSel();if(k==='t')setTimeout(()=>{const i=$('seltext');i&&(i.focus(),i.select())},60)}
-function renderSel(){const s=stk().find(q=>q.id===selId),b=$('selbar');if(!s){b.hidden=true;b.innerHTML='';return}
+function addSticker(k,v,c){const s={id:++sidN,k,v,x:.5+(Math.random()-.5)*.3,y:.42+(Math.random()-.5)*.25,s:1,c:c||0,r:0};stk().push(s);const was=tSel;tSel=null;selId=k==='t'?s.id:null;saveSt();if(was)draw();else compose();renderSel();if(k!=='t')$('phint').textContent='స్టిక్కర్ పెట్టాం ✓ పోస్టర్ మీద దాన్ని నొక్కి జరపండి, రెండు వేళ్లతో పెద్దది చేయండి.';if(k==='t')setTimeout(()=>{const i=$('seltext');i&&(i.focus(),i.select())},60)}
+const fontRow=(cur,attr)=>`<div class="fontrow scroll">${FONTS.map(([f,w,n])=>`<button ${attr}="${esc(f)}" aria-pressed="${f===cur}" style="font-family:${esc(famCss(f))};font-weight:${w}">${n}</button>`).join('')}</div>`;
+function renderSel(){const s=stk().find(q=>q.id===selId),b=$('selbar');
+  if(!s&&tSel){const a=adj()[tSel]||{};b.hidden=false;
+    b.innerHTML=`<b>ఎంచుకున్న మాట</b><p class="small" style="margin:2px 0 6px">వేలితో లాగి జరపండి · రెండు వేళ్లతో పెద్దది / తిప్పండి · మూలలో పసుపు బటన్ లాగితే సైజు</p>
+    ${fontRow(a.font||'',"data-tf")}
+    <div class="cols2">${TCOL.map(c=>`<button data-tc="${c}" aria-label="రంగు ${c}" aria-pressed="${a.col===c}" style="background:${c}"></button>`).join('')}<button data-tc="" class="b sm" style="width:auto">మొదటి రంగు</button></div>
+    <div class="acts"><button class="b" data-ta="small">− చిన్న</button><button class="b" data-ta="big">+ పెద్ద</button><button class="b" data-ta="rotl" aria-label="ఎడమకు తిప్పు">↺</button><button class="b" data-ta="rotr" aria-label="కుడికి తిప్పు">↻</button><button class="b" data-ta="edit">మాట మార్చు</button><button class="b" data-ta="hide">దాచు</button><button class="b" data-ta="reset">మొదటిలా</button><button class="b pri" data-ta="ok">సరే</button></div>`;return}
+  if(!s){b.hidden=true;b.innerHTML='';return}
   b.hidden=false;
-  b.innerHTML=`<b>ఎంచుకున్న స్టిక్కర్</b>${s.k==='t'?`<label for="seltext" style="margin-top:8px">మాట</label><input id="seltext" value="${esc(s.v)}">`:''}
+  b.innerHTML=`<b>ఎంచుకున్న స్టిక్కర్</b>${s.k==='t'?`<label for="seltext" style="margin-top:8px">మాట</label><input id="seltext" value="${esc(s.v)}">${fontRow(s.f||'Ramabhadra','data-sf')}`:''}
   ${s.k!=='e'?`<div class="cols2">${(s.k==='w'?WB.map(w=>w[0]):SCOL).map((c,i)=>`<button data-col="${i}" aria-label="రంగు ${i+1}" aria-pressed="${i===s.c}" style="background:${c}"></button>`).join('')}</div>`:''}
   <div class="acts"><button class="b" data-sa="small" aria-label="చిన్నది">− చిన్న</button><button class="b" data-sa="big" aria-label="పెద్దది">+ పెద్ద</button><button class="b" data-sa="rot" aria-label="తిప్పు">తిప్పు</button><button class="b" data-sa="del">తీసేయి</button><button class="b" data-sa="ok">సరే</button></div>`}
-$('selbar').addEventListener('click',e=>{const s=stk().find(q=>q.id===selId);if(!s)return;const b=e.target.closest('button');if(!b)return;
+$('selbar').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(tSel&&selId==null){const A=adj(),a=A[tSel]||(A[tSel]={});
+    if(b.dataset.tf!=null){a.font=b.dataset.tf;saveP();const w=needFont(a.font);w?w.then(draw):draw();renderSel();return}
+    if(b.dataset.tc!=null){if(b.dataset.tc)a.col=b.dataset.tc;else delete a.col;saveP();draw();renderSel();return}
+    const t=b.dataset.ta;
+    if(t==='small')a.s=Math.max(.35,(a.s||1)/1.12);if(t==='big')a.s=Math.min(3,(a.s||1)*1.12);if(t==='rotl')a.r=(a.r||0)-Math.PI/36;if(t==='rotr')a.r=(a.r||0)+Math.PI/36;
+    if(t==='edit'){const bx=boxes.find(q=>q.k===tSel),inp=[...document.querySelectorAll('#pfields [data-f]')].find(i=>bx&&String(i.value).trim()===String(bx.t).trim())||document.querySelector('#pfields [data-f]');if(inp){inp.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>inp.focus(),300)}return}
+    if(t==='hide'){a.hide=1;tSel=null}if(t==='reset'){delete A[tSel];}if(t==='ok')tSel=null;
+    saveP();if(t==='small'||t==='big'||t==='rotl'||t==='rotr')compose();else draw();renderSel();return}
+  const s=stk().find(q=>q.id===selId);if(!s)return;
+  if(b.dataset.sf!=null){s.f=b.dataset.sf;saveSt();const w=needFont(s.f);w?w.then(compose):compose();renderSel();return}
   if(b.dataset.col!=null){s.c=+b.dataset.col;saveSt();compose();renderSel();return}
   const a=b.dataset.sa;if(a==='small')s.s=Math.max(.3,s.s/1.2);if(a==='big')s.s=Math.min(4,s.s*1.2);if(a==='rot')s.r=((s.r||0)+Math.PI/12)%(Math.PI*2);
   if(a==='del'){P.st[P.tpl]=stk().filter(q=>q!==s);selId=null}if(a==='ok')selId=null;saveSt();compose();renderSel()});
@@ -845,16 +938,27 @@ $('pwords').onclick=e=>{const b=e.target.closest('[data-w]');if(b){const i=+b.da
 $('ptextst').onclick=()=>addSticker('t','మీ మాట',2);
 {const pts=new Map();let drag=null;const cv=$('pc');
   const pos=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height]};
+  const local=(b,a,p)=>{const s=a.s||1,dx=p[0]-b.cx-(a.dx||0),dy=p[1]-b.cy-(a.dy||0),c=Math.cos(-(a.r||0)),n=Math.sin(-(a.r||0));return[(dx*c-dy*n)/s,(dx*n+dy*c)/s]};
+  const hitText=p=>{const cur=tSel&&boxes.find(b=>b.k===tSel);if(cur){const q=local(cur,adj()[cur.k]||{},p);if(Math.abs(q[0])<=cur.w/2+22&&Math.abs(q[1])<=cur.h/2+22)return cur}for(let i=boxes.length-1;i>=0;i--){const b=boxes[i],a=adj()[b.k]||{},q=local(b,a,p);if(Math.abs(q[0])<=b.w/2+22&&Math.abs(q[1])<=b.h/2+22)return b}return null};
+  const ang=(a,b)=>Math.atan2(b[1]-a[1],b[0]-a[0]);
   cv.addEventListener('pointerdown',e=>{const p=pos(e);pts.set(e.pointerId,p);
-    if(drag&&pts.size===2){const [a,b]=[...pts.values()];drag.d0=Math.hypot(a[0]-b[0],a[1]-b[1]);drag.s0=drag.s.s;return}
+    if(drag&&pts.size===2){const [a,b]=[...pts.values()];drag.d0=Math.hypot(a[0]-b[0],a[1]-b[1]);drag.ang0=ang(a,b);if(drag.s)drag.s0=drag.s.s;else{const A=adj()[drag.k]||{};drag.s0=A.s||1;drag.r0=A.r||0}return}
     const list=stk();let hit=null;for(let i=list.length-1;i>=0;i--){const b=list[i]._b;if(b&&p[0]>=b[0]-24&&p[0]<=b[2]+24&&p[1]>=b[1]-24&&p[1]<=b[3]+24){hit=list[i];break}}
-    if(hit){selId=hit.id;drag={s:hit,ox:p[0]-hit.x*cv.width,oy:p[1]-hit.y*cv.height};try{cv.setPointerCapture(e.pointerId)}catch(er){}e.preventDefault();compose();renderSel()}
-    else if(selId!=null){selId=null;compose();renderSel()}});
+    if(hit){const was=tSel;selId=hit.id;tSel=null;drag={s:hit,ox:p[0]-hit.x*cv.width,oy:p[1]-hit.y*cv.height};try{cv.setPointerCapture(e.pointerId)}catch(er){}e.preventDefault();if(was)draw();else compose();renderSel();return}
+    if(tSel){const b=boxes.find(q=>q.k===tSel),a=adj()[tSel]||{};if(b){const s=a.s||1,q=local(b,a,p),w=b.w/2+14,h=b.h/2+14;if(Math.hypot((q[0]-w)*s,(q[1]-h)*s)<60){const c=[b.cx+(a.dx||0),b.cy+(a.dy||0)];drag={k:tSel,rz:1,c,d0:Math.hypot(p[0]-c[0],p[1]-c[1]),s0:s};try{cv.setPointerCapture(e.pointerId)}catch(er){}e.preventDefault();return}}}
+    const tb=hitText(p);
+    if(tb){const a=adj()[tb.k]||{},was=tSel;selId=null;tSel=tb.k;drag={k:tb.k,p0:p,dx0:a.dx||0,dy0:a.dy||0};try{cv.setPointerCapture(e.pointerId)}catch(er){}e.preventDefault();if(was!==tb.k)draw();else compose();renderSel();return}
+    if(selId!=null||tSel){const was=tSel;selId=null;tSel=null;was?draw():compose();renderSel()}});
   cv.addEventListener('pointermove',e=>{if(!drag||!pts.has(e.pointerId))return;const p=pos(e);pts.set(e.pointerId,p);
+    if(drag.k){const A=adj(),a=A[drag.k]||(A[drag.k]={});
+      if(drag.rz){a.s=Math.max(.35,Math.min(3,drag.s0*Math.hypot(p[0]-drag.c[0],p[1]-drag.c[1])/Math.max(20,drag.d0)))}
+      else if(pts.size>=2&&drag.d0){const [q,r]=[...pts.values()];a.s=Math.max(.35,Math.min(3,drag.s0*Math.hypot(q[0]-r[0],q[1]-r[1])/drag.d0));a.r=drag.r0+(ang(q,r)-drag.ang0)}
+      else{a.dx=drag.dx0+p[0]-drag.p0[0];a.dy=drag.dy0+p[1]-drag.p0[1]}compose();return}
     if(pts.size>=2&&drag.d0){const [a,b]=[...pts.values()];drag.s.s=Math.max(.3,Math.min(4,drag.s0*Math.hypot(a[0]-b[0],a[1]-b[1])/drag.d0))}
     else{drag.s.x=Math.max(0,Math.min(1,(p[0]-drag.ox)/cv.width));drag.s.y=Math.max(0,Math.min(1,(p[1]-drag.oy)/cv.height))}compose()});
-  const up=e=>{pts.delete(e.pointerId);if(drag&&pts.size<2)drag.d0=0;if(!pts.size&&drag){drag=null;saveSt()}};
-  cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up)}
+  const up=e=>{pts.delete(e.pointerId);if(drag&&pts.size<2&&!drag.rz)drag.d0=0;if(!pts.size&&drag){const k=drag.k;drag=null;if(k)saveP();else saveSt()}};
+  cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+  cv.addEventListener('pointermove',()=>{if(drag&&!document.body.classList.contains('pdrag'))document.body.classList.add('pdrag')});const nd=()=>document.body.classList.remove('pdrag');cv.addEventListener('pointerup',nd);cv.addEventListener('pointercancel',nd)}
 /* themes + dice */
 function renderThemes(){$('pthemes').innerHTML=Object.entries(THEMES).map(([k,t])=>`<button data-th="${k}" aria-pressed="${k===P.theme}"><i style="background:linear-gradient(${t.sky[0]},${t.sky[2]} 60%,${t.hills[1]} 61%)"></i>${t.n}</button>`).join('')}
 $('pthemes').onclick=e=>{const b=e.target.closest('[data-th]');if(!b)return;P.theme=b.dataset.th;saveP();renderThemes();draw();window.Studio&&Studio.refresh()};
@@ -872,7 +976,12 @@ $('pgal').onclick=e=>{const d=e.target.closest('[data-gd]');if(d){GAL.splice(+d.
   const b=e.target.closest('[data-g]');if(!b)return;const g=GAL[+b.dataset.g];if(!g||!TPL[g.tpl])return;
   Object.assign(P,{tpl:g.tpl,fmt:g.fmt,theme:THEMES[g.theme]?g.theme:'sunrise'});P.v[g.tpl]=JSON.parse(JSON.stringify(g.v||{}));P.st[g.tpl]=JSON.parse(JSON.stringify(g.st||[]));selId=null;saveP();
   buildTpls();buildFields();renderThemes();segs('pfmt',P.fmt);draw();renderSel();window.scrollTo({top:0,behavior:'smooth'});say('phint','పాత పోస్టర్ తెరిచాం. మార్చి మళ్లీ షేర్ చేయండి.')};
-$('tpls').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;P.tpl=b.dataset.k;selId=null;saveP();buildTpls();buildFields();draw();renderSel();renderLib()};
+$('tpls').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;P.tpl=b.dataset.k;selId=null;tSel=null;saveP();buildTpls();buildFields();draw();renderSel();renderLib()};
+function hApply(s){hLock=true;const o=JSON.parse(s);Object.assign(P,{tpl:o.tpl,fmt:o.fmt,theme:o.theme,qr:o.qr,col:o.col});P.v[o.tpl]=o.v;P.st[o.tpl]=o.st;(P.ad=P.ad||{})[o.tpl]=o.ad;selId=null;tSel=null;LS.set('sf-poster-v1',P);
+  buildTpls();buildFields();segs('pfmt',P.fmt);renderThemes();$('pqr').checked=!!P.qr;renderLib();draw();renderSel();hLast=s;hLock=false;hBtns()}
+$('pundo').onclick=()=>{clearTimeout(hT);const cur=snapP();if(cur!==hLast){HIST.push(hLast);hLast=cur}if(!HIST.length)return;FUT.push(hLast);hApply(HIST.pop())};
+$('predo').onclick=()=>{if(!FUT.length)return;HIST.push(hLast);hApply(FUT.pop())};
+$('punhide').onclick=()=>{Object.values(adj()).forEach(a=>a&&delete a.hide);saveP();draw()};
 $('pfields').addEventListener('input',e=>{const el=e.target;if(!el.dataset.f)return;(P.v[P.tpl]??={})[el.dataset.f]=el.value;saveP();sched()});
 $('pfields').addEventListener('change',e=>{if(e.target.tagName==='SELECT'){buildFields();draw()}});
 $('pfmt').onclick=e=>{const b=e.target.closest('button');if(!b)return;P.fmt=b.dataset.v;saveP();segs('pfmt',P.fmt);draw()};
@@ -898,7 +1007,7 @@ const toBlob=(c,t,q)=>new Promise(r=>c.toBlob(r,t,q));
 function posterCaption(){const v=vals(P.tpl),els=TPL[P.tpl].els(v).filter(e=>e&&e.t&&String(e.t).trim());const lines=els.map(e=>e.t);if(P.tpl==='price')priceRows().forEach(([a,b])=>lines.push(`${a}: ${b}`));
   return`*${D.farm} – ${D.product}*\n${lines.join('\n')}\n\n📞 కాల్ / వాట్సాప్: ${phFmt()}\n👉 ${orderLink()}\n\n${TAGS}`}
 function longPress(){const c=$('pc'),i=$('pimg');i.src=c.toDataURL('image/jpeg',.92);i.hidden=false;c.hidden=true;say('phint','ఈ లింక్ లో సేవ్ బటన్ పనిచేయదు. పై చిత్రం మీద వేలు నొక్కి పట్టి "Download image" నొక్కండి.')}
-const finalBlob=async()=>{selId=null;compose();renderSel();addGal();window.Home&&Home.track('p');return toBlob($('pc'),'image/jpeg',.92)};
+const finalBlob=async()=>{selId=null;if(tSel){tSel=null;draw()}else compose();renderSel();addGal();window.Home&&Home.track('p');return toBlob($('pc'),'image/jpeg',.92)};
 $('pshare').onclick=async()=>{const b=await finalBlob();share(b,`${P.tpl}-${stamp()}.jpg`,posterCaption(),'phint',longPress)};
 $('psave').onclick=async()=>{const b=await finalBlob();save(b,`${P.tpl}-${stamp()}.jpg`,'phint',longPress)};
 $('pcap').onclick=e=>copy(posterCaption(),e.currentTarget);
@@ -959,7 +1068,7 @@ $('dlogofile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if
 $('dlogodel').onclick=()=>{D.logo='';D.logoStyle='none';loadLogo();dChanged();renderLogos()};
 const logoOpts=()=>({te:D.farm,en:D.farmEn||'',sub:D.product});
 function applyLogo(){if(!window.FarmLogo)return;if(!D.logoStyle)D.logoStyle=D.logo?'photo':'nature';if(D.logoStyle==='none'){D.logo=''}else if(D.logoStyle!=='photo'){D.logo=FarmLogo.render(D.logoStyle,logoOpts(),360).toDataURL('image/png')}try{localStorage.setItem('sf-details-v1',JSON.stringify(D))}catch(e){}loadLogo();header()}
-function renderLogos(){if(!window.FarmLogo)return;const o=logoOpts();$('dlogos').innerHTML=FarmLogo.STYLES.map(s=>`<button data-ls="${s.id}" aria-pressed="${D.logoStyle===s.id}"><img src="${FarmLogo.render(s.id,o,192).toDataURL('image/png')}" alt="">${s.n}</button>`).join('')+(D.logoStyle==='photo'&&D.logo?`<button data-ls="photo" aria-pressed="true"><img src="${D.logo}" alt="" style="border-radius:50%">మీ ఫోటో</button>`:'')+`<button data-ls="none" aria-pressed="${D.logoStyle==='none'}"><span style="font-size:15px">లోగో వద్దు</span></button>`}
+let lDirty=true;function renderLogos(){if(!window.FarmLogo)return;if($('details').hidden){lDirty=true;return}lDirty=false;const o=logoOpts();$('dlogos').innerHTML=FarmLogo.STYLES.map(s=>`<button data-ls="${s.id}" aria-pressed="${D.logoStyle===s.id}"><img src="${FarmLogo.render(s.id,o,192).toDataURL('image/png')}" alt="">${s.n}</button>`).join('')+(D.logoStyle==='photo'&&D.logo?`<button data-ls="photo" aria-pressed="true"><img src="${D.logo}" alt="" style="border-radius:50%">మీ ఫోటో</button>`:'')+`<button data-ls="none" aria-pressed="${D.logoStyle==='none'}"><span style="font-size:15px">లోగో వద్దు</span></button>`}
 $('dlogos').onclick=e=>{const b=e.target.closest('[data-ls]');if(!b)return;const k=b.dataset.ls;if(k==='photo')return;D.logoStyle=k;applyLogo();renderLogos();draw();window.Studio&&Studio.refresh()};
 $('dlogobig').onclick=async()=>{if(!D.logo)return;let c;if(D.logoStyle&&D.logoStyle!=='photo'&&window.FarmLogo)c=FarmLogo.render(D.logoStyle,logoOpts(),1200);else{c=document.createElement('canvas');c.width=c.height=320;const i=new Image();await new Promise(r=>{i.onload=r;i.src=D.logo});c.getContext('2d').drawImage(i,0,0,320,320)}const b=await toBlob(c,'image/png');save(b,`logo-${stamp()}.png`,'phint',()=>{})};
 let lgT=0;
@@ -969,20 +1078,20 @@ $('dreset').onclick=()=>{const keep={logo:D.logo,family:D.family};Object.assign(
 
 /* ---------- navigation ---------- */
 const VIEWS=['home','poster','video','orders','messages','ideas','details'];
-function show(v){if(!VIEWS.includes(v))v='home';VIEWS.forEach(n=>{$(n).hidden=n!==v;const nb=document.querySelector(`[data-nav="${n}"]`);nb&&nb.setAttribute('aria-current',n===v?'page':'false')});if(v==='home'&&window.Home)Home.render();if(v==='poster'){buildTpls();buildFields();draw();renderLib()}if(v==='messages')buildMsgs();if(v==='video'&&window.Studio)Studio.shown();if(v==='orders'&&window.Orders)Orders.refresh();window.scrollTo(0,0)}
+function show(v){if(!VIEWS.includes(v))v='home';VIEWS.forEach(n=>{$(n).hidden=n!==v;const nb=document.querySelector(`[data-nav="${n}"]`);nb&&nb.setAttribute('aria-current',n===v?'page':'false')});if(v==='home'&&window.Home)Home.render();if(v==='poster'){buildTpls();buildFields();renderLib();if(pDirty)later(draw)}if(v==='details'&&lDirty)later(renderLogos);if(v==='messages')buildMsgs();if(v==='video'&&window.Studio)Studio.shown();if(v==='orders'&&window.Orders)Orders.refresh();window.scrollTo(0,0)}
 function go(t){if(t==='today'){const tpl=WEEK[new Date().getDay()][3];if(TPL[tpl]){P.tpl=tpl;const ks=Object.keys(THEMES).filter(k=>k!==P.theme);P.theme=ks[Math.floor(Math.random()*ks.length)];const tv=(P.v[tpl]??={}),a=TPL[tpl].alts;if(a)Object.assign(tv,a[Math.floor(Math.random()*a.length)]);if(tpl==='fresh'){try{const e=JSON.parse(localStorage.getItem('sf-eggs-v1')||'{}'),z=n=>String(n).padStart(2,'0'),d=new Date(),k=`${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}`;if(+e[k])tv.stock=String(Math.floor(+e[k]/30))}catch(er){}}saveP();renderThemes()}t='poster'}const [v,k]=t.split(':');if(k&&TPL[k]){P.tpl=k;saveP();buildTpls();buildFields();draw()}if(location.hash==='#'+v)show(v);else location.hash=v}
 document.querySelector('nav.bot').onclick=e=>{const b=e.target.closest('[data-nav]');if(b)go(b.dataset.nav)};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
 addEventListener('hashchange',()=>show(location.hash.slice(1)));
 
 /* ---------- start ---------- */
-header();loadLogo();renderThemes();renderGal();renderFest();renderLogos();segs('mlink',LS.get('sf-msglink','wa'));
+header();loadLogo();renderThemes();renderGal();renderFest();renderLogos();segs('mlink',LS.get('sf-msglink','wa'));hLast=snapP();
 buildTpls();buildFields();buildD();buildIdeas();renderLib();segs('pfmt',P.fmt);$('pqr').checked=!!P.qr;
 if(!window.qrcode)$('qrrow').hidden=true;
 show(location.hash.slice(1));draw();
 const fl=['400 40px Ramabhadra','400 40px "Noto Sans Telugu"','700 40px "Noto Sans Telugu"','900 40px "Noto Sans Telugu"'].map(f=>document.fonts.load(f,'సూర్య 123').catch(()=>{}));
-const redraw=()=>{applyLogo();renderLogos();draw();window.Studio&&Studio.refresh()};Promise.all(fl).then(redraw);document.fonts.ready.then(redraw);
-window.SF={D,DEF,LS,esc,ph,phFmt,waLink,town,priceLine,poster,fit,lines,font,rr,FH,FB,C,TPL,FEST,defFest,share,save,copy,stamp,inClaude,P,saveP,go,buildFields,buildTpls,draw,THEMES,upcoming};
+const redraw=()=>{applyLogo();renderLogos();draw();window.Studio&&Studio.refresh()};Promise.all([...fl,document.fonts.ready]).then(redraw);
+window.SF={D,DEF,LS,esc,ph,phFmt,waLink,town,priceLine,poster,fit,lines,font,rr,FH,FB,C,TPL,FEST,defFest,share,save,copy,stamp,inClaude,P,saveP,go,buildFields,buildTpls,draw,THEMES,upcoming,FONTS,famCss,fontW,needFont,_pt:{boxes:()=>boxes,adj:()=>adj(),sel:()=>tSel}};
 }
 </script>
 <script src="music.js"></script>
@@ -993,6 +1102,17 @@ window.SF={D,DEF,LS,esc,ph,phFmt,waLink,town,priceLine,poster,fit,lines,font,rr,
 <script src="home.js"></script>
 <script src="telugu.js"></script>
 <script src="voice.js"></script>
+<div id="upd" class="upd" hidden role="status"><span>కొత్త వెర్షన్ వచ్చింది</span><button class="b pri sm" id="updb">ఇప్పుడే అప్డేట్</button></div>
+<script>
+/* offline + instant open (GitHub Pages / any https site). Not used inside claude.ai. */
+(()=>{if(!('serviceWorker' in navigator)||window.claude||!/^https:|^http:\/\/localhost/.test(location.href))return;
+let wait=null;const offer=w=>{wait=w;document.getElementById('upd').hidden=false};
+document.getElementById('updb').onclick=()=>{if(wait)wait.postMessage('update')};
+let reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloaded||!wait)return;reloaded=true;location.reload()});
+addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(r=>{if(r.waiting&&navigator.serviceWorker.controller)offer(r.waiting);
+r.addEventListener('updatefound',()=>{const n=r.installing;n&&n.addEventListener('statechange',()=>{if(n.state==='installed'&&navigator.serviceWorker.controller)offer(n)})});
+setInterval(()=>r.update().catch(()=>{}),36e5)}).catch(()=>{}))})();
+</script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>

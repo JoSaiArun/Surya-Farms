@@ -10,6 +10,8 @@ Posters, WhatsApp messages and a video studio with Telugu voice-over and backgro
 4. After a minute or two the app is at `https://<your-github-name>.github.io/surya-farms/`.
 5. On the farm phone, open that link in **Chrome** → ⋮ menu → **Add to Home screen**. It now opens like an app.
 
+The app works offline after the first visit and opens instantly (it keeps its own files on the phone). When you upload new files to GitHub, open the app once with internet: a green **కొత్త వెర్షన్ వచ్చింది** bar appears – tap **ఇప్పుడే అప్డేట్**. Always upload *all* the files from the update zip together (including `sw.js`), otherwise the phone keeps the old version.
+
 The first time a Telugu voice is used, the phone downloads the voice files once (about 32 MB). After that the voice works without internet.
 
 On this hosted version the green **వాట్సాప్ / షేర్** button sends posters and videos straight to WhatsApp, and the studio can record your own voice with the microphone.
@@ -27,9 +29,18 @@ Make the file again whenever prices change, and upload it again.
 
 WhatsApp itself adds a big preview card under any link. To send plain messages: in WhatsApp go to **Settings → Privacy → Advanced → Disable link previews** (one time), or tap ✕ on the card before sending. In the app's **సందేశాలు** tab you can also choose **లింక్ వద్దు** (no link at the end).
 
+## What you can do
+
+- **Posters (like Canva):** tap any words on the poster to move, resize (pinch, or drag the yellow corner), rotate, recolour or change the font (11 Telugu fonts); stickers and your own text; undo / redo; photo collage.
+- **Videos (like CapCut / InShot):** live preview with a timeline under it – tap or drag to see any moment, ▶ plays from there; long-press a scene in the timeline and drag to reorder; split a video clip (✂), duplicate a scene (⧉), slow motion / 2x speed, a colour look per scene, animated words (pop, slide, typing, fade) in any of the fonts, Telugu voice-over and background music made on the phone.
+- Orders book, bills with UPI QR, customer shop page, WhatsApp messages, festival reminders, daily to-do list.
+
 ## Files
 
 - `index.html` – the app (home, posters, photo collage, messages, ideas, details)
+- `sw.js`, `manifest.json`, `icon-192.png`, `icon-512.png` – offline support and the home-screen icon
+- `fonts.css`, `fonts/` – the Telugu fonts, kept with the app so posters look right without internet (SIL Open Font License, see `fonts/LICENSES.txt`)
+- `qrcode.js` – QR code maker (MIT licence, Kazuhiko Arase)
 - `studio.js` – video studio
 - `voice.js` – mic buttons: speak and it types Telugu (needs internet and Chrome)
 - `telugu.js` – the "తె" button: English names/words to Telugu (sentences use the free MyMemory translator when online)
@@ -38,13 +49,13 @@ WhatsApp itself adds a big preview card under any link. To send plain messages: 
 - `home.js` – home screen: today's jobs, streak and badges
 - `shop.js` – makes the customer shop page (`shop.html`)
 - `music.js` – background music, generated in the app
-- `tts/` – Telugu voice engine and voice model (the two `.wasm`-named data files are the voice model and the pronunciation data, named that way so every host serves them as plain binary files)
+- `tts/` – Telugu voice engine and voice model (it runs in the background so the screen never freezes) (the two `.wasm`-named data files are the voice model and the pronunciation data, named that way so every host serves them as plain binary files)
 
 ## Credits and licences
 
 - **Telugu voice:** Piper voice `te_IN-google-medium` (INT8 build from github.com/animeshahilya/sherpa-onnx-respin-syspin, release int8-v7), trained on Google's crowdsourced Telugu speech data (OpenSLR 66). Licence: **CC BY-SA 4.0**. Piper (github.com/rhasspy/piper): MIT.
 - **Pronunciation:** piper-phonemize with eSpeak NG, **GPL-3.0** (WebAssembly build from npm `@diffusionstudio/piper-wasm` 1.0.0, data trimmed to Telugu and English). Source code: github.com/rhasspy/piper-phonemize and github.com/espeak-ng/espeak-ng.
 - **ONNX Runtime Web** 1.20.1: MIT.
-- **QR codes:** qrcode-generator 1.4.4 (MIT), loaded from jsDelivr.
-- **Fonts:** Noto Sans Telugu and Ramabhadra (SIL Open Font License), loaded from Google Fonts.
+- **QR codes:** qrcode-generator 1.4.4 (MIT, Kazuhiko Arase), included as `qrcode.js`.
+- **Fonts:** Noto Sans Telugu, Noto Serif Telugu, Ramabhadra, Baloo Tammudu 2, Hind Guntur, Lakki Reddy, Timmana, Ponnala, Sree Krushnadevaraya, Gidugu and Mandali – all SIL Open Font License 1.1, files from Fontsource (Google Fonts). Copyright lines and the licence text are in `fonts/LICENSES.txt`.
 - **Music:** synthesised inside the app; no recorded music is included.

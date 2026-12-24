@@ -1,0 +1,32 @@
+{
+ "name": "సూర్య ఫార్మ్‌స్ ప్రకటనల యాప్",
+ "short_name": "సూర్య ఫార్మ్‌స్",
+ "description": "Posters, videos, WhatsApp messages and orders for Surya Farms",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#fffdf8",
+ "theme_color": "#2f6b26",
+ "lang": "te",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

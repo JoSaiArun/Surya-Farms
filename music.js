@@ -1,8 +1,8 @@
 /* Background music made on the phone itself (no downloads, no copyright problems).
    Every track is synthesised from scratch: tanpura, bansuri-style flute, plucked strings,
    tabla-style drums, soft piano, temple bells, birds and breeze. */
-window.FarmMusic = (() => {
-  const SR = 44100;
+self.FarmMusic = (() => {
+  const SR = 44100, SRC = typeof document !== 'undefined' && document.currentScript ? document.currentScript.src : 'music.js';
   const TRACKS = [
     { id: 'raga', n: 'ఉదయం రాగం', e: 'Morning raga · flute + tanpura' },
     { id: 'village', n: 'పల్లె పాట', e: 'Village · strings + tabla' },
@@ -207,6 +207,25 @@ window.FarmMusic = (() => {
     return { L, R, sr: SR };
   }
   function toAudioBuffer(ctx, d) { const b = ctx.createBuffer(2, d.L.length, d.sr); b.copyToChannel(d.L, 0); b.copyToChannel(d.R, 1); return b; }
-  return { TRACKS, make, toAudioBuffer, SR };
+  /* makeAsync: the same music, made in a background worker so the screen never freezes (falls back to the page). */
+  const done = new Map(); let w = null, wid = 0; const wp = new Map();
+  function makeAsync(id, dur, seed) {
+    const key = id + '|' + dur.toFixed(1) + '|' + seed;
+    if (done.has(key)) return done.get(key);
+    const p = new Promise((ok, no) => {
+      try {
+        if (!w) { w = new Worker(SRC); w.onmessage = e => { const q = wp.get(e.data.id); if (q) { wp.delete(e.data.id); q(e.data); } }; w.onerror = ev => { ev.preventDefault && ev.preventDefault(); w = 'off'; wp.forEach(q => q(null)); wp.clear(); }; }
+        if (w === 'off') throw new Error('off');
+        const i = ++wid; wp.set(i, d => d ? ok(d) : setTimeout(() => { try { ok(make(id, dur, seed)); } catch (e) { no(e); } }, 0)); w.postMessage({ id: i, track: id, dur, seed });
+      } catch (e) { setTimeout(() => { try { ok(make(id, dur, seed)); } catch (x) { no(x); } }, 0); }
+    });
+    done.set(key, p); if (done.size > 8) done.delete(done.keys().next().value);
+    p.catch(() => done.delete(key));
+    return p;
+  }
+  return { TRACKS, make, makeAsync, toAudioBuffer, SR };
 })();
-if (typeof module === 'object') module.exports = window.FarmMusic;
+if (typeof importScripts === 'function' && typeof document === 'undefined') {
+  self.onmessage = e => { const m = e.data, d = self.FarmMusic.make(m.track, m.dur, m.seed); self.postMessage({ id: m.id, L: d.L, R: d.R, sr: d.sr }, [d.L.buffer, d.R.buffer]); };
+}
+if (typeof module === 'object') module.exports = self.FarmMusic;
