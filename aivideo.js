@@ -418,7 +418,7 @@ Use a variety of visuals; do not repeat the same tag more than twice in a row.`;
   }
 
   /* ---------- UI ---------- */
-  const ST = Object.assign({ cat: '', prod: 'all', len: 60, fmt: '', brain: 'offline', prompt: '' }, LS.get('sf-aiv-v1', {}));
+  const ST = Object.assign({ cat: '', prod: 'all', len: 60, fmt: '', brain: 'offline', prompt: '', useClips: true }, LS.get('sf-aiv-v1', {}));
   const save = () => LS.set('sf-aiv-v1', ST);
   let el = null, cur = null, topic = '', seed = 1, playing = false, raf = 0, t0 = 0, busy = false, ctl = null;
   const fmtAuto = () => ST.fmt || (ST.len >= 120 ? 'wide' : 'story');
@@ -452,6 +452,9 @@ Use a variety of visuals; do not repeat the same tag more than twice in a row.`;
 .aivkey{background:var(--card);border-radius:14px;padding:10px 12px;margin-top:8px}
 .aivkey input{width:100%;min-height:46px;border-radius:10px;border:2px solid var(--line);padding:0 10px;font-size:15px;background:var(--bg);color:var(--ink);box-sizing:border-box}
 .aivkey ol{margin:6px 0;padding-inline-start:20px;font-size:14px;line-height:1.6}
+.aivclipb{display:flex;align-items:center;gap:10px;width:100%;text-align:start;border:2px dashed var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:10px 12px;margin:10px 0 0;font-size:14px;line-height:1.45;cursor:pointer}.aivclipb i{font-style:normal;font-size:26px;flex:none}.aivclipb b{display:block;font-size:15px}
+.aivuc{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:15px;font-weight:700}.aivuc input{width:22px;height:22px;accent-color:var(--leaf)}
+.aivsc img.clip{outline:3px solid var(--leaf)}
 .aivbusy{display:flex;align-items:center;gap:10px;margin-top:12px;font-weight:700}.aivbusy .spin{width:26px;height:26px;border:3px solid var(--line);border-top-color:var(--sun);border-radius:50%;animation:aivs 1s linear infinite}@keyframes aivs{to{transform:rotate(360deg)}}`;
     document.head.append(s);
   }
@@ -461,6 +464,7 @@ Use a variety of visuals; do not repeat the same tag more than twice in a row.`;
     el.innerHTML = `<div class="aivtop"><button class="aivx" id="aivx" aria-label="మూసేయి">✕</button><b>✨ AI వీడియో మేకర్</b></div>
     <div class="aivw">
       <p class="aivnote" style="margin-top:4px">మీ ఐడియా మాట్లాడండి లేదా రాయండి. యాప్ తెలుగు స్క్రిప్ట్ రాసి, ప్రతి సీన్ కి బొమ్మ ఎంచుకుని, గొంతు, సంగీతం, మాటలతో వీడియో చేస్తుంది.</p>
+      <button class="aivclipb" id="aivclipb" type="button"></button>
       <h4>1. ఏం వీడియో కావాలి?</h4>
       <textarea id="aivp" placeholder="ఉదా: మా నాటు కోడి గుడ్ల గురించి ప్రకటన · జీవామృతం ఎలా చేయాలి · పిల్లలకు కోడి జీవిత చక్రం · మా దగ్గర ఇప్పుడు తేనె కూడా దొరుకుతుంది"></textarea>
       <p class="aivnote" style="margin:6px 0 4px">లేదా ఒక ఐడియా నొక్కండి:</p>
@@ -477,6 +481,7 @@ Use a variety of visuals; do not repeat the same tag more than twice in a row.`;
       <div class="aivres" id="aivres" hidden>
         <div class="aivpv"><canvas class="aivcv" id="aivcv" aria-label="వీడియో ప్రివ్యూ"></canvas>
           <div class="aivmeta"><h3 id="aivtitle"></h3><p class="aivnote" id="aivinfo"></p>
+            <label class="aivuc" id="aivucw"><input type="checkbox" id="aivuc"><span id="aivuct"></span></label>
             <div class="aivacts"><button class="b pri" id="aivuse">🎬 వీడియో స్టూడియోకి పంపండి</button><button class="b" id="aivplay">❚❚ ప్రివ్యూ ఆపు</button><button class="b" id="aivagain">🔁 ఇంకోలా రాయండి</button></div>
           </div></div>
         <div class="aivlist" id="aivlist"></div>
@@ -499,7 +504,17 @@ Use a variety of visuals; do not repeat the same tag more than twice in a row.`;
     $('aivyt').onclick = e => cur && SF.copy(`${cur.yt.title}\n\n${cur.yt.desc}\n\n${cur.yt.tags}`, e.currentTarget);
     $('aivpk').onclick = e => cur && SF.copy(pack(cur, fmtAuto()), e.currentTarget);
     $('aivcv').onclick = () => $('aivplay').click();
+    $('aivclipb').onclick = () => window.ClipBank && ClipBank.open();
+    $('aivuc').onchange = e => { ST.useClips = e.target.checked; save(); if (cur) show(true); };
+    if (window.ClipBank) { ClipBank.onChange(() => { clipBanner(); if (cur && el && !el.hidden) show(true); }); ClipBank.ready.then(clipBanner); }
   }
+  function clipBanner() {
+    const b = $('aivclipb'); if (!b) return; if (!window.ClipBank) { b.hidden = true; return; }
+    const n = ClipBank.list.length, kinds = new Set(ClipBank.list.map(m => m.tag)).size;
+    b.innerHTML = n ? `<i>🎬</i><span><b>నా ఫార్మ్ క్లిప్స్: ${n} (${kinds} రకాల సీన్లు)</b>AI వీడియోలో ఆ సీన్లకు బొమ్మల బదులు మీ అసలైన వీడియోలు వస్తాయి. ఇంకా జోడించడానికి నొక్కండి.</span>` : `<i>🎬</i><span><b>మీ ఫార్మ్ వీడియోలతో ఇంకా నిజంగా</b>కోళ్లు, గుడ్లు, గూడు… ఒక్కసారి చిన్న వీడియోలు తీసి పెట్టండి. అప్పుడు AI వీడియోలో బొమ్మల బదులు మీ అసలైన దృశ్యాలు వస్తాయి.</span>`;
+  }
+  const clipImgs = new Map(), clipImg = m => { let im = clipImgs.get(m.id); if (!im) { im = new Image(); im.src = m.thumb; clipImgs.set(m.id, im); } return im; };
+  const clipsFor = S => ST.useClips && window.ClipBank && ClipBank.list.length ? ClipBank.assign(S.scenes.map(s => s.tag)).map(a => a && ClipBank.meta(a.id)) : S.scenes.map(() => null);
   function renderChips() {
     $('aivcat').innerHTML = chips([['', 'ఆటో', 'మీ మాట బట్టి'], ...Object.entries(CATS).map(([k, [e, n]]) => [k, e + ' ' + n])], ST.cat, 'cat');
     $('aivprod').innerHTML = chips(Object.entries(PRODS), ST.prod, 'prod');
@@ -550,15 +565,18 @@ Use a variety of visuals; do not repeat the same tag more than twice in a row.`;
     } finally { setBusy(false); ctl = null; }
   }
   const sceneD = s => s.tag === 'title' ? 4.2 : Math.max(4, X(s.say).length / 12 + 1.1);
-  function show() {
-    const S = cur, tot = S.scenes.reduce((a, s) => a + sceneD(s), 0);
+  function show(keep) {
+    const S = cur, tot = S.scenes.reduce((a, s) => a + sceneD(s), 0); S.clips = clipsFor(S);
+    const nc = S.clips.filter(Boolean).length, hasBank = window.ClipBank && ClipBank.list.length;
+    $('aivucw').hidden = !hasBank; $('aivuc').checked = !!ST.useClips; $('aivuct').textContent = ST.useClips ? `నా ఫార్మ్ క్లిప్స్ వాడు (${nc} సీన్లకు మీ వీడియోలు)` : 'నా ఫార్మ్ క్లిప్స్ వాడు';
     $('aivres').hidden = false; $('aivtitle').textContent = S.title;
     $('aivinfo').textContent = `${S.scenes.length} సీన్లు · సుమారు ${mm(tot)} నిమిషాలు · ${S.by === 'gemini' ? 'Google AI రాసింది' : 'ఫోన్ లోనే రాసింది'}${S.note ? ' · ' + S.note : ''}`;
     $('aivlist').innerHTML = S.scenes.map((s, i) => `<div class="aivsc"><img data-i="${i}" alt=""><div><b>${i + 1}. ${esc(X(s.cap))}</b><small>${esc(X(s.say))}</small></div><em>${esc(GenArt.name(s.tag))}</em></div>`).join('');
-    let i = 0; const thumbs = () => { const end = Math.min(S.scenes.length, i + 6); for (; i < end; i++) { const im = el.querySelector(`.aivsc img[data-i="${i}"]`); if (im && cur === S) { const s = S.scenes[i]; im.src = GenArt.thumb(s.tag, 108, 108, GenArt.textual(s.tag) ? { text: X(s.cap) } : null); } } if (i < S.scenes.length && cur === S) setTimeout(thumbs, 30); }; setTimeout(thumbs, 50);
+    let i = 0; const thumbs = () => { const end = Math.min(S.scenes.length, i + 6); for (; i < end; i++) { const im = el.querySelector(`.aivsc img[data-i="${i}"]`); if (im && cur === S) { const s = S.scenes[i], c = S.clips[i]; if (c) { im.src = c.thumb; im.className = 'clip'; } else im.src = GenArt.thumb(s.tag, 108, 108, GenArt.textual(s.tag) ? { text: X(s.cap) } : null); } } if (i < S.scenes.length && cur === S) setTimeout(thumbs, 30); }; setTimeout(thumbs, 50);
     const f = fmtAuto(), cv = $('aivcv'); [cv.width, cv.height] = f === 'wide' ? [640, 360] : f === 'square' ? [480, 480] : [360, 640];
     cv.style.width = f === 'wide' ? 'min(100%,480px)' : f === 'square' ? 'min(100%,300px)' : 'min(60vw,240px)';
     S.pv = S.scenes.map(s => Math.min(4.2, sceneD(s))); S.pvTot = S.pv.reduce((a, b) => a + b, 0);
+    if (keep) { if (!playing) loop(); return; }
     playing = true; $('aivplay').textContent = '❚❚ ప్రివ్యూ ఆపు'; t0 = performance.now(); loop();
     setTimeout(() => $('aivres').scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);
   }
@@ -568,7 +586,10 @@ Use a variety of visuals; do not repeat the same tag more than twice in a row.`;
     const cv = $('aivcv'), x = cv.getContext('2d'), W = cv.width, H = cv.height, S = cur; let t = pvT(), i = 0;
     while (i < S.pv.length - 1 && t >= S.pv[i]) { t -= S.pv[i]; i++; }
     const s = S.scenes[i], cap = X(s.cap);
-    x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, W, H); GenArt.draw(s.tag, x, W, H, t, S.pv[i], i + 1, { text: cap });
+    x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, W, H);
+    const c = S.clips && S.clips[i], im = c && clipImg(c);
+    if (im && im.complete && im.naturalWidth) { const z = 1.04 + .08 * t / S.pv[i], k = Math.max(W / im.naturalWidth, H / im.naturalHeight) * z; x.fillStyle = '#000'; x.fillRect(0, 0, W, H); x.drawImage(im, (W - im.naturalWidth * k) / 2, (H - im.naturalHeight * k) / 2, im.naturalWidth * k, im.naturalHeight * k); }
+    else GenArt.draw(s.tag, x, W, H, t, S.pv[i], i + 1, { text: cap });
     if (!GenArt.textual(s.tag) && cap) { const f = SF.fit(x, cap, SF.FH, 400, Math.min(W, H) * .085, W * .88, 2), bh = f.L.length * f.s * 1.25, y = H * .9 - bh; x.fillStyle = 'rgba(0,0,0,.42)'; x.fillRect(0, y - f.s * .5, W, bh + f.s); SF.lines(x, f.L, f.s, SF.FH, 400, W / 2, y, 1.25, '#ffffff', null, 1); }
     x.fillStyle = 'rgba(0,0,0,.45)'; x.fillRect(0, H - 4, W, 4); x.fillStyle = '#ffc23a'; x.fillRect(0, H - 4, W * (S.pv.slice(0, i).reduce((a, b) => a + b, 0) + t) / S.pvTot, 4);
     if (playing) raf = requestAnimationFrame(loop);
@@ -576,17 +597,17 @@ Use a variety of visuals; do not repeat the same tag more than twice in a row.`;
   function use() {
     if (!cur || !window.Studio || !Studio.loadAI) return;
     playing = false; const f = fmtAuto();
-    Studio.loadAI({ title: cur.title, yt: cur.yt, cat: cur.cat, music: MUSIC[cur.cat] || 'village', fmt: f, scenes: cur.scenes });
+    Studio.loadAI({ title: cur.title, yt: cur.yt, cat: cur.cat, music: MUSIC[cur.cat] || 'village', fmt: f, scenes: cur.scenes, useClips: !!ST.useClips });
     close(true); try { if (history.state && history.state.aiv) history.replaceState(null, ''); } catch (e) {} SF.go('video'); window.Home && Home.track && Home.track('ai');
   }
   function open(preset) {
     if (!el) build();
     if (preset && preset.topic) { const t = LIB.find(x => x.id === preset.topic); if (t) { topic = t.id; ST.prompt = t.n; ST.cat = t.cat; ST.prod = t.prods[0]; $('aivp').value = t.n; } }
-    renderChips(); renderIdeas(); renderKey(); el.hidden = false; document.body.style.overflow = 'hidden';
+    renderChips(); renderIdeas(); renderKey(); clipBanner(); el.hidden = false; document.body.style.overflow = 'hidden';
     if (cur) { playing = true; loop(); }
     try { history.pushState({ aiv: 1 }, ''); } catch (e) {}
   }
   function close(fromBack) { if (!el || el.hidden) return; el.hidden = true; playing = false; cancelAnimationFrame(raf); document.body.style.overflow = ''; if (ctl) ctl.abort(); if (fromBack !== true && history.state && history.state.aiv) try { history.back(); } catch (e) {} }
-  addEventListener('popstate', () => { if (el && !el.hidden) close(true); });
+  addEventListener('popstate', () => { if (el && !el.hidden && !(history.state && history.state.aiv)) close(true); });
   window.AIVideo = { open, close, LIB, CATS, writeOffline, detect, pack, _t: { cur: () => cur, writeGemini, pickModel, gset, gget } };
 })();

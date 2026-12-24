@@ -35,6 +35,7 @@ WhatsApp itself adds a big preview card under any link. To send plain messages: 
   - **On the phone (free, offline):** about 35 ready topics written into the app; long videos join related topics into chapters.
   - **Google AI (optional):** paste a free Gemini API key from aistudio.google.com/apikey (stored only on the phone). Then the app can write about any topic you ask. Free keys have daily limits; if the limit is reached the phone writer is used instead.
   - **Real AI video clips:** "AI వీడియో ప్రాంప్ట్స్" copies English prompts for each scene, for paid AI video tools such as Veo in the Gemini app. Put the clip you get into that scene in the studio.
+  - **My farm clips (🎬 నా ఫార్మ్ క్లిప్స్):** film short clips once (hens, eggs, nest, packing, the buffalo…) and file each under its scene type. AI videos then use your real clips instead of drawings wherever a scene matches, rotating between clips so the same one doesn't repeat. Any scene in the studio has a "🎬 నా క్లిప్" button. Clips are stored inside the app on that phone (your gallery copies stay as they are).
   - Videos render in real time: a 10-minute video takes about 10 minutes to record. Keep the phone on the page and plugged in.
 - **Posters (like Canva):** tap any words on the poster to move, resize (pinch, or drag the yellow corner), rotate, recolour or change the font (11 Telugu fonts); stickers and your own text; undo / redo; photo collage.
 - **Videos (like CapCut / InShot):** live preview with a timeline under it – tap or drag to see any moment, ▶ plays from there; long-press a scene in the timeline and drag to reorder; split a video clip (✂), duplicate a scene (⧉), slow motion / 2x speed, a colour look per scene, animated words (pop, slide, typing, fade) in any of the fonts, Telugu voice-over and background music made on the phone.
@@ -50,6 +51,7 @@ WhatsApp itself adds a big preview card under any link. To send plain messages: 
 - `fonts.css`, `fonts/` – the Telugu fonts, kept with the app so posters look right without internet (SIL Open Font License, see `fonts/LICENSES.txt`)
 - `qrcode.js` – QR code maker (MIT licence, Kazuhiko Arase)
 - `photo.js` – Photo Studio; `nature.js` – nature stickers
+- `clips.js` – farm clip bank
 - `aivideo.js` – AI video maker (script writer, idea library, Google AI option); `gen.js` – the animated drawings for AI video scenes
 - `ai/` – on-phone AI: `ai.js`, background-removal model `u2netp.onnx.wasm` (4.6 MB) and object-removal model `migan512.onnx.wasm` (13 MB). They download only the first time someone uses those tools, then work offline.
 - `studio.js` – video studio

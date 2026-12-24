@@ -77,11 +77,11 @@ let scenes = [], uid = 0, ownMusic = null, busy = false, stopFlag = false, focus
 let curTL = null, tlDirty = true, playT = 0, sHT = 0, sLast = null, sLock = false, prepT = 0, prepping = false, ready0 = false;
 const SH = [], SFUT = [];
 const save = () => { LS.set('sf-studio-v1', ST); edited(); };
-const persistScenes = () => LS.set('sf-studio-scenes-v2', { plan: ST.plan, s: scenes.map(s => ({ kind: s.kind, hint: s.hint, tc: s.tc, ts: s.ts, cap: s.cap, say: s.say, ec: s.ec, es: s.es, sec: s.sec, spd: s.spd, look: s.look, tag: s.tag, pr: s.pr })) });
+const persistScenes = () => LS.set('sf-studio-scenes-v2', { plan: ST.plan, s: scenes.map(s => ({ kind: s.kind, hint: s.hint, tc: s.tc, ts: s.ts, cap: s.cap, say: s.say, ec: s.ec, es: s.es, sec: s.sec, spd: s.spd, look: s.look, tag: s.tag, pr: s.pr, clip: s.clip || null })) });
 const saveScenes = () => { persistScenes(); edited(); };
-function mk(s) { return { id: ++uid, kind: s.kind || s.k, hint: s.hint || '', tc: s.tc != null ? s.tc : s.cap || '', ts: s.ts != null ? s.ts : s.say || '', cap: s.ec ? s.cap : '', say: s.es ? s.say : '', ec: !!s.ec, es: !!s.es, sec: s.sec || 4, start: 0, end: 0, fit: 'auto', motion: 'auto', vol: 0.6, spd: s.spd || 1, look: s.look || '', tag: s.tag || 'farm', pr: s.pr || '', media: null, own: null }; }
+function mk(s) { return { id: ++uid, kind: s.kind || s.k, hint: s.hint || '', tc: s.tc != null ? s.tc : s.cap || '', ts: s.ts != null ? s.ts : s.say || '', cap: s.ec ? s.cap : '', say: s.es ? s.say : '', ec: !!s.ec, es: !!s.es, sec: s.sec || 4, start: 0, end: 0, fit: 'auto', motion: 'auto', vol: 0.6, spd: s.spd || 1, look: s.look || '', tag: s.tag || 'farm', pr: s.pr || '', clip: s.clip || null, media: null, own: null }; }
 /* every edit: remember it for undo, refresh the timeline, prepare voices in the background */
-function sSig() { return JSON.stringify(ST) + JSON.stringify(scenes.map(s => [s.id, s.kind, s.cap, s.say, s.ec, s.es, s.tc, s.ts, s.sec, s.start, s.end, s.fit, s.motion, s.vol, s.spd, s.look, s.tag, s.media ? s.media.thumb.length + s.media.type : 0, !!s.own])); }
+function sSig() { return JSON.stringify(ST) + JSON.stringify(scenes.map(s => [s.id, s.kind, s.cap, s.say, s.ec, s.es, s.tc, s.ts, s.sec, s.start, s.end, s.fit, s.motion, s.vol, s.spd, s.look, s.tag, s.clip, s.media ? s.media.thumb.length + s.media.type : 0, !!s.own])); }
 function sSnap() { return { sig: sSig(), st: JSON.stringify(ST), sc: scenes.map(x => Object.assign({}, x)), f: focus }; }
 function edited() {
   tlDirty = true; clearTimeout(sHT);
@@ -513,7 +513,7 @@ function sceneHTML(sc, i, n) {
   return `<div class="sc${i === focus ? ' cur' : ''}" data-id="${sc.id}">
     <div class="schead"><b>సీన్ ${i + 1}</b><span>${KIND[sc.kind]}</span><div class="scb">${m && m.type === 'vid' ? `<button class="ib" data-split aria-label="ఈ వీడియోని రెండుగా కత్తిరించు" title="రెండుగా కత్తిరించు">✂</button>` : ''}<button class="ib" data-dup aria-label="ఈ సీన్ నకలు" title="నకలు">⧉</button><button class="ib" data-mv="-1" aria-label="పైకి"${i ? '' : ' disabled'}>▲</button><button class="ib" data-mv="1" aria-label="కిందకు"${i < n - 1 ? '' : ' disabled'}>▼</button><button class="ib" data-del aria-label="తీసేయి">✕</button></div></div>
     ${sc.hint ? `<p class="shot">ఏం తీయాలి: ${esc(sc.hint)}</p>` : ''}
-    <div class="scm"><div>${slot}${m && m.type === 'img' && window.PhotoStudio ? `<button class="b sm" data-psedit style="margin-top:6px;width:100%;padding:0 6px">✨ మార్చు (AI)</button>` : ''}${isG(sc) && m ? `<button class="b sm" data-gclear style="margin-top:6px;width:100%;padding:0 6px">↺ బొమ్మకి వెనక్కి</button>` : ''}</div><div class="scf">
+    <div class="scm"><div>${slot}${m && m.type === 'img' && window.PhotoStudio ? `<button class="b sm" data-psedit style="margin-top:6px;width:100%;padding:0 6px">✨ మార్చు (AI)</button>` : ''}${isG(sc) && m ? `<button class="b sm" data-gclear style="margin-top:6px;width:100%;padding:0 6px">↺ బొమ్మకి వెనక్కి</button>` : ''}${isG(sc) && window.ClipBank ? `<button class="b sm" data-gclip style="margin-top:6px;width:100%;padding:0 6px">🎬 నా క్లిప్</button>` : ''}</div><div class="scf">
       <label for="cap-${sc.id}">తెర మీద మాట${isG(sc) && !m && GA() && GA().textual(sc.tag) ? ' <small>(బొమ్మ లోనే వస్తుంది' + (/points|compare|health/.test(sc.tag) ? ', | తో వేరు చేయండి' : '') + ')</small>' : ''}</label><input id="cap-${sc.id}" data-k="cap" value="${esc(capOf(sc))}" placeholder="చిన్న మాట (ఖాళీగా వదలొచ్చు)">
       <label for="say-${sc.id}">గొంతు మాట (వాయిస్ ఓవర్)</label><textarea id="say-${sc.id}" data-k="say" rows="3" placeholder="ఈ సీన్ లో ఏం చెప్పాలి?">${esc(sayOf(sc))}</textarea>
       <div class="vrow">${tts ? `<button class="b sm" data-hear>▶ వినండి</button>` : ''}${own ? `<button class="b sm rec" data-rec>● నా గొంతు</button>${sc.own ? `<button class="b sm" data-hearown>▶ ${sc.own.duration.toFixed(1)} సె</button><button class="b sm" data-delown aria-label="రికార్డింగ్ తీసేయి">✕</button>` : ''}` : ''}<small class="vnote" data-vnote></small></div>
@@ -579,7 +579,7 @@ $('scenes').addEventListener('input', e => {
 });
 $('scenes').addEventListener('change', async e => {
   const el = e.target, card = el.closest('[data-id]'); if (!card) return; const sc = byId(card.dataset.id); if (!sc) return; focus = scenes.indexOf(sc);
-  if (el.dataset.media) { const f = el.files[0]; if (!f) return; say('shint', 'ఫైల్ తెరుస్తున్నాం…'); try { attach(sc, await loadMedia(f)); say('shint', ''); } catch (er) { say('shint', 'ఈ ఫైల్ తెరవలేకపోయాం. ఫోన్ కెమెరాతో తీసిన ఫోటో / వీడియో ఎంచుకోండి.'); } renderScenes(); return; }
+  if (el.dataset.media) { const f = el.files[0]; if (!f) return; say('shint', 'ఫైల్ తెరుస్తున్నాం…'); try { attach(sc, await loadMedia(f)); sc.clip = null; saveScenes(); say('shint', ''); } catch (er) { say('shint', 'ఈ ఫైల్ తెరవలేకపోయాం. ఫోన్ కెమెరాతో తీసిన ఫోటో / వీడియో ఎంచుకోండి.'); } renderScenes(); return; }
   const k = el.dataset.k;
   if (k === 'sec') { sc.sec = +el.value; saveScenes(); idleInfo(); }
   if (k === 'motion' || k === 'fit' || k === 'look') { sc[k] = el.value; saveScenes(); idle(); }
@@ -593,7 +593,8 @@ $('scenes').addEventListener('click', async e => {
   if (b.hasAttribute('data-del')) { scenes.splice(i, 1); focus = Math.max(0, i - 1); saveScenes(); renderScenes(); return; }
   if (b.hasAttribute('data-dup')) { scenes.splice(i + 1, 0, cloneScene(sc)); focus = i + 1; saveScenes(); renderScenes(); say('shint', `సీన్ ${i + 1} నకలు చేశాం ✓`); return; }
   if (b.hasAttribute('data-split')) { splitScene(sc, i); return; }
-  if (b.hasAttribute('data-gclear')) { if (sc.media && sc.media.el) sc.media.el.pause(); sc.media = null; saveScenes(); renderScenes(); return; }
+  if (b.hasAttribute('data-gclear')) { if (sc.media && sc.media.el) sc.media.el.pause(); sc.media = null; sc.clip = null; saveScenes(); renderScenes(); return; }
+  if (b.hasAttribute('data-gclip')) { const id = await ClipBank.pick(sc.tag); if (!id) return; const prev = scenes[i - 1], next = scenes[i + 1]; if (await useClip(sc, id, 0, (prev && prev.clip === id) || (next && next.clip === id))) { tlDirty = true; saveScenes(); renderScenes(); jumpTo(i); say('shint', 'మీ క్లిప్ పెట్టాం ✓'); } else say('shint', 'ఈ క్లిప్ తెరవలేకపోయాం.'); return; }
   if (b.hasAttribute('data-psedit') && sc.media && window.PhotoStudio) { PhotoStudio.open(sc.media.cv, { title: 'సీన్ ఫోటో మార్చు', onDone: c => { const m = sc.media; m.cv = c; m.w = c.width; m.h = c.height; m.thumb = grab(c, c.width, c.height, 200).toDataURL('image/jpeg', .7); cardCache.clear(); saveScenes(); renderScenes(); idle(); say('shint', 'ఫోటో మార్చాం ✓'); } }); return; }
   if (b.hasAttribute('data-rec')) { openTele(sc); return; }
   if (b.hasAttribute('data-hearown')) { if (sc.own) play(sc.own, true); return; }
@@ -688,17 +689,38 @@ $('video').addEventListener('focusin', e => { if (e.target.matches('textarea,inp
 $('video').addEventListener('focusout', () => setTimeout(() => { const a = document.activeElement; if (!a || !$('video').contains(a) || !a.matches('textarea,input:not([type]),input[type=text]')) $('video').classList.remove('typing'); }, 50));
 
 { const o = $('saiopen'); if (o) o.onclick = () => window.AIVideo && AIVideo.open(); }
+{ const a = $('saddm'); if (a && window.ClipBank) { const b = document.createElement('button'); b.className = 'b'; b.id = 'sclips'; b.textContent = '🎬 నా ఫార్మ్ క్లిప్స్'; a.parentNode.append(b); b.onclick = () => ClipBank.open(); } }
 { const a = $('saddm'); if (a) { const b = document.createElement('button'); b.className = 'b'; b.id = 'saddg'; b.textContent = '+ బొమ్మ సీన్'; a.after(b); b.onclick = () => { const at = Math.min(scenes.length, focus + 1); scenes.splice(at, 0, mk({ k: 'g', tag: 'farm', cap: '', say: '', sec: 4 })); focus = at; saveScenes(); renderScenes(); jumpTo(at); }; } }
 const aiDesc = () => say('plandesc', `✨ AI స్క్రిప్ట్: "${(ST.ai && ST.ai.name) || ''}" · ప్రతి సీన్ బొమ్మ మార్చొచ్చు, మీ ఫోటో / వీడియో పెట్టొచ్చు, మాటలు మార్చొచ్చు.`);
+/* the family's own farm clips (clips.js) in place of drawings */
+const clipCache = new Map();
+function clipMedia(id) { if (!clipCache.has(id)) clipCache.set(id, (async () => { const b = window.ClipBank && await ClipBank.blob(id); if (!b) throw new Error('gone'); return loadMedia(b); })().catch(e => { clipCache.delete(id); throw e; })); return clipCache.get(id); }
+async function useClip(sc, id, k, same) {
+  let m; try { m = await clipMedia(id); } catch (e) { return false; }
+  if (same && m.type === 'vid') m = cloneVid(m);
+  sc.media = m; sc.clip = id; sc.fit = 'auto'; sc.vol = 0.25;
+  if (m.type === 'vid') { const need = Math.max(4, Math.min(9, sayOf(sc) ? fill(sayOf(sc), true).length / 12 + 1 : sc.sec || 5)), len = Math.min(m.dur, need), room = Math.max(0, m.dur - len); sc.start = room > 0.6 ? +(((k || 0) * 2.7) % room).toFixed(1) : 0; sc.end = +Math.min(m.dur, sc.start + len).toFixed(2); }
+  return true;
+}
+async function fillClips(list, restore) {
+  if (!window.ClipBank) return 0; await ClipBank.ready;
+  const todo = restore ? list.filter(sc => sc.clip && !sc.media).map(sc => [sc, { id: sc.clip, use: 0, same: false }]) : (() => { const a = ClipBank.assign(list.map(sc => isG(sc) && !sc.media ? sc.tag : '')); return list.map((sc, i) => [sc, a[i]]).filter(x => x[1]); })();
+  if (!todo.length) return 0; let n = 0, i = 0;
+  for (const [sc, a] of todo) { if (!restore) say('shint', `మీ ఫార్మ్ క్లిప్స్ పెడుతున్నాం… ${++i}/${todo.length}`); if (await useClip(sc, a.id, a.use, a.same)) n++; else if (restore) sc.clip = null; }
+  tlDirty = true; persistScenes(); renderScenes(); renderStrip(); idle(); return n;
+}
 function loadAI(d) {
   if (busy || !d || !d.scenes || !d.scenes.length) return false;
   ST.plan = 'ai'; if (d.music) ST.music = d.music; if (d.fmt) ST.fmt = d.fmt;
   ST.ai = { name: d.title || '', title: d.yt ? d.yt.title : d.title, desc: d.yt ? d.yt.desc : '', tags: d.yt ? d.yt.tags : '' }; save();
   scenes = d.scenes.map(x => mk({ k: 'g', tag: x.tag, cap: x.cap || '', say: x.say || '', pr: x.pr || '', sec: x.tag === 'title' ? 3.5 : 4 }));
-  focus = 0; playT = 0; cardCache.clear(); saveScenes(); renderPlans(); renderControls(); renderScenes(); aiDesc(); say('shint', `✨ ${scenes.length} సీన్ల స్క్రిప్ట్ వచ్చింది. ▶ తో చూడండి, బాగుంటే "వీడియో తయారు చేయండి".`);
+  focus = 0; playT = 0; cardCache.clear(); saveScenes(); renderPlans(); renderControls(); renderScenes(); aiDesc();
+  const doneMsg = n => say('shint', `✨ ${scenes.length} సీన్ల స్క్రిప్ట్ వచ్చింది${n ? ` · ${n} సీన్లకు మీ ఫార్మ్ క్లిప్స్ పెట్టాం 🎬` : ''}. ▶ తో చూడండి, బాగుంటే "వీడియో తయారు చేయండి".`);
+  doneMsg(0); if (d.useClips !== false && window.ClipBank && ClipBank.list.length) { const mine = scenes; fillClips(mine).then(n => { if (scenes === mine) doneMsg(n); }); }
   return true;
 }
 renderPlans(); renderControls(); renderScenes(); ready0 = true; sLast = sSnap(); sBtns();
+if (scenes.some(sc => sc.clip)) fillClips(scenes, true);
 { const p = PLANS.find(x => x.id === ST.plan); if (p) say('plandesc', `"${p.n}" ప్లాన్: ప్రతి సీన్ లో "ఏం తీయాలి" చూసి ఫోటో / వీడియో జోడించండి.`); else if (ST.plan === 'ai') aiDesc(); }
 window.Studio = { fest: k => { ST.fest = k; save(); usePlan('fest', true); renderPlans(); renderControls(); renderScenes(); }, shown: () => requestAnimationFrame(() => setTimeout(() => { if (sDirty) { renderControls(); renderScenes(); } else { idleInfo(); cardThumbs(); } renderStrip(); prepVoices(); }, 0)), refresh: () => { renderControls(); renderScenes(); }, loadAI, expand: t => fill(t, false), _test: { scenes: () => scenes, ST, addMany, run, timeline, getTL, play: () => playT, scrubTo, drawAt, vcache } };
 })();
