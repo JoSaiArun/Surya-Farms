@@ -29,6 +29,7 @@ label{display:block;font-weight:700;font-size:15px;margin:12px 0 4px;color:var(-
 .scroll{overflow-x:auto}
 .wrap{max-width:1100px;margin:0 auto;padding:0 16px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.aicta{display:flex;align-items:center;gap:12px;width:100%;text-align:start;border:0;border-radius:18px;padding:14px 16px;margin:0 0 14px;cursor:pointer;color:#fff;background:linear-gradient(120deg,#2f6b26,#4f9a3a 55%,#e8730c);box-shadow:0 6px 18px rgba(47,107,38,.3)}.aicta i{font-style:normal;font-size:30px;flex:none}.aicta b{display:block;font-size:17px}.aicta small{display:block;font-size:13px;opacity:.92;line-height:1.4;margin-top:2px}
 </style>
 </head>
 <body>
@@ -155,6 +156,7 @@ nav.bot svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;
 .jobs .ok{opacity:.6}.jobs .ok b{text-decoration:line-through}.tick{color:var(--leaf);font-weight:900;font-size:22px}
 .tickb{width:36px;height:36px;border-radius:50%;border:2px solid var(--line);background:var(--bg);color:var(--leaf);font-weight:900;cursor:pointer}
 .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 14px}
+.tiles .tile.big{grid-column:span 2;background:linear-gradient(120deg,#2f6b26,#4f9a3a 55%,#e8730c);color:#fff;border-color:transparent}.tile.big small{color:#fff;opacity:.9}.tile.big svg{color:#fff}.tile.big b{color:#fff}
 @media(min-width:700px){.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .tile{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-height:120px;border-radius:18px;border:2px solid var(--line);background:var(--bg);padding:14px;cursor:pointer;text-align:start}
 .tile svg{width:38px;height:38px;color:var(--sun2)}.tile b{font-size:18px;line-height:1.3}.tile small{color:var(--mute);font-size:13px}
@@ -166,12 +168,9 @@ nav.bot svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;
 <section id="home" class="view wrap">
   <div class="hello"><h2 id="hhello">శుభోదయం!</h2><p id="hdate"></p></div>
   <div class="card hnew" id="hnew" hidden><h3>కొత్తగా వచ్చినవి ✨</h3>
-    <ul><li><b>✨ ఫోటో స్టూడియో (AI):</b> ఫోటోలో వద్దనుకున్నది వేలితో రుద్ది తీసేయండి, నేపథ్యం మార్చండి (పొలం, తోట, మసక…), ఆటో మెరుగు, ఫిల్టర్లు, కత్తిరించు.</li>
-    <li><b>⭐ నా స్టిక్కర్:</b> మీ కోడి / గుడ్ల ఫోటో నుండి AI కత్తిరించి స్టిక్కర్ చేస్తుంది. 20 ప్రకృతి బొమ్మలు (బంతి, మామిడి ఆకులు, కోడిపిల్ల…), ఫోటో ఫ్రేమ్‌లు (ఆకుల దండ, పోలరాయిడ్).</li>
-    <li><b>పోస్టర్:</b> ఏ మాటనైనా నొక్కి జరపండి, పెద్దది చేయండి, తిప్పండి, రంగు మార్చండి. 11 తెలుగు ఫాంట్లు. తప్పు అయితే "వెనక్కి".</li>
-    <li><b>వీడియో:</b> కింద టైమ్‌లైన్ – నొక్కి ఏ సెకను అయినా చూడండి, ▶ తో అక్కడి నుంచే ప్లే. సీన్ ని నొక్కి పట్టి జరిపితే వరుస మారుతుంది.</li>
-    <li><b>వీడియో పనిముట్లు:</b> ✂ రెండుగా కత్తిరించు, ⧉ నకలు, స్లో మోషన్ / 2x వేగం, ప్రతి సీన్ కి వేరే రంగు, మాటలకు యానిమేషన్.</li>
-    <li><b>వేగం:</b> యాప్ ఇప్పుడు త్వరగా తెరుచుకుంటుంది, గొంతు తయారయ్యేటప్పుడు ఆగిపోదు, ఇంటర్నెట్ లేకపోయినా పనిచేస్తుంది.</li></ul>
+    <ul><li><b>✨ AI వీడియో మేకర్:</b> మీ ఐడియా మాట్లాడండి – యాప్ తెలుగు స్క్రిప్ట్ రాసి, ప్రతి సీన్ కి కదిలే బొమ్మలు (కోళ్లు, పొలం, ఆవు, వర్షం, తేనెటీగలు…), గొంతు, సంగీతంతో వీడియో చేస్తుంది. ప్రకటనలు, వ్యవసాయ చిట్కాలు, అవగాహన, నీతి కథలు, పిల్లల పాఠాలు, పండుగలు. 30 సెకన్ల నుండి 10 నిమిషాల వరకు.</li>
+    <li><b>✨ ఫోటో స్టూడియో (AI):</b> ఫోటోలో వద్దనుకున్నది వేలితో రుద్ది తీసేయండి, నేపథ్యం మార్చండి (పొలం, తోట, మసక…), ఆటో మెరుగు, ఫిల్టర్లు, కత్తిరించు.</li>
+    <li><b>⭐ నా స్టిక్కర్:</b> మీ కోడి / గుడ్ల ఫోటో నుండి AI కత్తిరించి స్టిక్కర్ చేస్తుంది. 20 ప్రకృతి బొమ్మలు (బంతి, మామిడి ఆకులు, కోడిపిల్ల…), ఫోటో ఫ్రేమ్‌లు (ఆకుల దండ, పోలరాయిడ్).</li></ul>
     <button class="b pri sm" id="hnewok">సరే, చూశాను</button></div>
   <div class="streak" id="hstreak"></div>
   <div class="card jobs"><h3>ఈరోజు చేయాల్సినవి</h3><p class="small" id="hjobsn" style="margin:2px 0 4px"></p><div id="hjobs"></div></div>
@@ -312,6 +311,7 @@ nav.bot svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;
 <section id="video" class="view wrap" hidden>
   <h2>వీడియో స్టూడియో</h2>
   <p class="lead">ప్లాన్ ఎంచుకోండి → ప్రతి సీన్ కి ఫోటో / వీడియో జోడించండి → గొంతు, సంగీతం ఎంచుకోండి → "వీడియో తయారు చేయండి". మిగతావన్నీ యాప్ చూసుకుంటుంది.</p>
+  <button class="aicta" id="saiopen" type="button"><i>✨</i><span><b>AI తో వీడియో – మాట చెబితే చాలు</b><small>ప్రకటన, వ్యవసాయ చిట్కాలు, నీతి కథలు, పిల్లల పాఠాలు… 30 సెకన్ల నుండి 10 నిమిషాల వరకు</small></span></button>
   <div class="sgrid">
     <div>
       <div class="card step lockable"><h3><i>1</i>వీడియో ప్లాన్</h3>
@@ -1166,6 +1166,7 @@ window.SF={D,DEF,LS,esc,ph,phFmt,waLink,town,priceLine,poster,fit,lines,font,rr,
 </script>
 <script src="music.js"></script>
 <script src="tts/tts.js"></script>
+<script src="gen.js"></script>
 <script src="studio.js"></script>
 <script src="orders.js"></script>
 <script src="shop.js"></script>
@@ -1173,6 +1174,7 @@ window.SF={D,DEF,LS,esc,ph,phFmt,waLink,town,priceLine,poster,fit,lines,font,rr,
 <script src="nature.js"></script>
 <script src="ai/ai.js"></script>
 <script src="photo.js"></script>
+<script src="aivideo.js"></script>
 <script src="telugu.js"></script>
 <script src="voice.js"></script>
 <div id="upd" class="upd" hidden role="status"><span>కొత్త వెర్షన్ వచ్చింది</span><button class="b pri sm" id="updb">ఇప్పుడే అప్డేట్</button></div>

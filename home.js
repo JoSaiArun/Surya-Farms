@@ -21,6 +21,7 @@ const IC = {
   send: '<path d="M3 12l18-8-8 18-2-8z"/>', bell: '<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 20h4"/>', fest: '<path d="M12 3l2.5 5 5.5.8-4 3.9.9 5.5L12 15.6 7.1 18.2 8 12.7 4 8.8 9.5 8z"/>',
   save: '<path d="M5 3h11l3 3v15H5zM8 3v6h8M8 21v-7h8v7"/>',
   photo: '<rect x="3" y="6" width="18" height="14" rx="3"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/><path d="M19 2l.6 1.4L21 4l-1.4.6L19 6l-.6-1.4L17 4l1.4-.6z"/>',
+  spark: '<path d="M12 2l1.8 5.4L19 9l-5.2 1.6L12 16l-1.8-5.4L5 9l5.2-1.6z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>',
   star: '<path d="M12 3l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.3 6.8 19l1-5.8-4.2-4.1 5.8-.8z"/>'
 };
 const svg = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${IC[k] || IC.ideas}</svg>`;
@@ -68,13 +69,14 @@ function render() {
   $('hbadges').innerHTML = BADGES.map(([k, n, f]) => { const ok = f(A); return `<span class="bdg${ok ? ' ok' : ''}"><svg viewBox="0 0 24 24" aria-hidden="true">${IC.fest}</svg>${n}</span>`; }).join('');
   $('htot').textContent = `మొత్తం: ${tot(A, 'p')} పోస్టర్లు · ${tot(A, 'v')} వీడియోలు · ${tot(A, 'o')} ఆర్డర్లు`;
 }
-const TILES = [['today', 'today', 'ఈరోజు పోస్టర్', 'ఒక్క నొక్కుతో'], ['poster', 'poster', 'పోస్టర్ తయారీ', 'మీ ఫోటో, మాటలతో'], ['video', 'video', 'వీడియో / రీల్', 'గొంతు, సంగీతంతో'], ['order', 'neworder', 'కొత్త ఆర్డర్', 'రాస్తే చాలు'],
+const TILES = [['spark', 'aivideo', 'AI వీడియో', 'మాట చెబితే చాలు'], ['today', 'today', 'ఈరోజు పోస్టర్', 'ఒక్క నొక్కుతో'], ['poster', 'poster', 'పోస్టర్ తయారీ', 'మీ ఫోటో, మాటలతో'], ['video', 'video', 'వీడియో / రీల్', 'గొంతు, సంగీతంతో'], ['order', 'neworder', 'కొత్త ఆర్డర్', 'రాస్తే చాలు'],
   ['eggs', 'eggs', 'గుడ్ల లెక్క', 'ఈరోజు ఎన్ని?'], ['msg', 'messages', 'వాట్సాప్ మెసేజ్', 'రెడీ మాటలు'], ['shop', 'shop', 'షాప్ లింక్', 'కస్టమర్లు ఆర్డర్ చేయడానికి'], ['photo', 'photo', 'ఫోటో స్టూడియో', 'AI తో వస్తువు తీసేయి, నేపథ్యం మార్చు'], ['star', 'mysticker', 'నా స్టిక్కర్', 'ఫోటో నుండి కోడి / గుడ్లు కత్తిరించు'], ['ideas', 'ideas', 'ఐడియాలు', 'ఏం పోస్ట్ చేయాలి?']];
-$('htiles').innerHTML = TILES.map(([ic, h, t, s]) => `<button class="tile" data-h="${h}">${svg(ic)}<b>${t}</b><small>${s}</small></button>`).join('');
+$('htiles').innerHTML = TILES.map(([ic, h, t, s]) => `<button class="tile${h === 'aivideo' ? ' big' : ''}" data-h="${h}">${svg(ic)}<b>${t}</b><small>${s}</small></button>`).join('');
 const focusLater = id => setTimeout(() => { const e = $(id); if (e) { e.scrollIntoView({ behavior: 'smooth', block: 'center' }); setTimeout(() => e.focus({ preventScroll: true }), 350); } }, 250);
 function act(h) {
   if (h === 'today') return SF.go('today');
   if (h === 'photo') return SF.photoStudio && SF.photoStudio();
+  if (h === 'aivideo') return window.AIVideo && AIVideo.open();
   if (h === 'mysticker') return SF.makeSticker && SF.makeSticker();
   if (h === 'neworder') { SF.go('orders'); return focusLater('of-name'); }
   if (h === 'eggs') { SF.go('orders'); return focusLater('oeggs'); }
@@ -89,6 +91,6 @@ $('home').addEventListener('click', e => {
   const b = e.target.closest('[data-h]'); if (b) act(b.dataset.h);
 });
 render();
-{ const n = $('hnew'); if (n) { let seen = false; try { seen = localStorage.getItem('sf-new-v4') === '1'; } catch (e) {} n.hidden = seen; $('hnewok').onclick = () => { n.hidden = true; try { localStorage.setItem('sf-new-v4', '1'); } catch (e) {} }; } }
+{ const n = $('hnew'); if (n) { let seen = false; try { seen = localStorage.getItem('sf-new-v5') === '1'; } catch (e) {} n.hidden = seen; $('hnewok').onclick = () => { n.hidden = true; try { localStorage.setItem('sf-new-v5', '1'); } catch (e) {} }; } }
 window.Home = { render, track };
 })();

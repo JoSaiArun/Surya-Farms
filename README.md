@@ -31,6 +31,11 @@ WhatsApp itself adds a big preview card under any link. To send plain messages: 
 
 ## What you can do
 
+- **AI video maker (✨ on Home and in the video tab):** say or type an idea in Telugu or English (for example "జీవామృతం ఎలా చేయాలి", "మా దగ్గర ఇప్పుడు తేనె కూడా దొరుకుతుంది, కిలో 600 రూపాయలు"), pick the kind (advert, farming tips, awareness, children, moral story, health, festival), the product and the length (30 seconds to 10 minutes). The app writes a Telugu script scene by scene and picks one of 36 animated drawings for each scene (hens, chicks, eggs, cow/buffalo, milk, ghee, vegetables, millets, paddy, rain, soil and earthworms, jeevamrutham drum, bees, village, family, delivery van, WhatsApp chat, big numbers, checklists, quotes…). Send it to the video studio for voice, music, captions and rendering; any scene can be swapped for your own photo or clip.
+  - **On the phone (free, offline):** about 35 ready topics written into the app; long videos join related topics into chapters.
+  - **Google AI (optional):** paste a free Gemini API key from aistudio.google.com/apikey (stored only on the phone). Then the app can write about any topic you ask. Free keys have daily limits; if the limit is reached the phone writer is used instead.
+  - **Real AI video clips:** "AI వీడియో ప్రాంప్ట్స్" copies English prompts for each scene, for paid AI video tools such as Veo in the Gemini app. Put the clip you get into that scene in the studio.
+  - Videos render in real time: a 10-minute video takes about 10 minutes to record. Keep the phone on the page and plugged in.
 - **Posters (like Canva):** tap any words on the poster to move, resize (pinch, or drag the yellow corner), rotate, recolour or change the font (11 Telugu fonts); stickers and your own text; undo / redo; photo collage.
 - **Videos (like CapCut / InShot):** live preview with a timeline under it – tap or drag to see any moment, ▶ plays from there; long-press a scene in the timeline and drag to reorder; split a video clip (✂), duplicate a scene (⧉), slow motion / 2x speed, a colour look per scene, animated words (pop, slide, typing, fade) in any of the fonts, Telugu voice-over and background music made on the phone.
 - **Photo Studio (on-phone AI):** auto-enhance and filters; brush over something and the AI removes it (fills in the background); the AI separates the hen / eggs / person from the background, then put a new background (farm, garden, banana leaves, blur, colour, another photo) or save it as your own sticker; add nature drawings and words; crop and rotate. Works from posters, Home and video scenes.
@@ -45,6 +50,7 @@ WhatsApp itself adds a big preview card under any link. To send plain messages: 
 - `fonts.css`, `fonts/` – the Telugu fonts, kept with the app so posters look right without internet (SIL Open Font License, see `fonts/LICENSES.txt`)
 - `qrcode.js` – QR code maker (MIT licence, Kazuhiko Arase)
 - `photo.js` – Photo Studio; `nature.js` – nature stickers
+- `aivideo.js` – AI video maker (script writer, idea library, Google AI option); `gen.js` – the animated drawings for AI video scenes
 - `ai/` – on-phone AI: `ai.js`, background-removal model `u2netp.onnx.wasm` (4.6 MB) and object-removal model `migan512.onnx.wasm` (13 MB). They download only the first time someone uses those tools, then work offline.
 - `studio.js` – video studio
 - `voice.js` – mic buttons: speak and it types Telugu (needs internet and Chrome)
