@@ -46,6 +46,7 @@ function jobs() {
   const wd = new Date().getDay();
   J.push({ k: 'eggs', ic: 'eggs', t: 'ఈరోజు గుడ్లు లెక్కపెట్టండి', s: E[t] ? `${E[t]} గుడ్లు రాశారు ✓` : 'పిల్లలు లెక్కపెట్టి రాయొచ్చు', go: 'eggs', auto: !!E[t] });
   J.push({ k: 'post', ic: 'today', t: 'ఈరోజు స్టేటస్ పోస్టర్ పెట్టండి', s: A[t] && A[t].p ? 'ఈరోజు పెట్టేశారు ✓' : 'ఒక్క నొక్కుతో తయారవుతుంది', go: 'today', auto: !!(A[t] && A[t].p) });
+  const ig = window.Insta && Insta.today(); if (ig) J.push({ k: 'ig', ic: 'send', t: `ఈరోజు ప్లాన్: ${ig.t}`, s: ig.done ? 'పెట్టేశారు ✓' : ig.k, go: 'insta:plan', auto: ig.done });
   const send = O.filter(o => o.st !== 'sent'); if (send.length) J.push({ k: 'send', ic: 'send', t: `${send.length} ${send.length === 1 ? 'ఆర్డర్' : 'ఆర్డర్లు'} పంపాలి`, s: send.slice(0, 3).map(o => o.name).join(', '), go: 'orders:open' });
   const unpaid = O.filter(o => !o.paid); if (unpaid.length) { const amt = unpaid.reduce((s, o) => s + (+o.trays || 0) * (+o.rate || 0) + (+o.dc || 0), 0); J.push({ k: 'pay', ic: 'money', t: `${unpaid.length === 1 ? unpaid[0].name + ' గారి' : unpaid.length + ' మంది'} నుండి ₹${Math.round(amt).toLocaleString('en-IN')} రావాలి`, s: 'మర్యాదగా గుర్తు చేయండి', go: 'orders:unpaid' }); }
   const last = new Map(); O.forEach(o => { const k = ph10(o.phone); if (k.length === 10 && (!last.has(k) || o.d > last.get(k))) last.set(k, o.d); });
@@ -69,14 +70,17 @@ function render() {
   $('hbadges').innerHTML = BADGES.map(([k, n, f]) => { const ok = f(A); return `<span class="bdg${ok ? ' ok' : ''}"><svg viewBox="0 0 24 24" aria-hidden="true">${IC.fest}</svg>${n}</span>`; }).join('');
   $('htot').textContent = `మొత్తం: ${tot(A, 'p')} పోస్టర్లు · ${tot(A, 'v')} వీడియోలు · ${tot(A, 'o')} ఆర్డర్లు`;
 }
-const TILES = [['spark', 'aivideo', 'AI వీడియో', 'మాట చెబితే చాలు'], ['today', 'today', 'ఈరోజు పోస్టర్', 'ఒక్క నొక్కుతో'], ['poster', 'poster', 'పోస్టర్ తయారీ', 'మీ ఫోటో, మాటలతో'], ['video', 'video', 'వీడియో / రీల్', 'గొంతు, సంగీతంతో'], ['order', 'neworder', 'కొత్త ఆర్డర్', 'రాస్తే చాలు'],
+const TILES = [['spark', 'aivideo', 'AI వీడియో', 'మాట చెబితే చాలు – స్క్రిప్ట్, 3D సీన్లు, గొంతు అన్నీ'], ['video', 'cine', 'సినిమా స్టూడియో (3D)', 'మీ సొంత సినిమా సీన్ తయారు చేయండి'], ['poster', 'design', 'డిజైన్ బోర్డ్', 'లేబుల్, కార్డు, బ్యానర్, సర్టిఫికెట్, క్యాలెండర్ – ప్రింట్ కూడా'], ['send', 'insta', 'రీల్స్ & పోస్ట్ స్టూడియో', 'వారం ప్లాన్, స్వైప్ పోస్టులు, క్యాప్షన్లు, జవాబులు'], ['today', 'today', 'ఈరోజు పోస్టర్', 'ఒక్క నొక్కుతో'], ['poster', 'poster', 'పోస్టర్ తయారీ', 'మీ ఫోటో, మాటలతో'], ['video', 'video', 'వీడియో / రీల్', 'గొంతు, సంగీతంతో'], ['order', 'neworder', 'కొత్త ఆర్డర్', 'రాస్తే చాలు'],
   ['eggs', 'eggs', 'గుడ్ల లెక్క', 'ఈరోజు ఎన్ని?'], ['msg', 'messages', 'వాట్సాప్ మెసేజ్', 'రెడీ మాటలు'], ['shop', 'shop', 'షాప్ లింక్', 'కస్టమర్లు ఆర్డర్ చేయడానికి'], ['photo', 'photo', 'ఫోటో స్టూడియో', 'AI తో వస్తువు తీసేయి, నేపథ్యం మార్చు'], ['star', 'mysticker', 'నా స్టిక్కర్', 'ఫోటో నుండి కోడి / గుడ్లు కత్తిరించు'], ['ideas', 'ideas', 'ఐడియాలు', 'ఏం పోస్ట్ చేయాలి?']];
-$('htiles').innerHTML = TILES.map(([ic, h, t, s]) => `<button class="tile${h === 'aivideo' ? ' big' : ''}" data-h="${h}">${svg(ic)}<b>${t}</b><small>${s}</small></button>`).join('');
+$('htiles').innerHTML = TILES.map(([ic, h, t, s]) => `<button class="tile${h === 'aivideo' ? ' big' : h === 'cine' ? ' big cine' : h === 'insta' ? ' big insta' : h === 'design' ? ' big design' : ''}" data-h="${h}">${svg(ic)}<b>${t}</b><small>${s}</small></button>`).join('');
 const focusLater = id => setTimeout(() => { const e = $(id); if (e) { e.scrollIntoView({ behavior: 'smooth', block: 'center' }); setTimeout(() => e.focus({ preventScroll: true }), 350); } }, 250);
 function act(h) {
   if (h === 'today') return SF.go('today');
   if (h === 'photo') return SF.photoStudio && SF.photoStudio();
   if (h === 'aivideo') return window.AIVideo && AIVideo.open();
+  if (h === 'insta' || h.startsWith('insta:')) return window.Insta && Insta.open({ tab: h.split(':')[1] });
+  if (h === 'design' || h.startsWith('design:')) return window.DesignBoard && DesignBoard.open(h.split(':')[1]);
+  if (h === 'cine') return window.CineUI && CineUI.open({});
   if (h === 'mysticker') return SF.makeSticker && SF.makeSticker();
   if (h === 'neworder') { SF.go('orders'); return focusLater('of-name'); }
   if (h === 'eggs') { SF.go('orders'); return focusLater('oeggs'); }
@@ -91,6 +95,6 @@ $('home').addEventListener('click', e => {
   const b = e.target.closest('[data-h]'); if (b) act(b.dataset.h);
 });
 render();
-{ const n = $('hnew'); if (n) { let seen = false; try { seen = localStorage.getItem('sf-new-v5') === '1'; } catch (e) {} n.hidden = seen; $('hnewok').onclick = () => { n.hidden = true; try { localStorage.setItem('sf-new-v5', '1'); } catch (e) {} }; } }
+{ const n = $('hnew'); if (n) { let seen = false; try { seen = localStorage.getItem('sf-new-v8') === '1'; } catch (e) {} n.hidden = seen; $('hnewok').onclick = () => { n.hidden = true; try { localStorage.setItem('sf-new-v8', '1'); } catch (e) {} }; } }
 window.Home = { render, track };
 })();

@@ -247,7 +247,7 @@
     ['cooking', 'మరీ ఉడికించొద్దు', 'మరీ ఎక్కువ సేపు ఉడికిస్తే పోషకాలు తగ్గుతాయి.'],
     ['children', 'పిల్లలకు అలవాటు', 'చిన్నప్పటి నుండే పిల్లలకు ఆకుకూరలు అలవాటు చేయండి.']]);
 
-  T('sankranti', 'fest', ['all'], 'సంక్రాంతి శుభాకాంక్షలు', 'Sankranti', ['సంక్రాంతి', 'భోగి', 'కనుమ', 'sankranti', 'pongal'], [
+  T('sankranti', 'fest', ['all'], 'సంక్రాంతి శుభాకాంక్షలు', 'Sankranti', ['సంక్రాంతి', 'భోగి', 'sankranti', 'pongal'], [
     ['village', 'పల్లెకు పండుగ', 'సంక్రాంతి అంటే పల్లెటూరి పండుగ, రైతుల పండుగ.'],
     ['paddy', 'కొత్త పంట', 'కొత్త పంట ఇంటికి వచ్చిన ఆనందంలో అందరం కలిసి జరుపుకుంటాం.'],
     ['points', 'భోగి | సంక్రాంతి | కనుమ', 'భోగి మంటలు, సంక్రాంతి ముగ్గులు, కనుమ నాడు పశువుల పూజ.'],
@@ -297,9 +297,10 @@
   const ORD = ['మొదటిగా', 'రెండవది', 'మూడవది', 'నాల్గవది', 'ఐదవది', 'ఆరవది', 'ఏడవది', 'ఎనిమిదవది', 'తొమ్మిదవది', 'పదవది', 'పదకొండవది', 'పన్నెండవది', 'పదమూడవది', 'పద్నాలుగవది', 'పదిహేనవది', 'పదహారవది'];
   const INTRO = { ad: '{farm} నుండి మీకు నమస్కారం.', tips: 'నమస్కారం! ఈరోజు ఒక ఉపయోగకరమైన విషయం తెలుసుకుందాం.', aware: 'నమస్కారం! ఈరోజు ఒక ముఖ్యమైన విషయం గురించి మాట్లాడుకుందాం.', kids: 'పిల్లలూ, నమస్కారం! ఈరోజు ఒక కొత్త విషయం నేర్చుకుందాం.', moral: 'రండి, ఒక చక్కటి కథ విందాం.', health: 'నమస్కారం! ఆరోగ్యం గురించి కొన్ని మంచి మాటలు.', fest: '{farm} కుటుంబం నుండి మీకు పండుగ శుభాకాంక్షలు.' };
   const SHOW = { ad: '{farm} – సహజ ఉత్పత్తులు', tips: 'సహజ వ్యవసాయం – మంచి చిట్కాలు', aware: 'తెలుసుకుందాం – జాగ్రత్తపడదాం', kids: 'పిల్లల కోసం – పొలం పాఠాలు', moral: 'పల్లె నీతి కథలు', health: 'సహజ ఆహారం – ఆరోగ్యం', fest: 'పండుగ శుభాకాంక్షలు' };
-  const CTA = c => c === 'ad' || c === 'health' || c === 'fest' ? ['cta', 'ఇప్పుడే ఆర్డర్ చేయండి', 'ఆర్డర్ కోసం ఇప్పుడే కాల్ లేదా వాట్సాప్ చేయండి. {phone}.'] : ['cta', 'నచ్చితే షేర్ చేయండి', 'ఈ వీడియో నచ్చితే మీ వాళ్లకు షేర్ చేయండి. సహజ ఉత్పత్తుల కోసం {farm}, {phone}.'];
+  const CTA = c => c === 'ad' || c === 'health' || c === 'fest' || ((window.MoreScripts || {}).cats || {})[c] ? ['cta', 'ఇప్పుడే ఆర్డర్ చేయండి', 'ఆర్డర్ కోసం ఇప్పుడే కాల్ లేదా వాట్సాప్ చేయండి. {phone}.'] : ['cta', 'నచ్చితే షేర్ చేయండి', 'ఈ వీడియో నచ్చితే మీ వాళ్లకు షేర్ చేయండి. సహజ ఉత్పత్తుల కోసం {farm}, {phone}.'];
   const TAGS_TE = { ad: '#సహజఉత్పత్తులు #naturalproducts #farmfresh', tips: '#వ్యవసాయచిట్కాలు #naturalfarming #organicfarming #farmingtips', aware: '#అవగాహన #naturalfarming #healthyfood', kids: '#పిల్లలకోసం #kidslearning #farmlife', moral: '#నీతికథలు #telugustories #moralstories', health: '#ఆరోగ్యం #healthyliving #nutrition', fest: '#పండుగ #festival #telugu' };
   const PTAGS = { eggs: '#నాటుకోడిగుడ్లు #countryeggs #desieggs', milk: '#స్వచ్ఛమైనపాలు #puremilk #ghee', veg: '#సహజకూరగాయలు #organicvegetables', greens: '#ఆకుకూరలు #greens', millets: '#చిరుధాన్యాలు #millets', honey: '#తేనె #naturalhoney' };
+  { const M = window.MoreScripts; if (M) { M.L.forEach(t => LIB.push(t)); Object.entries(M.cats).forEach(([k, v]) => { CATS[k] = v.c; CATKW[k] = v.kw; INTRO[k] = v.intro; SHOW[k] = v.show; TAGS_TE[k] = v.tags; MUSIC[k] = v.music; }); } }
   const dur = bs => bs.reduce((a, b) => a + est(b), 0);
 
   async function writeOffline(o) {
@@ -312,7 +313,7 @@
     let body = [], title = '', note = '', used = [];
     if (target <= 75) {
       used = [top]; body = [...own, ...top.b];
-      if (!/moral|kids|tips/.test(top.cat)) while (body.length > own.length + 3 && dur(body) + 10 > target) body.pop();
+      if (!/moral|kids|tips|trailer|story|faq|recipe|fest|talk|comedy/.test(top.cat)) while (body.length > own.length + 3 && dur(body) + 10 > target) body.pop();
       else if (dur(body) + 10 > target + 15) note = 'పూర్తిగా చెప్పడానికి వీడియో కొంచెం పెద్దదైంది.';
       title = own.length && !forced ? (o.prompt.length <= 40 ? o.prompt : top.n) : top.n;
     } else {
@@ -330,8 +331,8 @@
       if (dur(body) + 10 < target * 0.8) note = 'ఈ విషయం మీద ఫోన్ లో ఉన్న మాటలు ఇంతే – ఇంకా పెద్ద వీడియో కోసం Google AI వాడండి లేదా మీ మాటలు జోడించండి.';
     }
     if (ownBeats.skipped) note = (note ? note + ' ' : '') + 'మీ English మాటలను ఇంటర్నెట్ లేక తెలుగులోకి మార్చలేకపోయాం – తెలుగులో చెప్పండి, లేదా Google AI వాడండి.';
-    const beats = [['title', title, INTRO[cat]], ...body, CTA(cat)];
-    const scenes = beats.map(([tag, cap, say]) => ({ tag, cap, say, pr: '' }));
+    const beats = [...(/trailer|daily|talk|comedy/.test(cat) && target <= 75 ? [] : [['title', title, INTRO[cat]]]), ...body, CTA(cat)], snap = cat === 'trailer' && target <= 75;
+    const scenes = beats.map(([tag, cap, say, cine, vo]) => ({ tag, cap, say, pr: '', cine: cine || null, vo: vo || '', sec: snap && tag !== 'cta' ? 2.6 : 0 }));
     const pt = [...new Set(used.flatMap(t => t.prods).filter(p => PTAGS[p]))].slice(0, 2).map(p => PTAGS[p]).join(' ');
     return { title: X(title), cat, scenes, note, by: 'offline', yt: { title: `${X(title)} | ${D.farm}`, desc: `${scenes.slice(1, 6).map(s => X(s.say)).join('\n')}\n\n📞 ${SF.phFmt()}\n👉 ${SF.waLink()}\n📍 ${D.place || SF.town()}`, tags: `${TAGS_TE[cat]} ${pt} #telugu #andhrapradesh`.trim() } };
   }
@@ -352,7 +353,7 @@
     return stable[0] || ok.find(n => /^gemini-flash-latest$/.test(n)) || ok.filter(n => /flash/.test(n) && !/image|tts|live|audio|embed|lite/.test(n)).sort((a, b) => ver(b) - ver(a))[0] || 'gemini-flash-latest';
   }
   const TAGLIST = () => GenArt.TAGS.filter(t => t !== 'chapter').map(t => `${t}: ${GenArt.en(t)}`).join('\n');
-  const SCENE = () => ({ type: 'OBJECT', properties: { tag: { type: 'STRING', format: 'enum', enum: GenArt.TAGS }, text: { type: 'STRING' }, say: { type: 'STRING' }, prompt_en: { type: 'STRING' } }, required: ['tag', 'text', 'say', 'prompt_en'] });
+  const SCENE = () => ({ type: 'OBJECT', properties: { tag: { type: 'STRING', format: 'enum', enum: GenArt.TAGS }, text: { type: 'STRING' }, say: { type: 'STRING' }, voice: { type: 'STRING', format: 'enum', enum: ['any', 'woman', 'man'] }, prompt_en: { type: 'STRING' } }, required: ['tag', 'text', 'say', 'prompt_en'] });
   function sysText(o) {
     return `You write scripts for marketing and educational videos for a small family natural farm in Andhra Pradesh, India. The app animates each scene from a fixed library of illustrated visuals and reads the Telugu voice-over with text-to-speech.
 Farm: ${D.farm} (${D.farmEn || 'Surya Farms'}). Owner: ${D.owner || ''}. Place: ${D.place || SF.town()}. Products now: ${D.product}${D.tray ? ', 1 tray (30 eggs) ₹' + D.tray : ''}. Plans: dairy (milk, curd, ghee), later vegetables, millets and other natural products. Orders by phone/WhatsApp ${SF.phFmt()}, delivery across Andhra Pradesh and Telangana.
@@ -363,6 +364,7 @@ ${TAGLIST()}
 "text" = 2 to 6 Telugu words shown big on screen. For points/compare/health give 2 to 4 short items separated by " | ". For number begin with the number, e.g. "21 రోజులు". For quote give a short wise saying.
 "say" = 1 or 2 Telugu sentences (8 to 25 words, about 4 to 8 seconds spoken). Consecutive scenes must flow as one story.
 "prompt_en" = an English prompt for a realistic AI video generator for this scene: subject, action, setting in rural Andhra Pradesh, lighting, camera move; 20 to 40 words; no on-screen text.
+"voice" = "any" for a normal narrator. Only when the idea asks for a conversation or a small play, write the lines as what each person says and set "woman" or "man" for who speaks.
 Use a variety of visuals; do not repeat the same tag more than twice in a row.`;
   }
   async function gen(key, model, sys, user, schema, signal) {
@@ -377,7 +379,7 @@ Use a variety of visuals; do not repeat the same tag more than twice in a row.`;
     try { return JSON.parse(s); } catch (e) { const a = s.indexOf('{'), b = s.lastIndexOf('}'); return JSON.parse(s.slice(a, b + 1)); }
   }
   const clip = (s, n) => { s = String(s || '').replace(/\s+/g, ' ').trim(); return s.length > n ? s.slice(0, n - 1) + '…' : s; };
-  const norm = arr => (arr || []).filter(s => s && (s.say || s.text)).map(s => ({ tag: GenArt.TAGS.includes(s.tag) ? s.tag : tagFor((s.say || '') + ' ' + (s.prompt_en || '')), cap: clip(s.text, 70), say: clip(s.say, 420), pr: clip(s.prompt_en, 400) }));
+  const norm = arr => (arr || []).filter(s => s && (s.say || s.text)).map(s => ({ tag: GenArt.TAGS.includes(s.tag) ? s.tag : tagFor((s.say || '') + ' ' + (s.prompt_en || '')), cap: clip(s.text, 70), say: clip(s.say, 420), pr: clip(s.prompt_en, 400), vo: s.voice === 'woman' ? 'f' : s.voice === 'man' ? 'm' : '' }));
   async function writeGemini(o, onP, signal) {
     const { key } = gget(); if (!key) throw new Error('nokey');
     let model = gget().model; if (!model) { onP('Google AI మోడల్ చూస్తున్నాం…'); model = await pickModel(key); gset({ model }); }
@@ -514,7 +516,9 @@ Use a variety of visuals; do not repeat the same tag more than twice in a row.`;
     b.innerHTML = n ? `<i>🎬</i><span><b>నా ఫార్మ్ క్లిప్స్: ${n} (${kinds} రకాల సీన్లు)</b>AI వీడియోలో ఆ సీన్లకు బొమ్మల బదులు మీ అసలైన వీడియోలు వస్తాయి. ఇంకా జోడించడానికి నొక్కండి.</span>` : `<i>🎬</i><span><b>మీ ఫార్మ్ వీడియోలతో ఇంకా నిజంగా</b>కోళ్లు, గుడ్లు, గూడు… ఒక్కసారి చిన్న వీడియోలు తీసి పెట్టండి. అప్పుడు AI వీడియోలో బొమ్మల బదులు మీ అసలైన దృశ్యాలు వస్తాయి.</span>`;
   }
   const clipImgs = new Map(), clipImg = m => { let im = clipImgs.get(m.id); if (!im) { im = new Image(); im.src = m.thumb; clipImgs.set(m.id, im); } return im; };
-  const clipsFor = S => ST.useClips && window.ClipBank && ClipBank.list.length ? ClipBank.assign(S.scenes.map(s => s.tag)).map(a => a && ClipBank.meta(a.id)) : S.scenes.map(() => null);
+  const filmClips = S => { if (!(window.Studio && Studio.cine && Studio.cine() && window.FilmFX && CineLib.cthumb)) return S.scenes.map(() => null); const a = FilmFX.assign(S.scenes.map(s => FilmFX.can(s.tag) || s.cine ? '' : s.tag)); return S.scenes.map((s, i) => { const id = s.cine || (a[i] && a[i].id); return id ? { id: 'cine:' + id, thumb: CineLib.cthumb(id), cine: id } : null; }); };
+  const clipsFor = S => { const own = ownClips(S), film = filmClips(S); return own.map((c, i) => c || film[i]); };
+  const ownClips = S => ST.useClips && window.ClipBank && ClipBank.list.length ? ClipBank.assign(S.scenes.map(s => s.tag)).map(a => a && ClipBank.meta(a.id)) : S.scenes.map(() => null);
   function renderChips() {
     $('aivcat').innerHTML = chips([['', 'ఆటో', 'మీ మాట బట్టి'], ...Object.entries(CATS).map(([k, [e, n]]) => [k, e + ' ' + n])], ST.cat, 'cat');
     $('aivprod').innerHTML = chips(Object.entries(PRODS), ST.prod, 'prod');
@@ -567,11 +571,11 @@ Use a variety of visuals; do not repeat the same tag more than twice in a row.`;
   const sceneD = s => s.tag === 'title' ? 4.2 : Math.max(4, X(s.say).length / 12 + 1.1);
   function show(keep) {
     const S = cur, tot = S.scenes.reduce((a, s) => a + sceneD(s), 0); S.clips = clipsFor(S);
-    const nc = S.clips.filter(Boolean).length, hasBank = window.ClipBank && ClipBank.list.length;
+    const nc = S.clips.filter(c => c && !c.cine).length, hasBank = window.ClipBank && ClipBank.list.length;
     $('aivucw').hidden = !hasBank; $('aivuc').checked = !!ST.useClips; $('aivuct').textContent = ST.useClips ? `నా ఫార్మ్ క్లిప్స్ వాడు (${nc} సీన్లకు మీ వీడియోలు)` : 'నా ఫార్మ్ క్లిప్స్ వాడు';
     $('aivres').hidden = false; $('aivtitle').textContent = S.title;
     $('aivinfo').textContent = `${S.scenes.length} సీన్లు · సుమారు ${mm(tot)} నిమిషాలు · ${S.by === 'gemini' ? 'Google AI రాసింది' : 'ఫోన్ లోనే రాసింది'}${S.note ? ' · ' + S.note : ''}`;
-    $('aivlist').innerHTML = S.scenes.map((s, i) => `<div class="aivsc"><img data-i="${i}" alt=""><div><b>${i + 1}. ${esc(X(s.cap))}</b><small>${esc(X(s.say))}</small></div><em>${esc(GenArt.name(s.tag))}</em></div>`).join('');
+    $('aivlist').innerHTML = S.scenes.map((s, i) => `<div class="aivsc"><img data-i="${i}" alt=""><div><b>${i + 1}. ${esc(X(s.cap))}</b><small>${esc(X(s.say))}</small></div><em>${{ f: '👩 ', f2: '👧 ', m: '👨 ', m2: '👴 ' }[s.vo] || ''}${esc(GenArt.name(s.tag))}</em></div>`).join('');
     let i = 0; const thumbs = () => { const end = Math.min(S.scenes.length, i + 6); for (; i < end; i++) { const im = el.querySelector(`.aivsc img[data-i="${i}"]`); if (im && cur === S) { const s = S.scenes[i], c = S.clips[i]; if (c) { im.src = c.thumb; im.className = 'clip'; } else im.src = GenArt.thumb(s.tag, 108, 108, GenArt.textual(s.tag) ? { text: X(s.cap) } : null); } } if (i < S.scenes.length && cur === S) setTimeout(thumbs, 30); }; setTimeout(thumbs, 50);
     const f = fmtAuto(), cv = $('aivcv'); [cv.width, cv.height] = f === 'wide' ? [640, 360] : f === 'square' ? [480, 480] : [360, 640];
     cv.style.width = f === 'wide' ? 'min(100%,480px)' : f === 'square' ? 'min(100%,300px)' : 'min(60vw,240px)';
@@ -589,7 +593,7 @@ Use a variety of visuals; do not repeat the same tag more than twice in a row.`;
     x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, W, H);
     const c = S.clips && S.clips[i], im = c && clipImg(c);
     if (im && im.complete && im.naturalWidth) { const z = 1.04 + .08 * t / S.pv[i], k = Math.max(W / im.naturalWidth, H / im.naturalHeight) * z; x.fillStyle = '#000'; x.fillRect(0, 0, W, H); x.drawImage(im, (W - im.naturalWidth * k) / 2, (H - im.naturalHeight * k) / 2, im.naturalWidth * k, im.naturalHeight * k); }
-    else GenArt.draw(s.tag, x, W, H, t, S.pv[i], i + 1, { text: cap });
+    else { let ok = false; if (window.FilmFX && window.Studio && Studio.cine && Studio.cine() && FilmFX.can(s.tag)) { x.save(); const k = Math.min(W, H) / 1080; x.scale(k, k); ok = FilmFX.card(x, W / k, H / k, s.tag, cap, t, S.pv[i], i); x.restore(); } if (!ok) GenArt.draw(s.tag, x, W, H, t, S.pv[i], i + 1, { text: cap }); }
     if (!GenArt.textual(s.tag) && cap) { const f = SF.fit(x, cap, SF.FH, 400, Math.min(W, H) * .085, W * .88, 2), bh = f.L.length * f.s * 1.25, y = H * .9 - bh; x.fillStyle = 'rgba(0,0,0,.42)'; x.fillRect(0, y - f.s * .5, W, bh + f.s); SF.lines(x, f.L, f.s, SF.FH, 400, W / 2, y, 1.25, '#ffffff', null, 1); }
     x.fillStyle = 'rgba(0,0,0,.45)'; x.fillRect(0, H - 4, W, 4); x.fillStyle = '#ffc23a'; x.fillRect(0, H - 4, W * (S.pv.slice(0, i).reduce((a, b) => a + b, 0) + t) / S.pvTot, 4);
     if (playing) raf = requestAnimationFrame(loop);
@@ -603,6 +607,7 @@ Use a variety of visuals; do not repeat the same tag more than twice in a row.`;
   function open(preset) {
     if (!el) build();
     if (preset && preset.topic) { const t = LIB.find(x => x.id === preset.topic); if (t) { topic = t.id; ST.prompt = t.n; ST.cat = t.cat; ST.prod = t.prods[0]; $('aivp').value = t.n; } }
+    if (preset && preset.prompt) { topic = null; ST.prompt = preset.prompt; if (preset.cat) ST.cat = preset.cat; $('aivp').value = preset.prompt; }
     renderChips(); renderIdeas(); renderKey(); clipBanner(); el.hidden = false; document.body.style.overflow = 'hidden';
     if (cur) { playing = true; loop(); }
     try { history.pushState({ aiv: 1 }, ''); } catch (e) {}

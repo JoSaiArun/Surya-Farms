@@ -2,6 +2,7 @@
 window.FarmLogo = (() => {
   const FH = '"Ramabhadra","Noto Sans Telugu",sans-serif', FB = '"Noto Sans Telugu",sans-serif';
   const STYLES = [
+    { id: 'rise', n: 'సూర్యోదయ ముద్ర', e: 'Sunrise seal' },
     { id: 'nature', n: 'ప్రకృతి ముద్ర', e: 'Nature badge' },
     { id: 'egg', n: 'గుడ్డు & ఆకు', e: 'Egg & leaf' },
     { id: 'hen', n: 'సూర్యుడు & కోడి', e: 'Sun & hen' },
@@ -200,6 +201,9 @@ window.FarmLogo = (() => {
     }
     x.restore();
   }
+  /* the round sunrise seal (Telugu + English) is a finished picture, so it shows the name SURYA FARMS as designed */
+  const rise = new Image(); let riseOk = false; const ready = new Promise(r => { rise.onload = () => { riseOk = true; r(true); }; rise.onerror = () => r(false); }); rise.src = 'logo-seal.webp';
+  const draw0 = draw; draw = function (x, S, style, o) { if (style === 'rise' && riseOk) { x.save(); x.imageSmoothingQuality = 'high'; x.drawImage(rise, 0, 0, S, S); x.restore(); } else draw0(x, S, style === 'rise' ? 'nature' : style, o); };
   function render(style, o, size) { const c = document.createElement('canvas'); c.width = c.height = size; draw(c.getContext('2d'), size, style, o); return c; }
-  return { STYLES, draw, render, hen, nest, wheat };
+  return { STYLES, ready, get riseOk() { return riseOk; }, draw, render, hen, nest, wheat };
 })();
