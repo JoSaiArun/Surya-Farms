@@ -1,0 +1,54 @@
+name: Unpack zips
+on:
+  push:
+    paths: ['*.zip', '.github/workflows/unpack-zips.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency: unpack
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
+      - name: Open the zips, oldest first
+        run: |
+          [ -f shop.html ] && cp shop.html /tmp/shop.html
+          for f in *.zip; do
+            [ -f "$f" ] && echo "$(git log -1 --format=%ct -- "$f")|$f"
+          done | sort > /tmp/zips
+          while IFS='|' read -r t f; do
+            if unzip -tqq "$f"; then
+              echo "opening $f"
+              # keep any file that was uploaded after this zip
+              unzip -Z1 "$f" | while IFS= read -r n; do
+                [ -f "$n" ] || continue
+                d=$(git log -1 --format=%ct -- "$n")
+                if [ "${d:-0}" -gt "$t" ]; then mkdir -p "/tmp/keep/$(dirname "$n")"; cp "$n" "/tmp/keep/$n"; fi
+              done
+              unzip -oq "$f"
+              if [ -d /tmp/keep ]; then cp -r /tmp/keep/. .; rm -r /tmp/keep; fi
+              rm "$f"
+            else
+              echo "::warning::$f is damaged, upload it again"
+            fi
+          done < /tmp/zips
+          [ -f /tmp/shop.html ] && cp /tmp/shop.html shop.html
+          for f in *.mp4 *.webp; do
+            if [ -f "$f" ] && cmp -s "$f" "cine/clips/$f"; then rm "$f"; fi
+          done
+          git add -A
+      - name: Save and update the website
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --cached --quiet; then echo "nothing to do"; exit 0; fi
+          git config user.name "unpack-zips"
+          git config user.email "actions@users.noreply.github.com"
+          git commit -qm "Unpack zips"
+          git push
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" || echo "::warning::Website build was not requested"
